@@ -25,6 +25,10 @@ mtgProfile:
   cost: purchase_expected
   costNote: "Craft beer & NA options; rotating food trucks parked daily."
   commanderNotes: "Welcoming Midtown taproom with big wooden tables that easily handle a 4–5 player Commander pod, plus daily food trucks right outside. Open until 10 PM Fri/Sat (9 PM Mon–Thu). Live music and food truck schedule syncs automatically."
+community:
+  tier: local_favorite
+  highlight: "Community-first Midtown brewery with daily synced food trucks and roomy tables."
+  source: "Local consensus"
 eventConfidence: live_feed
 recurringEvents: []
 eventFeed:

@@ -1,0 +1,36 @@
+id: coopersmiths-billiards
+name: CooperSmith's Pub & Billiards
+city: Fort Collins
+neighborhood: Old Town
+category: cafe_bar
+address: "5 Old Town Square, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=CooperSmiths+Pub+and+Brewing+5+Old+Town+Square+Fort+Collins+CO"
+website: "https://coopersmithspub.com/"
+calendarUrl: "https://coopersmithspub.com/"
+hours:
+  mon: { open: "11:00", close: "21:00" }
+  tue: { open: "11:00", close: "21:00" }
+  wed: { open: "11:00", close: "22:00" }
+  thu: { open: "11:00", close: "22:00" }
+  fri: { open: "11:00", close: "24:00" }
+  sat: { open: "11:00", close: "24:00" }
+  sun: { open: "11:00", close: "21:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: moderate
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "House-brewed beer, pizzas, and full dinner menu (Poolside/Billiards side stays open latest)."
+  commanderNotes: "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat."
+community:
+  tier: local_favorite
+  highlight: "Old Town institution since 1989; Poolside side welcomes board & card games late on weekends."
+  source: "r/FortCollins"
+eventConfidence: low_event_venue
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

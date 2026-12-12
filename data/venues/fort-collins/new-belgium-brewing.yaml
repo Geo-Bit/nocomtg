@@ -1,0 +1,32 @@
+id: new-belgium-brewing
+name: New Belgium Brewing
+city: Fort Collins
+neighborhood: Old Town North
+category: brewery
+address: "500 Linden St, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=New+Belgium+Brewing+500+Linden+St+Fort+Collins+CO"
+website: "https://www.newbelgium.com/visit/fort-collins/"
+calendarUrl: "https://www.newbelgium.com/visit/fort-collins/"
+hours:
+  mon: { open: "12:00", close: "20:00" }
+  tue: { open: "12:00", close: "20:00" }
+  wed: { open: "12:00", close: "20:00" }
+  thu: { open: "12:00", close: "20:00" }
+  fri: { open: "12:00", close: "20:00" }
+  sat: { open: "12:00", close: "20:00" }
+  sun: { open: "12:00", close: "20:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: lively
+  allAges: true
+  food: food_trucks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Daily food trucks on site; outside food also welcome."
+  commanderNotes: "Massive Liquid Center taproom and lawn with huge tables that easily seat 5+ Commander players. Closes at 8 PM daily, so it shines for weekend afternoon Commander (1–5 PM) or early weeknight pods rather than late evenings."
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

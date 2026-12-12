@@ -50,8 +50,180 @@
       "costNote": "Coffee, tea, sandwiches, burritos, and pastries available late.",
       "commanderNotes": "One of Fort Collins' best late-night, non-bar Commander spots — open until midnight every night of the week! Explicitly board-game friendly with big eclectic tables tucked off Laurel & College, no trivia PA systems, and late-night sandwiches & espresso."
     },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Iconic late-night FoCo hangout — open till midnight daily with big game-friendly tables.",
+      "source": "r/FortCollins"
+    },
     "eventConfidence": "low_event_venue",
     "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "coopersmiths-billiards",
+    "name": "CooperSmith's Pub & Billiards",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "cafe_bar",
+    "address": "5 Old Town Square, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=CooperSmiths+Pub+and+Brewing+5+Old+Town+Square+Fort+Collins+CO",
+    "website": "https://coopersmithspub.com/",
+    "calendarUrl": "https://coopersmithspub.com/",
+    "hours": {
+      "mon": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "11:00",
+        "close": "22:00"
+      },
+      "thu": {
+        "open": "11:00",
+        "close": "22:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "24:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "24:00"
+      },
+      "sun": {
+        "open": "11:00",
+        "close": "21:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "moderate",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "House-brewed beer, pizzas, and full dinner menu (Poolside/Billiards side stays open latest).",
+      "commanderNotes": "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Old Town institution since 1989; Poolside side welcomes board & card games late on weekends.",
+      "source": "r/FortCollins"
+    },
+    "eventConfidence": "low_event_venue",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "equinox-brewing",
+    "name": "Equinox Brewing",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "brewery",
+    "address": "133 Remington St, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Equinox+Brewing+133+Remington+St+Fort+Collins+CO",
+    "website": "https://www.equinoxbrewing.com/",
+    "calendarUrl": "https://www.equinoxbrewing.com/",
+    "hours": {
+      "mon": {
+        "open": "14:00",
+        "close": "20:00"
+      },
+      "tue": {
+        "open": "14:00",
+        "close": "20:00"
+      },
+      "wed": {
+        "open": "14:00",
+        "close": "20:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "19:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "quiet",
+      "allAges": true,
+      "food": "food_trucks",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Postcard Pizza serves Detroit-style pizza Thu–Sun evenings; outside food welcome.",
+      "commanderNotes": "Beloved Old Town public-house taproom with a relaxed, TV-free atmosphere, great beer garden, and Detroit-style Postcard Pizza Thu–Sun evenings. Open until 10 PM Thu–Sat — awesome for Friday/Saturday Commander (skip Thursday Trivia at 7 PM)."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Chill, conversation-friendly Old Town taproom with Postcard Pizza Thu–Sun.",
+      "source": "r/FortCollins"
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [
+      {
+        "title": "Thursday Trivia Night",
+        "day": "thu",
+        "start": "19:00",
+        "end": "21:00",
+        "impact": "conflict",
+        "notes": "Weekly Thursday trivia fills indoor tables."
+      },
+      {
+        "title": "Postcard Pizza Pop-Up",
+        "day": "thu",
+        "start": "16:30",
+        "end": "20:30",
+        "impact": "food_truck",
+        "notes": "Detroit-style pizza served Thu–Sun evenings."
+      },
+      {
+        "title": "Postcard Pizza Pop-Up",
+        "day": "fri",
+        "start": "16:30",
+        "end": "20:30",
+        "impact": "food_truck",
+        "notes": "Detroit-style pizza served Thu–Sun evenings."
+      },
+      {
+        "title": "Postcard Pizza Pop-Up",
+        "day": "sat",
+        "start": "16:30",
+        "end": "20:30",
+        "impact": "food_truck",
+        "notes": "Detroit-style pizza served Thu–Sun evenings."
+      },
+      {
+        "title": "Postcard Pizza Pop-Up",
+        "day": "sun",
+        "start": "16:00",
+        "end": "19:00",
+        "impact": "food_truck",
+        "notes": "Detroit-style pizza served Thu–Sun evenings."
+      }
+    ],
     "eventFeed": {
       "type": "none"
     },
@@ -257,6 +429,69 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "horse-and-dragon",
+    "name": "Horse & Dragon Brewing Company",
+    "city": "Fort Collins",
+    "neighborhood": "North FoCo",
+    "category": "brewery",
+    "address": "124 Racquette Dr, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Horse+and+Dragon+Brewing+124+Racquette+Dr+Fort+Collins+CO",
+    "website": "https://www.horseanddragonbrewing.com/",
+    "calendarUrl": "https://www.horseanddragonbrewing.com/",
+    "hours": {
+      "mon": {
+        "open": "14:00",
+        "close": "19:00"
+      },
+      "tue": {
+        "open": "14:00",
+        "close": "19:00"
+      },
+      "wed": {
+        "open": "14:00",
+        "close": "19:00"
+      },
+      "thu": {
+        "open": "14:00",
+        "close": "19:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "19:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "19:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "bright",
+      "noise": "quiet",
+      "allAges": true,
+      "food": "byo_food",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Craft beer + house-made NA golden root beer; outside food welcome.",
+      "commanderNotes": "Warm, community-loved airpark tasting room with super welcoming staff and house-made NA root beer. Closes at 7 PM (8 PM Fri), making it a great Saturday/Sunday afternoon Commander spot."
+    },
+    "community": {
+      "tier": "hidden_gem",
+      "highlight": "Beloved neighborhood tasting room with house-made NA root beer — ideal for weekend afternoon pods.",
+      "source": "Local consensus"
+    },
+    "eventConfidence": "low_event_venue",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
     "id": "intersect-brewing",
     "name": "Intersect Brewing",
     "city": "Fort Collins",
@@ -365,11 +600,137 @@
       "costNote": "Craft beer & NA options; rotating food trucks parked daily.",
       "commanderNotes": "Welcoming Midtown taproom with big wooden tables that easily handle a 4–5 player Commander pod, plus daily food trucks right outside. Open until 10 PM Fri/Sat (9 PM Mon–Thu). Live music and food truck schedule syncs automatically."
     },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Community-first Midtown brewery with daily synced food trucks and roomy tables.",
+      "source": "Local consensus"
+    },
     "eventConfidence": "live_feed",
     "recurringEvents": [],
     "eventFeed": {
       "type": "ics",
       "url": "https://maxlinebrewing.com/events.ics"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "mythmaker-brewing",
+    "name": "Mythmaker Brewing",
+    "city": "Fort Collins",
+    "neighborhood": "West FoCo",
+    "category": "brewery",
+    "address": "1035 S Taft Hill Rd, Fort Collins, CO 80521",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mythmaker+Brewing+1035+S+Taft+Hill+Rd+Fort+Collins+CO",
+    "website": "https://www.mythmakerbrewing.com/",
+    "calendarUrl": "https://www.mythmakerbrewing.com/",
+    "hours": {
+      "mon": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "20:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "bright",
+      "noise": "quiet",
+      "allAges": true,
+      "food": "byo_food",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Outside food welcome; occasional rotating food trucks.",
+      "commanderNotes": "Friendly west-side neighborhood brewery with great lighting and a relaxed pace — easy to hear table talk across a 4–5 player Commander pod. Open until 10 PM Fri/Sat and 9 PM Mon–Thu."
+    },
+    "community": {
+      "tier": "hidden_gem",
+      "highlight": "Chill west-side taproom that rarely feels overcrowded for a casual card night.",
+      "source": "Local pick"
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "new-belgium-brewing",
+    "name": "New Belgium Brewing",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town North",
+    "category": "brewery",
+    "address": "500 Linden St, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=New+Belgium+Brewing+500+Linden+St+Fort+Collins+CO",
+    "website": "https://www.newbelgium.com/visit/fort-collins/",
+    "calendarUrl": "https://www.newbelgium.com/visit/fort-collins/",
+    "hours": {
+      "mon": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "tue": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "wed": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "20:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "20:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "lively",
+      "allAges": true,
+      "food": "food_trucks",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Daily food trucks on site; outside food also welcome.",
+      "commanderNotes": "Massive Liquid Center taproom and lawn with huge tables that easily seat 5+ Commander players. Closes at 8 PM daily, so it shines for weekend afternoon Commander (1–5 PM) or early weeknight pods rather than late evenings."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
     },
     "lastVerified": "2026-12-12"
   },
@@ -582,6 +943,64 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "salt-road-brewing",
+    "name": "Salt Road Brewing",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "brewery",
+    "address": "321 Old Firehouse Alley, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Salt+Road+Brewing+321+Old+Firehouse+Alley+Fort+Collins+CO",
+    "website": "https://www.saltroadbrewing.com/",
+    "calendarUrl": "https://www.saltroadbrewing.com/",
+    "hours": {
+      "mon": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "21:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "byo_food",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Outside food welcome from surrounding Old Town restaurants.",
+      "commanderNotes": "Tucked into Old Firehouse Alley in the former Prost Old Town space — roomy taproom with good tables and open until 10 PM Thu–Sat (9 PM Sun–Wed). Easy to grab takeout from Old Town spots right next door."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
     "id": "stodgy-brewing",
     "name": "Stodgy Brewing Company",
     "city": "Fort Collins",
@@ -631,6 +1050,11 @@
       "cost": "purchase_expected",
       "costNote": "Taproom drinks; private rooms also reservable online.",
       "commanderNotes": "Cozy northwest Fort Collins taproom with great indoor tables, a huge patio in warm weather, and reservable private spaces. Watch out for recurring 1st/3rd Tuesday fiddle jams, 1st/3rd Wednesday Euchre, and 3rd Thursday Painting with a Twist."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Frequently cited on r/FortCollins for board-game meetups, great patio, and reservable rooms.",
+      "source": "r/FortCollins"
     },
     "eventConfidence": "check_calendar",
     "recurringEvents": [
@@ -743,6 +1167,11 @@
       "costNote": "74 craft taps + full pub kitchen (Wednesdays feature $8.50 double smash burgers).",
       "commanderNotes": "Rare craft beer spot in Old Town that actually stays open late — 11 PM Sun–Thu and midnight Fri–Sat — with a full kitchen and no noisy trivia nights. Aim for the larger booths/back tables for 4–5 playmats; arrive slightly before dinner rush on Fri/Sat."
     },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Reliable late-night craft beer & full kitchen spot (11 PM weeknights, midnight Fri/Sat).",
+      "source": "Local consensus"
+    },
     "eventConfidence": "low_event_venue",
     "recurringEvents": [
       {
@@ -756,6 +1185,70 @@
     ],
     "eventFeed": {
       "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "tectonic-brewing",
+    "name": "Tectonic Brewing Company",
+    "city": "Fort Collins",
+    "neighborhood": "Midtown East",
+    "category": "brewery",
+    "address": "1624 S Lemay Ave, Unit 4, Fort Collins, CO 80525",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tectonic+Brewing+Company+1624+S+Lemay+Ave+Fort+Collins+CO",
+    "website": "https://www.tectonicbrewing.com/",
+    "calendarUrl": "https://www.tectonicbrewing.com/events/",
+    "hours": {
+      "mon": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "tue": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "wed": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "thu": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "22:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "food_trucks",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Craft beer & NA options; outside food welcome plus rotating food trucks & snacks.",
+      "commanderNotes": "New Fort Collins brewery on Lemay that replaced Rally King (opened Oct 2026) — and a huge win for Magic players because it stays open until 10:00 PM EVERY night of the week! Watch for Tuesday Bingo and Wednesday Trivia (synced automatically from their live events page)."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Rare Fort Collins taproom open until 10 PM all 7 nights with live-synced events.",
+      "source": "Local pick"
+    },
+    "eventConfidence": "live_feed",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "json_ld",
+      "url": "https://www.tectonicbrewing.com/events/"
     },
     "lastVerified": "2026-12-12"
   },
@@ -809,6 +1302,11 @@
       "cost": "free",
       "costNote": "Free casual play; optional table reservations available online.",
       "commanderNotes": "Fort Collins' flagship board game cafe & MTG store. Huge dedicated gaming tables easily fit 4–5 Commander playmats, bright overhead lighting, espresso/cafe drinks, and Magic singles on site. Open until 10 PM Wed–Sat."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Most-recommended FoCo tabletop & Commander hub (4.8★, 940+ reviews).",
+      "source": "r/FortCollins"
     },
     "eventConfidence": "live_feed",
     "recurringEvents": [
@@ -894,6 +1392,133 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "the-mayor-of-old-town",
+    "name": "The Mayor of Old Town",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "cafe_bar",
+    "address": "632 S Mason St, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Mayor+of+Old+Town+632+S+Mason+St+Fort+Collins+CO",
+    "website": "https://themayorofoldtown.com/",
+    "calendarUrl": "https://themayorofoldtown.com/",
+    "hours": {
+      "mon": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "tue": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "wed": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "23:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "23:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "22:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "moderate",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "100 craft beer taps + full pub kitchen.",
+      "commanderNotes": "One of Fort Collins' best craft beer bars — 100 taps, great food, and open until 10 PM Sun–Thu and 11 PM Fri–Sat without noisy trivia nights. Large booths and long tables work great for 4–5 playmats; arrive slightly early on Fri/Sat evenings."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Nationally acclaimed 100-tap FoCo staple with full kitchen and reliable late hours.",
+      "source": "Local consensus"
+    },
+    "eventConfidence": "low_event_venue",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "wolverine-farm",
+    "name": "Wolverine Farm Publick House",
+    "city": "Fort Collins",
+    "neighborhood": "River District",
+    "category": "cafe_bar",
+    "address": "316 Willow St, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Wolverine+Farm+Publick+House+316+Willow+St+Fort+Collins+CO",
+    "website": "https://www.wolverinefarm.org/",
+    "calendarUrl": "https://www.wolverinefarm.org/events/",
+    "hours": {
+      "mon": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "thu": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "sat": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "sun": {
+        "open": "10:00",
+        "close": "18:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "quiet",
+      "allAges": true,
+      "food": "snacks",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Espresso, craft beer, wine, pastries, and light bites.",
+      "commanderNotes": "Beloved River District bookshop-cafe-bar with giant communal wooden tables upstairs and down, bright warm lighting, and both coffee and craft beer. Closes at 9 PM Mon–Sat (great for 5–9 PM or weekend afternoon pods). Live calendar automatically catches private space closures!"
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "4.9★ River District gem with huge wooden tables, coffee + beer, and live closure alerts.",
+      "source": "Google Maps / Local pick"
+    },
+    "eventConfidence": "live_feed",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "tribe_events",
+      "url": "https://www.wolverinefarm.org/wp-json/tribe/events/v1/events?per_page=50"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
     "id": "zwei-brewing",
     "name": "Zwei Brewing Co.",
     "city": "Fort Collins",
@@ -903,6 +1528,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Zwei+Brewing+4612+S+Mason+St+Fort+Collins+CO",
     "website": "https://www.zweibrewing.com/",
     "calendarUrl": "https://www.zweibrewing.com/events.aspx",
+    "foodTruckUrl": "https://www.zweibrewing.com/food-truck.aspx",
     "hours": {
       "mon": {
         "open": "11:00",
@@ -957,6 +1583,10 @@
     ],
     "eventFeed": {
       "type": "none"
+    },
+    "foodTruckFeed": {
+      "type": "html_food_trucks",
+      "url": "https://www.zweibrewing.com/food-truck.aspx"
     },
     "lastVerified": "2026-12-12"
   }

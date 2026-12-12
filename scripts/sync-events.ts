@@ -10,7 +10,10 @@ import {
   type Venue,
 } from '../src/lib/schema';
 import {
+  deduplicateFeedEvents,
+  parseHtmlFoodTrucks,
   parseIcsEvents,
+  parseJsonLdEvents,
   parseSquarespaceJson,
   parseTribeEventsJson,
   toDenverParts,
@@ -84,6 +87,50 @@ async function fetchWithTimeout(url: string): Promise<Response> {
   }
 }
 
+async function fetchSingleFeed(
+  feed: Venue['eventFeed'],
+  venue: Venue,
+  windowStart: Date,
+  windowEnd: Date,
+  windowStartISO: string,
+  windowEndISO: string
+): Promise<SyncedEvent[]> {
+  if (feed.type === 'none' || !feed.url) return [];
+  const res = await fetchWithTimeout(feed.url);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} ${res.statusText}`);
+  }
+
+  if (feed.type === 'ics') {
+    const text = await res.text();
+    return parseIcsEvents(text, venue.id, windowStart, windowEnd);
+  }
+  if (feed.type === 'tribe_events') {
+    const json = await res.json();
+    return parseTribeEventsJson(json, venue.id, windowStartISO, windowEndISO);
+  }
+  if (feed.type === 'squarespace') {
+    const json = await res.json();
+    return parseSquarespaceJson(json, venue.id, venue.website, windowStartISO, windowEndISO);
+  }
+  if (feed.type === 'json_ld') {
+    const html = await res.text();
+    return parseJsonLdEvents(html, venue.id, venue.website, windowStartISO, windowEndISO);
+  }
+  if (feed.type === 'html_food_trucks') {
+    const html = await res.text();
+    return parseHtmlFoodTrucks(html, venue.id, feed.url, windowStartISO, windowEndISO);
+  }
+  if (feed.type === 'rss') {
+    const text = await res.text();
+    if (!text.includes('<rss') && !text.includes('<feed')) {
+      throw new Error('Response is not a valid RSS/Atom feed');
+    }
+    return [];
+  }
+  return [];
+}
+
 async function syncVenueFeed(
   venue: Venue,
   windowStart: Date,
@@ -91,47 +138,63 @@ async function syncVenueFeed(
   windowStartISO: string,
   windowEndISO: string
 ): Promise<{ events: SyncedEvent[]; status: FeedSyncEntry }> {
-  if (venue.eventFeed.type === 'none' || !venue.eventFeed.url) {
+  const hasEventFeed = venue.eventFeed.type !== 'none' && Boolean(venue.eventFeed.url);
+  const hasFoodFeed = Boolean(
+    venue.foodTruckFeed && venue.foodTruckFeed.type !== 'none' && venue.foodTruckFeed.url
+  );
+
+  if (!hasEventFeed && !hasFoodFeed) {
     return { events: [], status: { status: 'none', eventCount: 0 } };
   }
 
-  try {
-    const res = await fetchWithTimeout(venue.eventFeed.url);
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} ${res.statusText}`);
-    }
+  const collected: SyncedEvent[] = [];
+  let primaryStatus: FeedSyncEntry['status'] = hasEventFeed ? 'ok' : 'none';
+  let primaryError: string | undefined;
 
-    let events: SyncedEvent[] = [];
-    if (venue.eventFeed.type === 'ics') {
-      const text = await res.text();
-      events = parseIcsEvents(text, venue.id, windowStart, windowEnd);
-    } else if (venue.eventFeed.type === 'tribe_events') {
-      const json = await res.json();
-      events = parseTribeEventsJson(json, venue.id, windowStartISO, windowEndISO);
-    } else if (venue.eventFeed.type === 'squarespace') {
-      const json = await res.json();
-      events = parseSquarespaceJson(json, venue.id, venue.website, windowStartISO, windowEndISO);
-    } else if (venue.eventFeed.type === 'rss') {
-      // Basic fallback for future RSS feeds
-      const text = await res.text();
-      if (!text.includes('<rss') && !text.includes('<feed')) {
-        throw new Error('Response is not a valid RSS/Atom feed');
-      }
-      events = [];
+  if (hasEventFeed) {
+    try {
+      const evs = await fetchSingleFeed(
+        venue.eventFeed,
+        venue,
+        windowStart,
+        windowEnd,
+        windowStartISO,
+        windowEndISO
+      );
+      collected.push(...evs);
+    } catch (err) {
+      primaryStatus = 'error';
+      primaryError = err instanceof Error ? err.message : String(err);
+      console.warn(`[warn] Event feed sync failed for ${venue.id}: ${primaryError}`);
     }
-
-    return {
-      events,
-      status: { status: 'ok', eventCount: events.length },
-    };
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.warn(`[warn] Feed sync failed for ${venue.id}: ${message}`);
-    return {
-      events: [],
-      status: { status: 'error', eventCount: 0, error: message },
-    };
   }
+
+  if (hasFoodFeed && venue.foodTruckFeed) {
+    try {
+      const trucks = await fetchSingleFeed(
+        venue.foodTruckFeed,
+        venue,
+        windowStart,
+        windowEnd,
+        windowStartISO,
+        windowEndISO
+      );
+      collected.push(...trucks);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`[warn] Food truck feed sync failed for ${venue.id}: ${msg}`);
+    }
+  }
+
+  const deduped = deduplicateFeedEvents(collected);
+  return {
+    events: deduped,
+    status: {
+      status: primaryStatus,
+      eventCount: deduped.length,
+      ...(primaryError ? { error: primaryError } : {}),
+    },
+  };
 }
 
 async function main() {
@@ -162,7 +225,7 @@ async function main() {
     );
     feeds[venue.id] = status;
     allEvents.push(...events);
-    if (status.status === 'ok') {
+    if (status.status === 'ok' || status.eventCount > 0) {
       console.log(`  ✓ ${venue.name}: synced ${status.eventCount} upcoming event(s)`);
     }
   }

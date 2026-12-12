@@ -1,0 +1,37 @@
+id: wolverine-farm
+name: Wolverine Farm Publick House
+city: Fort Collins
+neighborhood: River District
+category: cafe_bar
+address: "316 Willow St, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Wolverine+Farm+Publick+House+316+Willow+St+Fort+Collins+CO"
+website: "https://www.wolverinefarm.org/"
+calendarUrl: "https://www.wolverinefarm.org/events/"
+hours:
+  mon: { open: "08:00", close: "21:00" }
+  tue: { open: "08:00", close: "21:00" }
+  wed: { open: "08:00", close: "21:00" }
+  thu: { open: "08:00", close: "21:00" }
+  fri: { open: "08:00", close: "21:00" }
+  sat: { open: "08:00", close: "21:00" }
+  sun: { open: "10:00", close: "18:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: quiet
+  allAges: true
+  food: snacks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Espresso, craft beer, wine, pastries, and light bites."
+  commanderNotes: "Beloved River District bookshop-cafe-bar with giant communal wooden tables upstairs and down, bright warm lighting, and both coffee and craft beer. Closes at 9 PM Mon–Sat (great for 5–9 PM or weekend afternoon pods). Live calendar automatically catches private space closures!"
+community:
+  tier: local_favorite
+  highlight: "4.9★ River District gem with huge wooden tables, coffee + beer, and live closure alerts."
+  source: "Google Maps / Local pick"
+eventConfidence: live_feed
+recurringEvents: []
+eventFeed:
+  type: tribe_events
+  url: "https://www.wolverinefarm.org/wp-json/tribe/events/v1/events?per_page=50"
+lastVerified: "2026-12-12"

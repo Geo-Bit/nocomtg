@@ -293,10 +293,16 @@ export function evaluateVenueAvailability(
   const coverageRatio = requestedMinutes > 0 ? playableMinutes / requestedMinutes : 0;
   const feedBonus = liveFeedVerified ? 20 : 0;
   const mtgBonus = mtgEvents.length > 0 ? 10 : 0;
+  const communityBonus = venue.community?.tier === 'local_favorite' ? 8 : 0;
   const lateHoursBonus = Math.min(24, Math.max(0, Math.floor((venueCloseMin - 1200) / 30))); // extra points past 8pm
 
   const score =
-    Math.round(coverageRatio * 100) + tableScore + feedBonus + mtgBonus + lateHoursBonus;
+    Math.round(coverageRatio * 100) +
+    tableScore +
+    feedBonus +
+    mtgBonus +
+    communityBonus +
+    lateHoursBonus;
 
   return {
     venue,

@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, XCircle } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import type { AvailabilityBucket, VenueEvaluation } from '../lib/availability';
 import { VenueCard } from './VenueCard';
@@ -15,32 +15,27 @@ const SECTION_META: Record<
   {
     title: string;
     subtitle: string;
-    badgeClass: string;
-    icon: typeof CheckCircle2;
-    iconClass: string;
+    dotClass: string;
+    countClass: string;
   }
 > = {
   clear: {
     title: 'Clear to Play',
-    subtitle: 'Open for your full window with no known event conflicts.',
-    badgeClass: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-    icon: CheckCircle2,
-    iconClass: 'text-emerald-400',
+    subtitle: 'Open for your full window with no known conflicts.',
+    dotClass: 'bg-emerald-600',
+    countClass: 'bg-emerald-100 text-emerald-900',
   },
   check: {
     title: 'Check Calendar',
-    subtitle:
-      'Open (or closes slightly early) with no known conflict — glance at their live calendar before heading out.',
-    badgeClass: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
-    icon: AlertTriangle,
-    iconClass: 'text-amber-400',
+    subtitle: 'Open (or closes slightly early) — quick check recommended.',
+    dotClass: 'bg-amber-500',
+    countClass: 'bg-amber-100 text-amber-900',
   },
   conflict: {
     title: 'Conflict or Closed',
     subtitle: 'Closed during your window, closes too early, or has a conflicting event.',
-    badgeClass: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
-    icon: XCircle,
-    iconClass: 'text-rose-400',
+    dotClass: 'bg-rose-500',
+    countClass: 'bg-stone-200 text-stone-700',
   },
 };
 
@@ -52,40 +47,83 @@ export function VenueSection({
 }: VenueSectionProps) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const meta = SECTION_META[bucket];
-  const Icon = meta.icon;
 
   if (evaluations.length === 0) return null;
 
-  return (
-    <section aria-labelledby={`section-${bucket}`} className="space-y-3">
-      <div className="flex items-start justify-between gap-2">
+  // Compact summary breakdown for collapsed Conflict or Closed bar
+  const eventConflictCount = evaluations.filter(
+    (e) => e.hoursStatus !== 'closed' && e.hoursStatus !== 'closes_too_early'
+  ).length;
+  const hoursIssueCount = evaluations.length - eventConflictCount;
+  const compactBreakdown = [
+    eventConflictCount > 0
+      ? `${eventConflictCount} event ${eventConflictCount === 1 ? 'conflict' : 'conflicts'}`
+      : null,
+    hoursIssueCount > 0 ? `${hoursIssueCount} closed or early close` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  if (bucket === 'conflict' && collapsed) {
+    return (
+      <section aria-labelledby={`section-${bucket}`}>
         <button
           type="button"
-          onClick={() => setCollapsed((c) => !c)}
-          className="group flex items-start gap-2.5 text-left"
+          aria-expanded={false}
+          onClick={() => setCollapsed(false)}
+          className="flex w-full items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white/80 px-4 py-3 text-left transition hover:border-stone-300 hover:bg-white"
         >
-          <span className="mt-0.5 text-slate-500 group-hover:text-slate-300">
-            {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-          </span>
-          <div>
-            <div className="flex items-center gap-2">
-              <Icon className={`h-4 w-4 ${meta.iconClass}`} />
-              <h2 id={`section-${bucket}`} className="text-base font-bold text-white">
-                {meta.title}
-              </h2>
-              <span
-                className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${meta.badgeClass}`}
-              >
-                {evaluations.length}
-              </span>
-            </div>
-            <p className="mt-0.5 text-xs text-slate-400">{meta.subtitle}</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <ChevronRight className="h-4 w-4 text-stone-400" />
+            <span className={`h-2 w-2 rounded-full ${meta.dotClass}`} />
+            <h2 id={`section-${bucket}`} className="text-sm font-semibold text-stone-800">
+              {meta.title}
+            </h2>
+            <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${meta.countClass}`}>
+              {evaluations.length}
+            </span>
+            {compactBreakdown && (
+              <span className="text-xs text-stone-500">— {compactBreakdown}</span>
+            )}
           </div>
+          <span className="shrink-0 text-xs font-medium text-stone-500">Show</span>
         </button>
-      </div>
+      </section>
+    );
+  }
+
+  return (
+    <section aria-labelledby={`section-${bucket}`} className="space-y-3.5">
+      <button
+        type="button"
+        aria-expanded={!collapsed}
+        onClick={() => setCollapsed((c) => !c)}
+        className="group flex w-full items-baseline justify-between gap-2 text-left"
+      >
+        <div className="flex items-center gap-2.5">
+          {collapsed ? (
+            <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-stone-700" />
+          ) : (
+            <ChevronDown className="h-4 w-4 text-stone-400 group-hover:text-stone-700" />
+          )}
+          <span className={`h-2.5 w-2.5 rounded-full ${meta.dotClass}`} />
+          <h2 id={`section-${bucket}`} className="text-base font-bold tracking-tight text-stone-900">
+            {meta.title}
+          </h2>
+          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${meta.countClass}`}>
+            {evaluations.length}
+          </span>
+          <span className="hidden text-xs text-stone-500 sm:inline">{meta.subtitle}</span>
+        </div>
+        {bucket === 'conflict' && (
+          <span className="text-xs font-medium text-stone-500 group-hover:text-stone-800">
+            Hide
+          </span>
+        )}
+      </button>
 
       {!collapsed && (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {evaluations.map((ev) => (
             <VenueCard key={ev.venue.id} evaluation={ev} selectedDate={selectedDate} />
           ))}

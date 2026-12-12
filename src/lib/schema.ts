@@ -28,7 +28,13 @@ export type DayHours = z.infer<typeof DayHoursSchema>;
 export const VenueCategorySchema = z.enum(['lgs', 'brewery', 'cafe_bar']);
 export type VenueCategory = z.infer<typeof VenueCategorySchema>;
 
-export const EventImpactSchema = z.enum(['conflict', 'busy', 'mtg_event', 'info']);
+export const EventImpactSchema = z.enum([
+  'conflict',
+  'busy',
+  'mtg_event',
+  'food_truck',
+  'info',
+]);
 export type EventImpact = z.infer<typeof EventImpactSchema>;
 
 export const EventConfidenceSchema = z.enum([
@@ -51,13 +57,28 @@ export type RecurringEvent = z.infer<typeof RecurringEventSchema>;
 
 export const EventFeedSchema = z
   .object({
-    type: z.enum(['ics', 'tribe_events', 'squarespace', 'rss', 'none']),
+    type: z.enum([
+      'ics',
+      'tribe_events',
+      'squarespace',
+      'json_ld',
+      'html_food_trucks',
+      'rss',
+      'none',
+    ]),
     url: z.string().url().optional(),
   })
   .refine((feed) => feed.type === 'none' || Boolean(feed.url), {
     message: 'Feed URL is required when eventFeed.type is not "none"',
   });
 export type EventFeed = z.infer<typeof EventFeedSchema>;
+
+export const CommunityProfileSchema = z.object({
+  tier: z.enum(['local_favorite', 'hidden_gem', 'standard']).default('standard'),
+  highlight: z.string().optional(),
+  source: z.string().optional(),
+});
+export type CommunityProfile = z.infer<typeof CommunityProfileSchema>;
 
 export const MtgProfileSchema = z.object({
   tableSize: z.enum(['spacious', 'medium', 'tight']),
@@ -93,11 +114,14 @@ export const VenueSchema = z.object({
   mapsUrl: z.string().url(),
   website: z.string().url(),
   calendarUrl: z.string().url().optional(),
+  foodTruckUrl: z.string().url().optional(),
   hours: HoursMapSchema,
   mtgProfile: MtgProfileSchema,
+  community: CommunityProfileSchema.optional(),
   eventConfidence: EventConfidenceSchema,
   recurringEvents: z.array(RecurringEventSchema).default([]),
   eventFeed: EventFeedSchema.default({ type: 'none' }),
+  foodTruckFeed: EventFeedSchema.optional(),
   lastVerified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'lastVerified must be YYYY-MM-DD'),
 });
 export type Venue = z.infer<typeof VenueSchema>;

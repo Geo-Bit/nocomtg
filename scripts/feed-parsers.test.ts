@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   cleanText,
+  parseHtmlFoodTrucks,
   parseIcsEvents,
+  parseJsonLdEvents,
   parseSquarespaceJson,
   parseTribeEventsJson,
 } from './feed-parsers';
@@ -53,12 +55,12 @@ describe('feed-parsers', () => {
     expect(trivia?.end).toBe('20:00');
     expect(trivia?.impact).toBe('conflict');
 
-    // Food truck category -> info (non-blocking perk!)
+    // Food truck category -> food_truck (non-blocking perk!)
     const truck = events.find((e) => e.title === 'La Piadina');
     expect(truck?.date).toBe('2026-12-17');
     expect(truck?.start).toBe('16:00');
     expect(truck?.end).toBe('20:00');
-    expect(truck?.impact).toBe('info');
+    expect(truck?.impact).toBe('food_truck');
 
     // RRULE COUNT=2 -> 2 Friday Night Magic occurrences (Dec 18 & Dec 25 in MST)
     const fnms = events.filter((e) => e.title.includes('Friday Night Magic'));
@@ -92,25 +94,76 @@ END:VCALENDAR`;
     expect(events[0].impact).toBe('mtg_event');
   });
 
-  it('parses WordPress Tribe Events JSON payloads', () => {
+  it('parses WordPress Tribe Events JSON with local Mountain Time strings safely', () => {
     const events = parseTribeEventsJson(
       {
         events: [
           {
-            title: 'Bluegrass Live Music',
-            start_date: '2026-12-18 19:00:00-07:00',
-            end_date: '2026-12-18 21:00:00-07:00',
-            categories: [{ name: 'Live Music' }],
+            title: 'Whole Space Closed 5&#8211;9pm',
+            start_date: '2026-12-18 17:00:00',
+            end_date: '2026-12-18 21:00:00',
           },
         ],
       },
-      'tribe-venue',
+      'wolverine-farm',
       '2026-12-12',
       '2026-12-31'
     );
     expect(events).toHaveLength(1);
+    expect(events[0].title).toBe('Whole Space Closed 5–9pm');
     expect(events[0].date).toBe('2026-12-18');
+    expect(events[0].start).toBe('17:00');
+    expect(events[0].end).toBe('21:00');
     expect(events[0].impact).toBe('conflict');
+  });
+
+  it('parses JSON-LD Event blocks into Mountain Time', () => {
+    const html = `
+      <html><head>
+        <script type="application/ld+json">
+          {"@type":"Event","name":"Tectonic Trivia","startDate":"2026-12-17T02:00:00.000Z","endDate":"2026-12-17T04:00:00.000Z","url":"/events/trivia"}
+        </script>
+      </head></html>
+    `;
+    const events = parseJsonLdEvents(
+      html,
+      'tectonic-brewing',
+      'https://www.tectonicbrewing.com',
+      '2026-12-12',
+      '2026-12-31'
+    );
+    expect(events).toHaveLength(1);
+    expect(events[0].date).toBe('2026-12-16'); // 02:00Z = Dec 16 19:00 MST
+    expect(events[0].start).toBe('19:00');
+    expect(events[0].end).toBe('21:00');
+    expect(events[0].impact).toBe('conflict');
+  });
+
+  it('parses HTML food truck schedule pages including Dec->Jan rollover', () => {
+    const html = `
+      <div>
+        <h4>Saturday, December 12</h4><p>Schnitzel Wagon</p>
+        <h4>Friday, January 1</h4><p>La Piadina</p>
+      </div>
+    `;
+    const events = parseHtmlFoodTrucks(
+      html,
+      'zwei-brewing',
+      'https://www.zweibrewing.com/food-truck.aspx',
+      '2026-12-11',
+      '2027-01-15'
+    );
+    expect(events).toHaveLength(2);
+    expect(events[0]).toMatchObject({
+      date: '2026-12-12',
+      title: 'Schnitzel Wagon',
+      impact: 'food_truck',
+    });
+    expect(events[1]).toMatchObject({
+      date: '2027-01-01',
+      title: 'La Piadina',
+      impact: 'food_truck',
+    });
   });
 
   it('parses Squarespace JSON payloads', () => {

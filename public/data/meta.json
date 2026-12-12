@@ -1,9 +1,17 @@
 {
-  "syncedAt": "2026-12-12T20:45:54.583Z",
+  "syncedAt": "2026-12-12T21:46:47.981Z",
   "windowStart": "2026-12-11",
   "windowEnd": "2027-02-10",
   "feeds": {
     "alleycat-coffee-house": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "coopersmiths-billiards": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "equinox-brewing": {
       "status": "none",
       "eventCount": 0
     },
@@ -19,6 +27,10 @@
       "status": "none",
       "eventCount": 0
     },
+    "horse-and-dragon": {
+      "status": "none",
+      "eventCount": 0
+    },
     "intersect-brewing": {
       "status": "none",
       "eventCount": 0
@@ -26,6 +38,14 @@
     "maxline-brewing": {
       "status": "ok",
       "eventCount": 50
+    },
+    "mythmaker-brewing": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "new-belgium-brewing": {
+      "status": "none",
+      "eventCount": 0
     },
     "odell-brewing": {
       "status": "none",
@@ -39,6 +59,10 @@
       "status": "none",
       "eventCount": 0
     },
+    "salt-road-brewing": {
+      "status": "none",
+      "eventCount": 0
+    },
     "stodgy-brewing": {
       "status": "none",
       "eventCount": 0
@@ -46,6 +70,10 @@
     "tap-and-handle": {
       "status": "none",
       "eventCount": 0
+    },
+    "tectonic-brewing": {
+      "status": "ok",
+      "eventCount": 18
     },
     "haunted-game-cafe": {
       "status": "ok",
@@ -55,9 +83,17 @@
       "status": "none",
       "eventCount": 0
     },
-    "zwei-brewing": {
+    "the-mayor-of-old-town": {
       "status": "none",
       "eventCount": 0
+    },
+    "wolverine-farm": {
+      "status": "ok",
+      "eventCount": 50
+    },
+    "zwei-brewing": {
+      "status": "none",
+      "eventCount": 27
     }
   }
 }

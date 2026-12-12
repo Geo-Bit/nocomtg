@@ -1,0 +1,32 @@
+id: salt-road-brewing
+name: Salt Road Brewing
+city: Fort Collins
+neighborhood: Old Town
+category: brewery
+address: "321 Old Firehouse Alley, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Salt+Road+Brewing+321+Old+Firehouse+Alley+Fort+Collins+CO"
+website: "https://www.saltroadbrewing.com/"
+calendarUrl: "https://www.saltroadbrewing.com/"
+hours:
+  mon: { open: "12:00", close: "21:00" }
+  tue: { open: "12:00", close: "21:00" }
+  wed: { open: "12:00", close: "21:00" }
+  thu: { open: "12:00", close: "22:00" }
+  fri: { open: "12:00", close: "22:00" }
+  sat: { open: "12:00", close: "22:00" }
+  sun: { open: "12:00", close: "21:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: byo_food
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Outside food welcome from surrounding Old Town restaurants."
+  commanderNotes: "Tucked into Old Firehouse Alley in the former Prost Old Town space — roomy taproom with good tables and open until 10 PM Thu–Sat (9 PM Sun–Wed). Easy to grab takeout from Old Town spots right next door."
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

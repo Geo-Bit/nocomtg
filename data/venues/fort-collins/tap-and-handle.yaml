@@ -25,6 +25,10 @@ mtgProfile:
   cost: purchase_expected
   costNote: "74 craft taps + full pub kitchen (Wednesdays feature $8.50 double smash burgers)."
   commanderNotes: "Rare craft beer spot in Old Town that actually stays open late — 11 PM Sun–Thu and midnight Fri–Sat — with a full kitchen and no noisy trivia nights. Aim for the larger booths/back tables for 4–5 playmats; arrive slightly before dinner rush on Fri/Sat."
+community:
+  tier: local_favorite
+  highlight: "Reliable late-night craft beer & full kitchen spot (11 PM weeknights, midnight Fri/Sat)."
+  source: "Local consensus"
 eventConfidence: low_event_venue
 recurringEvents:
   - title: "Wednesday Smash Burger Special"

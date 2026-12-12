@@ -106,46 +106,46 @@ export function App({ initialData, initialSearch }: AppProps) {
   }, [data, filterState]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
-      <Header meta={data?.meta ?? null} venueCount={data?.venues.length ?? 0} />
+    <div className="flex min-h-screen flex-col bg-[#F7F5F0] text-stone-900">
+      <Header venueCount={data?.venues.length ?? 0} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        <NightPicker state={filterState} cities={cities} onChange={updateFilterState} />
+      <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-6 sm:px-6">
+        <NightPicker state={filterState} onChange={updateFilterState} />
 
-        <FilterBar state={filterState} onChange={updateFilterState} />
+        <FilterBar state={filterState} cities={cities} onChange={updateFilterState} />
 
         {loadError && (
           <div
             role="alert"
-            className="rounded-2xl border border-rose-500/40 bg-rose-950/40 p-5 text-sm text-rose-200"
+            className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-900"
           >
             Could not load venue directory: {loadError}
           </div>
         )}
 
         {!data && !loadError && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-44 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50"
+                className="h-40 animate-pulse rounded-2xl border border-stone-200 bg-white/70"
               />
             ))}
           </div>
         )}
 
         {data && grouped.totalMatched === 0 && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center">
-            <p className="text-base font-semibold text-white">No venues match these filters</p>
-            <p className="mt-1 text-xs text-slate-400">
-              Try clearing a Commander tag filter or broadening your search.
+          <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
+            <p className="text-base font-semibold text-stone-900">No venues match these filters</p>
+            <p className="mt-1 text-xs text-stone-500">
+              Try clearing a Commander filter or broadening your search.
             </p>
             <button
               type="button"
               onClick={() =>
                 updateFilterState({ category: 'all', tags: [], search: '', city: 'all' })
               }
-              className="mt-4 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+              className="mt-4 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-900"
             >
               Reset all filters
             </button>
@@ -168,12 +168,13 @@ export function App({ initialData, initialSearch }: AppProps) {
               bucket="conflict"
               evaluations={grouped.conflict}
               selectedDate={filterState.date}
+              defaultCollapsed
             />
           </div>
         )}
       </main>
 
-      <Footer />
+      <Footer meta={data?.meta ?? null} />
     </div>
   );
 }

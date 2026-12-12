@@ -1,24 +1,18 @@
 import {
-  AlertTriangle,
-  Beer,
   CalendarDays,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Clock,
-  Coffee,
   ExternalLink,
   Flag,
   MapPin,
   Radio,
   Sparkles,
-  Store,
-  Users,
-  Utensils,
-  XCircle,
+  Star,
+  Truck,
 } from 'lucide-react';
 import { useState } from 'react';
 import {
+  formatMinutesShort,
   formatTime12Hour,
   getDayKey,
   type EvaluatedEvent,
@@ -32,62 +26,38 @@ interface VenueCardProps {
   selectedDate: string;
 }
 
-const CATEGORY_META: Record<VenueCategory, { label: string; icon: typeof Beer }> = {
-  brewery: { label: 'Brewery / Taproom', icon: Beer },
-  lgs: { label: 'Game Store', icon: Store },
-  cafe_bar: { label: 'Cafe / Bar', icon: Coffee },
+const CATEGORY_LABELS: Record<VenueCategory, string> = {
+  brewery: 'Brewery',
+  lgs: 'Game Store',
+  cafe_bar: 'Cafe & Bar',
 };
 
-const TABLE_LABELS = {
-  spacious: 'Spacious (4–5+ mats)',
+const TABLE_SHORT = {
+  spacious: 'Big tables',
   medium: 'Medium tables',
   tight: 'Tight tables',
 };
 
-const FOOD_LABELS = {
+const FOOD_SHORT = {
   full_kitchen: 'Full kitchen',
   food_trucks: 'Food trucks',
-  snacks: 'Snacks / light bites',
-  byo_food: 'BYO food OK',
+  snacks: 'Light bites',
+  byo_food: 'BYO food',
   none: 'No food',
 };
 
-const DRINK_LABELS = {
-  beer_craft: 'Craft beer',
-  full_bar: 'Full bar',
-  coffee_tea: 'Coffee & tea',
-  non_alcoholic_only: 'NA drinks',
-};
-
-const COST_LABELS = {
-  free: 'Free open play',
-  purchase_expected: 'Drink/food expected',
-  table_fee: 'Table fee',
-};
-
-function eventBadgeClasses(impact: EventImpact): string {
+function eventRowClasses(impact: EventImpact): string {
   switch (impact) {
     case 'conflict':
-      return 'border-rose-500/40 bg-rose-500/15 text-rose-200';
+      return 'bg-rose-50 text-rose-900 border-rose-200/80';
     case 'busy':
-      return 'border-amber-500/40 bg-amber-500/15 text-amber-200';
+      return 'bg-amber-50 text-amber-900 border-amber-200/80';
     case 'mtg_event':
-      return 'border-violet-400/50 bg-violet-500/20 text-violet-200';
+      return 'bg-violet-50 text-violet-900 border-violet-200/80';
+    case 'food_truck':
+      return 'bg-orange-50/80 text-orange-950 border-orange-200/70';
     case 'info':
-      return 'border-sky-500/35 bg-sky-500/10 text-sky-200';
-  }
-}
-
-function eventImpactLabel(impact: EventImpact): string {
-  switch (impact) {
-    case 'conflict':
-      return 'Conflict';
-    case 'busy':
-      return 'Busy';
-    case 'mtg_event':
-      return 'MTG Event';
-    case 'info':
-      return 'Perk / Info';
+      return 'bg-stone-50 text-stone-700 border-stone-200/80';
   }
 }
 
@@ -106,148 +76,147 @@ function formatRecurringDay(day: string, weeks?: number[]): string {
 
 export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const { venue, bucket, dayHours, overlappingEvents, allEventsOnDate, liveFeedVerified, reason } =
-    evaluation;
+  const {
+    venue,
+    bucket,
+    hoursStatus,
+    dayHours,
+    earlyCloseMinutes,
+    overlappingEvents,
+    allEventsOnDate,
+    liveFeedVerified,
+  } = evaluation;
 
-  const CatIcon = CATEGORY_META[venue.category].icon;
   const selectedDayKey = getDayKey(selectedDate);
 
-  const borderAccent =
-    bucket === 'clear'
-      ? 'border-emerald-500/30 hover:border-emerald-400/50'
-      : bucket === 'check'
-        ? 'border-amber-500/30 hover:border-amber-400/50'
-        : 'border-slate-800 hover:border-slate-700 opacity-90';
+  // Also show any food truck scheduled for the venue today even if its listed end is slightly before window end
+  const foodTrucksToday = allEventsOnDate.filter((e) => e.impact === 'food_truck');
+  const primaryOverlaps = overlappingEvents.filter((e) => e.impact !== 'food_truck');
 
-  const statusPill =
+  const statusBadge =
     bucket === 'clear' ? (
-      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
-        <CheckCircle2 className="h-3.5 w-3.5" />
-        Clear
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+        <span className="h-2 w-2 rounded-full bg-emerald-600" />
+        Open till {formatTime12Hour(dayHours!.close)}
       </span>
     ) : bucket === 'check' ? (
-      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
-        <AlertTriangle className="h-3.5 w-3.5" />
-        Check Calendar
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
+        <span className="h-2 w-2 rounded-full bg-amber-500" />
+        {hoursStatus === 'partial' && earlyCloseMinutes > 0
+          ? `Closes ${formatTime12Hour(dayHours!.close)} (${formatMinutesShort(earlyCloseMinutes)} early)`
+          : `Open till ${formatTime12Hour(dayHours!.close)}`}
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-300">
-        <XCircle className="h-3.5 w-3.5" />
-        {evaluation.hoursStatus === 'closed' ? 'Closed' : 'Conflict'}
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800">
+        <span className="h-2 w-2 rounded-full bg-rose-500" />
+        {hoursStatus === 'closed'
+          ? 'Closed'
+          : hoursStatus === 'closes_too_early'
+            ? `Closes ${formatTime12Hour(dayHours!.close)}`
+            : 'Conflict'}
       </span>
     );
 
+  const metaParts = [
+    CATEGORY_LABELS[venue.category],
+    venue.neighborhood,
+    TABLE_SHORT[venue.mtgProfile.tableSize],
+    FOOD_SHORT[venue.mtgProfile.food],
+    venue.mtgProfile.allAges ? 'All ages' : '21+ evenings',
+  ];
+
   return (
-    <article
-      className={`flex flex-col justify-between rounded-2xl border bg-slate-900/75 p-4 transition sm:p-5 ${borderAccent}`}
-    >
+    <article className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 shadow-2xs transition hover:border-stone-300 hover:shadow-sm">
       <div className="space-y-3">
-        {/* Header row */}
+        {/* Title + clean status */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base font-bold text-white">{venue.name}</h3>
-            </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-400">
-              <span className="inline-flex items-center gap-1 text-slate-300">
-                <CatIcon className="h-3.5 w-3.5 text-emerald-400" />
-                {CATEGORY_META[venue.category].label}
-              </span>
-              <span>·</span>
-              <span>
-                {venue.neighborhood}, {venue.city}
-              </span>
-              {liveFeedVerified && (
-                <>
-                  <span>·</span>
-                  <span
-                    className="inline-flex items-center gap-1 text-emerald-400"
-                    title="Upcoming events synced nightly from this venue's public calendar feed"
-                  >
-                    <Radio className="h-3 w-3" />
-                    Live feed
-                  </span>
-                </>
+              <h3 className="text-[15px] font-semibold tracking-tight text-stone-900">
+                {venue.name}
+              </h3>
+              {venue.community?.tier === 'local_favorite' && (
+                <span
+                  className="inline-flex items-center gap-0.5 text-[11px] font-medium text-amber-700"
+                  title={venue.community.highlight ?? 'Local favorite'}
+                >
+                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                  Favorite
+                </span>
+              )}
+              {venue.community?.tier === 'hidden_gem' && (
+                <span className="text-[11px] font-medium text-emerald-700">Hidden gem</span>
               )}
             </div>
+            <p className="mt-1 text-xs text-stone-500">{metaParts.join(' · ')}</p>
           </div>
-          <div className="shrink-0">{statusPill}</div>
+          <div className="shrink-0 pt-0.5">{statusBadge}</div>
         </div>
 
-        {/* Availability summary & hours */}
-        <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 px-3 py-2.5 text-xs">
-          <p className="font-medium text-slate-200">{reason}</p>
-          <div className="mt-1 flex items-center gap-1.5 text-slate-400">
-            <Clock className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-            <span>
-              {DAY_LABELS[selectedDayKey]} hours:{' '}
-              {dayHours
-                ? `${formatTime12Hour(dayHours.open)} – ${formatTime12Hour(dayHours.close)}`
-                : 'Closed'}
-            </span>
-          </div>
-        </div>
-
-        {/* Overlapping events for the chosen window */}
-        {overlappingEvents.length > 0 && (
+        {/* High-signal contextual callouts (events & food trucks) */}
+        {(primaryOverlaps.length > 0 || foodTrucksToday.length > 0) && (
           <div className="space-y-1.5">
-            {overlappingEvents.map((ev, idx) => (
+            {primaryOverlaps.map((ev, idx) => (
               <div
                 key={`${ev.title}-${ev.start}-${idx}`}
-                className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${eventBadgeClasses(ev.impact)}`}
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs ${eventRowClasses(ev.impact)}`}
               >
-                <div className="flex items-center gap-1.5">
+                <span className="flex min-w-0 items-center gap-1.5 font-medium">
                   {ev.impact === 'mtg_event' && <Sparkles className="h-3.5 w-3.5 shrink-0" />}
-                  <span className="font-semibold">{eventImpactLabel(ev.impact)}:</span>
-                  <span>{ev.title}</span>
-                </div>
-                <span className="shrink-0 text-[11px] opacity-85">{formatEventTime(ev)}</span>
+                  <span className="truncate">{ev.title}</span>
+                </span>
+                <span className="shrink-0 text-[11px] opacity-80">{formatEventTime(ev)}</span>
+              </div>
+            ))}
+
+            {foodTrucksToday.map((truck, idx) => (
+              <div
+                key={`${truck.title}-${idx}`}
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs ${eventRowClasses('food_truck')}`}
+              >
+                <span className="flex min-w-0 items-center gap-1.5 font-medium">
+                  <Truck className="h-3.5 w-3.5 shrink-0 text-orange-700" />
+                  <span className="truncate">Food truck: {truck.title}</span>
+                </span>
+                <span className="shrink-0 text-[11px] opacity-75">{formatEventTime(truck)}</span>
               </div>
             ))}
           </div>
         )}
 
-        {/* Commander profile pills */}
-        <div className="flex flex-wrap gap-1.5 text-[11px]">
-          <span
-            className={`rounded-md border px-2 py-0.5 font-medium ${
-              venue.mtgProfile.tableSize === 'spacious'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                : 'border-slate-700/80 bg-slate-800/70 text-slate-300'
-            }`}
-          >
-            {TABLE_LABELS[venue.mtgProfile.tableSize]}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 text-slate-300">
-            <Utensils className="h-3 w-3 text-slate-400" />
-            {FOOD_LABELS[venue.mtgProfile.food]}
-          </span>
-          <span className="rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 text-slate-300">
-            {DRINK_LABELS[venue.mtgProfile.drinks]}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 text-slate-300">
-            <Users className="h-3 w-3 text-slate-400" />
-            {venue.mtgProfile.allAges ? 'All ages' : '21+ evenings'}
-          </span>
-          <span className="rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 capitalize text-slate-300">
+        {/* Quiet confidence cue */}
+        <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500">
+          {liveFeedVerified ? (
+            <span className="inline-flex items-center gap-1 text-emerald-800/90">
+              <Radio className="h-3 w-3" />
+              Live calendar synced
+            </span>
+          ) : bucket === 'check' && hoursStatus === 'open_full' && primaryOverlaps.length === 0 ? (
+            <span className="text-amber-800/90">No live feed — quick calendar check recommended</span>
+          ) : (
+            <span>
+              {DAY_LABELS[selectedDayKey]}:{' '}
+              {dayHours
+                ? `${formatTime12Hour(dayHours.open)} – ${formatTime12Hour(dayHours.close)}`
+                : 'Closed'}
+            </span>
+          )}
+          <span className="capitalize text-stone-400">
             {venue.mtgProfile.lighting} · {venue.mtgProfile.noise}
-          </span>
-          <span className="rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 text-slate-400">
-            {COST_LABELS[venue.mtgProfile.cost]}
           </span>
         </div>
       </div>
 
-      {/* Action footer */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Quiet link footer */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3">
           <a
             href={venue.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-950/60 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+            className="inline-flex items-center gap-1 font-medium text-stone-600 transition hover:text-stone-950"
           >
-            <MapPin className="h-3.5 w-3.5 text-sky-400" />
+            <MapPin className="h-3.5 w-3.5 text-stone-400" />
             Directions
           </a>
           {venue.calendarUrl && (
@@ -255,15 +224,26 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
               href={venue.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1 font-medium transition ${
                 bucket === 'check'
-                  ? 'border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
-                  : 'border-slate-700/80 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:text-white'
+                  ? 'text-amber-800 hover:text-amber-950'
+                  : 'text-stone-600 hover:text-stone-950'
               }`}
             >
-              <CalendarDays className="h-3.5 w-3.5" />
-              Check Calendar
-              <ExternalLink className="h-3 w-3 opacity-70" />
+              <CalendarDays className="h-3.5 w-3.5 opacity-70" />
+              Calendar
+              <ExternalLink className="h-3 w-3 opacity-60" />
+            </a>
+          )}
+          {venue.foodTruckUrl && (
+            <a
+              href={venue.foodTruckUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-stone-600 transition hover:text-stone-950"
+            >
+              <Truck className="h-3.5 w-3.5 text-stone-400" />
+              Trucks
             </a>
           )}
         </div>
@@ -272,7 +252,7 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition hover:bg-slate-800 hover:text-slate-100"
+          className="inline-flex items-center gap-0.5 font-medium text-stone-500 transition hover:text-stone-900"
         >
           {expanded ? (
             <>
@@ -286,22 +266,31 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
         </button>
       </div>
 
-      {/* Expandable Commander notes, full hours & schedule */}
+      {/* Expandable drawer */}
       {expanded && (
-        <div className="mt-3 space-y-3 border-t border-slate-800/80 pt-3 text-xs text-slate-300">
+        <div className="mt-3 space-y-3 border-t border-stone-100 pt-3.5 text-xs text-stone-600">
+          {venue.community?.highlight && (
+            <p className="rounded-xl bg-amber-50/70 px-3 py-2 text-amber-950">
+              <span className="font-semibold">Community note:</span> {venue.community.highlight}
+              {venue.community.source && (
+                <span className="ml-1 text-amber-800/75">({venue.community.source})</span>
+              )}
+            </p>
+          )}
+
           <div>
-            <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+            <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
               Commander Table Notes
             </h4>
-            <p className="leading-relaxed text-slate-300">{venue.mtgProfile.commanderNotes}</p>
+            <p className="leading-relaxed text-stone-700">{venue.mtgProfile.commanderNotes}</p>
             {venue.mtgProfile.costNote && (
-              <p className="mt-1 text-slate-400">{venue.mtgProfile.costNote}</p>
+              <p className="mt-1 text-stone-500">{venue.mtgProfile.costNote}</p>
             )}
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
                 Weekly Hours
               </h4>
               <ul className="space-y-0.5 text-[11px]">
@@ -312,7 +301,7 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
                     <li
                       key={d}
                       className={`flex justify-between rounded px-1.5 py-0.5 ${
-                        isSelected ? 'bg-emerald-500/15 font-semibold text-emerald-200' : 'text-slate-400'
+                        isSelected ? 'bg-emerald-50 font-semibold text-emerald-900' : 'text-stone-500'
                       }`}
                     >
                       <span>{DAY_LABELS[d]}</span>
@@ -325,17 +314,17 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
               </ul>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {allEventsOnDate.length > 0 && (
                 <div>
-                  <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    All Events on {selectedDate}
+                  <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    Scheduled on {selectedDate}
                   </h4>
                   <ul className="space-y-1 text-[11px]">
                     {allEventsOnDate.map((ev, i) => (
-                      <li key={`${ev.title}-${i}`} className="text-slate-300">
-                        <span className="font-medium text-slate-200">{ev.title}</span>{' '}
-                        <span className="text-slate-500">({formatEventTime(ev)})</span>
+                      <li key={`${ev.title}-${i}`} className="text-stone-700">
+                        <span className="font-medium">{ev.title}</span>{' '}
+                        <span className="text-stone-400">({formatEventTime(ev)})</span>
                       </li>
                     ))}
                   </ul>
@@ -344,13 +333,13 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
 
               {venue.recurringEvents.length > 0 && (
                 <div>
-                  <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Known Recurring Events
+                  <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    Recurring Schedule
                   </h4>
-                  <ul className="space-y-1 text-[11px] text-slate-400">
+                  <ul className="space-y-1 text-[11px] text-stone-500">
                     {venue.recurringEvents.map((rec, i) => (
                       <li key={`${rec.title}-${i}`}>
-                        <span className="text-slate-200">{rec.title}</span> ·{' '}
+                        <span className="font-medium text-stone-700">{rec.title}</span> ·{' '}
                         {formatRecurringDay(rec.day, rec.weeksOfMonth)}{' '}
                         {formatTime12Hour(rec.start)}–{formatTime12Hour(rec.end)}
                       </li>
@@ -361,7 +350,7 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-stone-400">
             <span>
               {venue.address} · Verified {venue.lastVerified}
             </span>
@@ -370,7 +359,7 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
                 href={venue.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 underline-offset-2 hover:text-slate-200 hover:underline"
+                className="text-stone-500 hover:text-stone-900 hover:underline"
               >
                 Website ↗
               </a>
@@ -378,10 +367,10 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
                 href={getReportUpdateUrl(venue)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-slate-400 underline-offset-2 hover:text-amber-300 hover:underline"
+                className="inline-flex items-center gap-1 text-stone-500 hover:text-amber-800 hover:underline"
               >
                 <Flag className="h-3 w-3" />
-                Report outdated info
+                Report update
               </a>
             </div>
           </div>

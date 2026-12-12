@@ -1,0 +1,36 @@
+id: the-mayor-of-old-town
+name: The Mayor of Old Town
+city: Fort Collins
+neighborhood: Old Town
+category: cafe_bar
+address: "632 S Mason St, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Mayor+of+Old+Town+632+S+Mason+St+Fort+Collins+CO"
+website: "https://themayorofoldtown.com/"
+calendarUrl: "https://themayorofoldtown.com/"
+hours:
+  mon: { open: "12:00", close: "22:00" }
+  tue: { open: "12:00", close: "22:00" }
+  wed: { open: "12:00", close: "22:00" }
+  thu: { open: "12:00", close: "22:00" }
+  fri: { open: "12:00", close: "23:00" }
+  sat: { open: "12:00", close: "23:00" }
+  sun: { open: "12:00", close: "22:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: moderate
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "100 craft beer taps + full pub kitchen."
+  commanderNotes: "One of Fort Collins' best craft beer bars — 100 taps, great food, and open until 10 PM Sun–Thu and 11 PM Fri–Sat without noisy trivia nights. Large booths and long tables work great for 4–5 playmats; arrive slightly early on Fri/Sat evenings."
+community:
+  tier: local_favorite
+  highlight: "Nationally acclaimed 100-tap FoCo staple with full kitchen and reliable late hours."
+  source: "Local consensus"
+eventConfidence: low_event_venue
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

@@ -25,6 +25,10 @@ mtgProfile:
   cost: purchase_expected
   costNote: "Coffee, tea, sandwiches, burritos, and pastries available late."
   commanderNotes: "One of Fort Collins' best late-night, non-bar Commander spots — open until midnight every night of the week! Explicitly board-game friendly with big eclectic tables tucked off Laurel & College, no trivia PA systems, and late-night sandwiches & espresso."
+community:
+  tier: local_favorite
+  highlight: "Iconic late-night FoCo hangout — open till midnight daily with big game-friendly tables."
+  source: "r/FortCollins"
 eventConfidence: low_event_venue
 recurringEvents: []
 eventFeed:

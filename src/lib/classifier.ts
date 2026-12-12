@@ -1,20 +1,35 @@
 import type { EventImpact } from './schema';
 
-const FOOD_TRUCK_OR_INFO_PATTERNS = [
+const FOOD_TRUCK_PATTERNS = [
   /\bfood\s*truck/i,
-  /\bhappy\s*hour\b/i,
-  /\bbrewery\s*tour/i,
-  /\btours?\b/i,
-  /\bdouble[- ]punch\b/i,
-  /\bspecial\b/i,
-  /\btapping\b/i,
   /\bburgers?\b/i,
   /\bpizza\b/i,
   /\bsushi\b/i,
   /\btacos?\b/i,
   /\bpiadina\b/i,
   /\bmaki\b/i,
+  /\bschnitzel\b/i,
+  /\bbbq\b/i,
+  /\btaqueria\b/i,
+  /\bwagon\b/i,
+];
+
+const INFO_PATTERNS = [
+  /\bhappy\s*hour\b/i,
+  /\bbrewery\s*tour/i,
+  /\btours?\b/i,
+  /\bdouble[- ]punch\b/i,
+  /\bspecial\b/i,
+  /\btapping\b/i,
   /\bsourdough\b/i,
+];
+
+const PARTIAL_SPACE_BUSY_PATTERNS = [
+  /\bupstairs\s*closed\b/i,
+  /\bpatio\s*closed\b/i,
+  /\bback\s*room\s*closed\b/i,
+  /\bprivate\s*room\b/i,
+  /\bearly\s*close\b/i,
 ];
 
 const LARGE_MTG_BUSY_PATTERNS = [
@@ -100,7 +115,7 @@ export function classifyEventImpact(
 
   // Explicit category wins cleanly for WordPress / ICS feeds (e.g. Maxline Food Trucks vs Live Music)
   if (/\bfood\s*trucks?\b/i.test(categoryText)) {
-    return 'info';
+    return 'food_truck';
   }
   if (/\blive\s*music\b/i.test(categoryText)) {
     return 'conflict';
@@ -114,13 +129,23 @@ export function classifyEventImpact(
     return 'mtg_event';
   }
 
+  // Partial-room closures (e.g. "Upstairs Closed 1:30-4pm") are heads-up, not full-venue conflicts
+  if (PARTIAL_SPACE_BUSY_PATTERNS.some((re) => re.test(title))) {
+    return 'busy';
+  }
+
   // High-impact conflicts (trivia, live music, non-MTG tournaments, private rentals)
   if (CONFLICT_PATTERNS.some((re) => re.test(title) || re.test(categoryText))) {
     return 'conflict';
   }
 
-  // Soft perks (food trucks, specials, tours)
-  if (FOOD_TRUCK_OR_INFO_PATTERNS.some((re) => re.test(title))) {
+  // Dedicated food truck matches
+  if (FOOD_TRUCK_PATTERNS.some((re) => re.test(title))) {
+    return 'food_truck';
+  }
+
+  // Soft perks (happy hour, specials, tours)
+  if (INFO_PATTERNS.some((re) => re.test(title))) {
     return 'info';
   }
 

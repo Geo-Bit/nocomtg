@@ -7,6 +7,7 @@ address: "4612 S Mason St #120, Fort Collins, CO 80525"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Zwei+Brewing+4612+S+Mason+St+Fort+Collins+CO"
 website: "https://www.zweibrewing.com/"
 calendarUrl: "https://www.zweibrewing.com/events.aspx"
+foodTruckUrl: "https://www.zweibrewing.com/food-truck.aspx"
 hours:
   mon: { open: "11:00", close: "21:00" }
   tue: { open: "11:00", close: "21:00" }
@@ -35,4 +36,7 @@ recurringEvents:
     notes: "Liter stein special — great quiet night for a pod."
 eventFeed:
   type: none
+foodTruckFeed:
+  type: html_food_trucks
+  url: "https://www.zweibrewing.com/food-truck.aspx"
 lastVerified: "2026-12-12"

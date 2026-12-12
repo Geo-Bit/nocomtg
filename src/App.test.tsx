@@ -104,11 +104,16 @@ describe('App UI', () => {
     expect(screen.getByText('Gilded Goat Brewing — Midtown')).toBeInTheDocument();
   });
 
-  it('filters by category and expands venue details on click', () => {
+  it('auto-compacts Conflict or Closed by default and expands on click, filters by category, and expands details', () => {
     render(<App initialData={MOCK_DATA} initialSearch="?date=2026-12-15&start=18:00&end=21:00" />);
 
-    // On Tuesday 2026-12-15, Gilded Goat has Trivia Night -> Conflict!
-    expect(screen.getByText(/Conflict: Trivia Night/i)).toBeInTheDocument();
+    // On Tuesday 2026-12-15, Gilded Goat has Trivia Night -> Conflict, auto-collapsed by default!
+    expect(screen.getByRole('heading', { name: 'Conflict or Closed' })).toBeInTheDocument();
+    expect(screen.queryByText('Trivia Night')).not.toBeInTheDocument();
+
+    // Expanding Conflict or Closed reveals the Trivia Night conflict card
+    fireEvent.click(screen.getByRole('button', { name: /Conflict or Closed/i }));
+    expect(screen.getByText('Trivia Night')).toBeInTheDocument();
 
     // Filter to Breweries only
     fireEvent.click(screen.getByRole('button', { name: 'Breweries' }));

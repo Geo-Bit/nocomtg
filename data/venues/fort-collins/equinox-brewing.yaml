@@ -1,0 +1,66 @@
+id: equinox-brewing
+name: Equinox Brewing
+city: Fort Collins
+neighborhood: Old Town
+category: brewery
+address: "133 Remington St, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Equinox+Brewing+133+Remington+St+Fort+Collins+CO"
+website: "https://www.equinoxbrewing.com/"
+calendarUrl: "https://www.equinoxbrewing.com/"
+hours:
+  mon: { open: "14:00", close: "20:00" }
+  tue: { open: "14:00", close: "20:00" }
+  wed: { open: "14:00", close: "20:00" }
+  thu: { open: "12:00", close: "22:00" }
+  fri: { open: "12:00", close: "22:00" }
+  sat: { open: "12:00", close: "22:00" }
+  sun: { open: "12:00", close: "19:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: quiet
+  allAges: true
+  food: food_trucks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Postcard Pizza serves Detroit-style pizza Thu–Sun evenings; outside food welcome."
+  commanderNotes: "Beloved Old Town public-house taproom with a relaxed, TV-free atmosphere, great beer garden, and Detroit-style Postcard Pizza Thu–Sun evenings. Open until 10 PM Thu–Sat — awesome for Friday/Saturday Commander (skip Thursday Trivia at 7 PM)."
+community:
+  tier: local_favorite
+  highlight: "Chill, conversation-friendly Old Town taproom with Postcard Pizza Thu–Sun."
+  source: "r/FortCollins"
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Thursday Trivia Night"
+    day: thu
+    start: "19:00"
+    end: "21:00"
+    impact: conflict
+    notes: "Weekly Thursday trivia fills indoor tables."
+  - title: "Postcard Pizza Pop-Up"
+    day: thu
+    start: "16:30"
+    end: "20:30"
+    impact: food_truck
+    notes: "Detroit-style pizza served Thu–Sun evenings."
+  - title: "Postcard Pizza Pop-Up"
+    day: fri
+    start: "16:30"
+    end: "20:30"
+    impact: food_truck
+    notes: "Detroit-style pizza served Thu–Sun evenings."
+  - title: "Postcard Pizza Pop-Up"
+    day: sat
+    start: "16:30"
+    end: "20:30"
+    impact: food_truck
+    notes: "Detroit-style pizza served Thu–Sun evenings."
+  - title: "Postcard Pizza Pop-Up"
+    day: sun
+    start: "16:00"
+    end: "19:00"
+    impact: food_truck
+    notes: "Detroit-style pizza served Thu–Sun evenings."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

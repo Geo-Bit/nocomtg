@@ -6,7 +6,8 @@ export type FilterTag =
   | 'drinks_alcohol'
   | 'all_ages'
   | 'quiet_bright'
-  | 'free';
+  | 'free'
+  | 'local_favorite';
 
 export interface AppFilterState {
   date: string;
@@ -26,6 +27,7 @@ const VALID_TAGS = new Set<FilterTag>([
   'all_ages',
   'quiet_bright',
   'free',
+  'local_favorite',
 ]);
 
 export function formatLocalDateISO(date: Date): string {
