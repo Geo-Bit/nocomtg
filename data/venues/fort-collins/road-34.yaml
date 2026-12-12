@@ -1,0 +1,38 @@
+id: road-34
+name: Road 34 Deli & Tavern
+city: Fort Collins
+neighborhood: Campus West
+category: cafe_bar
+address: "1213 W Elizabeth St, Fort Collins, CO 80521"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Road+34+1213+W+Elizabeth+St+Fort+Collins+CO"
+website: "https://www.road34.com/"
+calendarUrl: "https://www.road34.com/"
+hours:
+  mon: { open: "11:00", close: "02:00" }
+  tue: { open: "11:00", close: "02:00" }
+  wed: { open: "11:00", close: "02:00" }
+  thu: { open: "11:00", close: "02:00" }
+  fri: { open: "11:00", close: "02:00" }
+  sat: { open: "11:00", close: "02:00" }
+  sun: { open: "11:00", close: "02:00" }
+mtgProfile:
+  tableSize: medium
+  lighting: dim
+  noise: lively
+  allAges: false
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "Deli sandwiches & craft beer bar; 21+ in the evenings."
+  commanderNotes: "Campus West staple open until 2:00 AM daily — great late-night fallback when every taproom has closed at 9 or 10 PM. Much calmer for Magic on Sun–Wed nights; Fri/Sat gets loud and crowded with CSU students. (Note: the bike shop closes earlier, the bar/deli stays open late.)"
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Wednesday Bike Shop Group Ride"
+    day: wed
+    start: "18:15"
+    end: "20:00"
+    impact: busy
+    notes: "Riders often gather at the bar post-ride."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

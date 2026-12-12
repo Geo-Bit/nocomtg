@@ -1,0 +1,63 @@
+{
+  "syncedAt": "2026-12-12T20:44:05.363Z",
+  "windowStart": "2026-12-11",
+  "windowEnd": "2027-02-10",
+  "feeds": {
+    "alleycat-coffee-house": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "foxfire-games": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "gilded-goat-midtown": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "gryphon-games": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "intersect-brewing": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "maxline-brewing": {
+      "status": "ok",
+      "eventCount": 50
+    },
+    "odell-brewing": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "prost-brewing-foco": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "road-34": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "stodgy-brewing": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "tap-and-handle": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "haunted-game-cafe": {
+      "status": "ok",
+      "eventCount": 53
+    },
+    "the-lyric": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "zwei-brewing": {
+      "status": "none",
+      "eventCount": 0
+    }
+  }
+}

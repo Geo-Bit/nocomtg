@@ -1,0 +1,32 @@
+id: intersect-brewing
+name: Intersect Brewing
+city: Fort Collins
+neighborhood: West FoCo
+category: brewery
+address: "2160 W Drake Rd A-1, Fort Collins, CO 80526"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Intersect+Brewing+2160+W+Drake+Rd+Fort+Collins+CO"
+website: "https://www.intersectbrewing.com/"
+calendarUrl: "https://www.intersectbrewing.com/"
+hours:
+  mon: { open: "15:00", close: "21:00" }
+  tue: { open: "15:00", close: "21:00" }
+  wed: { open: "15:00", close: "21:00" }
+  thu: { open: "15:00", close: "21:00" }
+  fri: { open: "13:00", close: "21:00" }
+  sat: { open: "13:00", close: "21:00" }
+  sun: { open: "13:00", close: "18:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: moderate
+  noise: moderate
+  allAges: true
+  food: snacks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Craft beer, wine, NA beers/kombucha, and taproom food menu."
+  commanderNotes: "Relaxed neighborhood taproom tucked near Drake & Taft Hill with 2,000 sq ft of indoor seating, pinball, vinyl records, and great NA drink choices. Good for earlier evening pods (5–9 PM) since they close at 9 PM."
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

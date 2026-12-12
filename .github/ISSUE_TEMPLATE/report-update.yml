@@ -1,0 +1,35 @@
+name: Report Outdated Venue Info
+description: Flag changed hours, a new recurring event conflict, a calendar feed URL, or a closed venue
+title: "Update venue: "
+labels: ["venue-update"]
+body:
+  - type: input
+    id: venue_name
+    attributes:
+      label: Venue Name
+      placeholder: "e.g., Maxline Brewing (maxline-brewing)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: update_type
+    attributes:
+      label: What changed?
+      options:
+        - Opening / closing hours
+        - Recurring weekly or monthly event (trivia, live music, MTG night, etc.)
+        - Public calendar / ICS feed URL
+        - Commander table / food / vibe notes
+        - Venue permanently closed
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details & Source Link
+      description: Share the updated hours, event schedule, or link where it's listed.
+      placeholder: "They now stay open until 10 PM on Thursdays, and moved Trivia to Wednesdays 7–9 PM."
+    validations:
+      required: true

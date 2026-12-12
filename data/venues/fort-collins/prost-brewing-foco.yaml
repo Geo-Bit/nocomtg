@@ -1,0 +1,32 @@
+id: prost-brewing-foco
+name: Prost Brewing Co. — Fort Collins
+city: Fort Collins
+neighborhood: Midtown
+category: brewery
+address: "1510 S College Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Prost+Brewing+1510+S+College+Ave+Fort+Collins+CO"
+website: "https://prostbrewing.com/"
+calendarUrl: "https://prostbrewing.com/"
+hours:
+  mon: { open: "14:00", close: "21:00" }
+  tue: { open: "14:00", close: "21:00" }
+  wed: { open: "14:00", close: "21:00" }
+  thu: { open: "14:00", close: "21:00" }
+  fri: { open: "14:00", close: "22:00" }
+  sat: { open: "12:00", close: "22:00" }
+  sun: { open: "12:00", close: "20:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: snacks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "German-style lagers & pretzels/light bites."
+  commanderNotes: "Long German bierhall communal tables are practically built for 4–5 Commander playmats side by side. Open until 10 PM Fri/Sat and 9 PM Mon–Thu."
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

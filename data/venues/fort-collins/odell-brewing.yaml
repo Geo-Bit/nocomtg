@@ -1,0 +1,50 @@
+id: odell-brewing
+name: Odell Brewing Company
+city: Fort Collins
+neighborhood: Old Town East
+category: brewery
+address: "800 E Lincoln Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Odell+Brewing+Company+800+E+Lincoln+Ave+Fort+Collins+CO"
+website: "https://www.odellbrewing.com/taproom/fort-collins/"
+calendarUrl: "https://www.odellbrewing.com/taproom/fort-collins/"
+hours:
+  mon: { open: "12:00", close: "21:00" }
+  tue: { open: "12:00", close: "21:00" }
+  wed: { open: "12:00", close: "21:00" }
+  thu: { open: "12:00", close: "21:00" }
+  fri: { open: "11:00", close: "21:00" }
+  sat: { open: "11:00", close: "21:00" }
+  sun: { open: "11:00", close: "20:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: lively
+  allAges: true
+  food: food_trucks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Daily food trucks on site; no outside alcohol."
+  commanderNotes: "Iconic FoCo taproom with huge indoor & patio tables and daily food trucks. Weeknights (Mon–Thu) are much easier for grabbing a big 5-person table than packed Fri/Sat afternoons. Closes at 9 PM."
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Brewery Tours"
+    day: fri
+    start: "13:00"
+    end: "16:00"
+    impact: info
+    notes: "Tours at 1 PM and 3 PM."
+  - title: "Brewery Tours"
+    day: sat
+    start: "13:00"
+    end: "16:00"
+    impact: info
+    notes: "Tours at 1 PM and 3 PM; taproom gets busy on Saturday afternoons."
+  - title: "Brewery Tours"
+    day: sun
+    start: "13:00"
+    end: "16:00"
+    impact: info
+    notes: "Tours at 1 PM and 3 PM."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

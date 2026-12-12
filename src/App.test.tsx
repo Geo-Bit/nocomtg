@@ -1,0 +1,122 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { App, type AppData } from './App';
+
+const MOCK_DATA: AppData = {
+  venues: [
+    {
+      id: 'haunted-game-cafe',
+      name: 'The Haunted Game Cafe',
+      city: 'Fort Collins',
+      neighborhood: 'Midtown',
+      category: 'lgs',
+      address: '3307 S College Ave #107',
+      mapsUrl: 'https://maps.google.com/?q=haunted',
+      website: 'https://www.hauntedgamecafe.com/',
+      calendarUrl: 'https://www.hauntedgamecafe.com/pages/calendar-and-event-info',
+      hours: {
+        mon: { open: '11:00', close: '19:00' },
+        tue: { open: '11:00', close: '19:00' },
+        wed: { open: '10:00', close: '22:00' },
+        thu: { open: '10:00', close: '22:00' },
+        fri: { open: '10:00', close: '22:00' },
+        sat: { open: '10:00', close: '22:00' },
+        sun: { open: '11:00', close: '19:00' },
+      },
+      mtgProfile: {
+        tableSize: 'spacious',
+        lighting: 'bright',
+        noise: 'moderate',
+        allAges: true,
+        food: 'snacks',
+        drinks: 'coffee_tea',
+        cost: 'free',
+        commanderNotes: 'Huge gaming tables.',
+      },
+      eventConfidence: 'live_feed',
+      recurringEvents: [],
+      eventFeed: { type: 'ics', url: 'https://example.com/hgc.ics' },
+      lastVerified: '2026-12-12',
+    },
+    {
+      id: 'gilded-goat-midtown',
+      name: 'Gilded Goat Brewing — Midtown',
+      city: 'Fort Collins',
+      neighborhood: 'Midtown',
+      category: 'brewery',
+      address: '3500 S College Ave #194',
+      mapsUrl: 'https://maps.google.com/?q=gilded',
+      website: 'https://www.gildedgoatbrewing.com/',
+      calendarUrl: 'https://www.gildedgoatbrewing.com/calendars',
+      hours: {
+        mon: { open: '13:00', close: '21:00' },
+        tue: { open: '13:00', close: '21:00' },
+        wed: { open: '13:00', close: '21:00' },
+        thu: { open: '13:00', close: '21:00' },
+        fri: { open: '12:00', close: '21:00' },
+        sat: { open: '12:00', close: '21:00' },
+        sun: { open: '12:00', close: '19:00' },
+      },
+      mtgProfile: {
+        tableSize: 'spacious',
+        lighting: 'bright',
+        noise: 'moderate',
+        allAges: true,
+        food: 'byo_food',
+        drinks: 'beer_craft',
+        cost: 'purchase_expected',
+        commanderNotes: 'Upstairs mezzanine tables.',
+      },
+      eventConfidence: 'check_calendar',
+      recurringEvents: [
+        {
+          title: 'Trivia Night',
+          day: 'tue',
+          start: '19:00',
+          end: '21:00',
+          impact: 'conflict',
+        },
+      ],
+      eventFeed: { type: 'none' },
+      lastVerified: '2026-12-12',
+    },
+  ],
+  events: [],
+  meta: {
+    syncedAt: '2026-12-12T20:00:00.000Z',
+    windowStart: '2026-12-11',
+    windowEnd: '2027-02-10',
+    feeds: {
+      'haunted-game-cafe': { status: 'ok', eventCount: 5 },
+      'gilded-goat-midtown': { status: 'none', eventCount: 0 },
+    },
+  },
+};
+
+describe('App UI', () => {
+  it('groups venues into Clear and Check Calendar / Conflict for a selected night', () => {
+    // 2026-12-17 is Thursday: HGC open till 22:00 (live ok -> Clear), Gilded Goat closes at 21:00 (1h early -> Check)
+    render(<App initialData={MOCK_DATA} initialSearch="?date=2026-12-17&start=18:00&end=22:00" />);
+
+    expect(screen.getByRole('heading', { name: 'Clear to Play' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Check Calendar' })).toBeInTheDocument();
+    expect(screen.getByText('The Haunted Game Cafe')).toBeInTheDocument();
+    expect(screen.getByText('Gilded Goat Brewing — Midtown')).toBeInTheDocument();
+  });
+
+  it('filters by category and expands venue details on click', () => {
+    render(<App initialData={MOCK_DATA} initialSearch="?date=2026-12-15&start=18:00&end=21:00" />);
+
+    // On Tuesday 2026-12-15, Gilded Goat has Trivia Night -> Conflict!
+    expect(screen.getByText(/Conflict: Trivia Night/i)).toBeInTheDocument();
+
+    // Filter to Breweries only
+    fireEvent.click(screen.getByRole('button', { name: 'Breweries' }));
+    expect(screen.queryByText('The Haunted Game Cafe')).not.toBeInTheDocument();
+    expect(screen.getByText('Gilded Goat Brewing — Midtown')).toBeInTheDocument();
+
+    // Expand details drawer
+    fireEvent.click(screen.getByRole('button', { name: /Details/i }));
+    expect(screen.getByText(/Upstairs mezzanine tables/i)).toBeInTheDocument();
+  });
+});

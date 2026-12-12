@@ -1,0 +1,32 @@
+id: alleycat-coffee-house
+name: Alleycat Coffee House
+city: Fort Collins
+neighborhood: Campus / Old Town
+category: cafe_bar
+address: "120 W Laurel St, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Alleycat+Coffee+House+120+W+Laurel+St+Fort+Collins+CO"
+website: "https://www.alleycatcoffeehouse.net/"
+calendarUrl: "https://www.alleycatcoffeehouse.net/"
+hours:
+  mon: { open: "07:00", close: "24:00" }
+  tue: { open: "07:00", close: "24:00" }
+  wed: { open: "07:00", close: "24:00" }
+  thu: { open: "07:00", close: "24:00" }
+  fri: { open: "07:00", close: "24:00" }
+  sat: { open: "07:00", close: "24:00" }
+  sun: { open: "07:00", close: "24:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: moderate
+  noise: quiet
+  allAges: true
+  food: full_kitchen
+  drinks: coffee_tea
+  cost: purchase_expected
+  costNote: "Coffee, tea, sandwiches, burritos, and pastries available late."
+  commanderNotes: "One of Fort Collins' best late-night, non-bar Commander spots — open until midnight every night of the week! Explicitly board-game friendly with big eclectic tables tucked off Laurel & College, no trivia PA systems, and late-night sandwiches & espresso."
+eventConfidence: low_event_venue
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

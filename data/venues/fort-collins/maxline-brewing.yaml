@@ -1,0 +1,33 @@
+id: maxline-brewing
+name: Maxline Brewing
+city: Fort Collins
+neighborhood: Midtown
+category: brewery
+address: "2724 McClelland Dr #190, Fort Collins, CO 80525"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Maxline+Brewing+2724+McClelland+Dr+Fort+Collins+CO"
+website: "https://maxlinebrewing.com/"
+calendarUrl: "https://maxlinebrewing.com/whats-happening/"
+hours:
+  mon: { open: "12:00", close: "21:00" }
+  tue: { open: "12:00", close: "21:00" }
+  wed: { open: "12:00", close: "21:00" }
+  thu: { open: "12:00", close: "21:00" }
+  fri: { open: "12:00", close: "22:00" }
+  sat: { open: "11:00", close: "22:00" }
+  sun: { open: "12:00", close: "19:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: food_trucks
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Craft beer & NA options; rotating food trucks parked daily."
+  commanderNotes: "Welcoming Midtown taproom with big wooden tables that easily handle a 4–5 player Commander pod, plus daily food trucks right outside. Open until 10 PM Fri/Sat (9 PM Mon–Thu). Live music and food truck schedule syncs automatically."
+eventConfidence: live_feed
+recurringEvents: []
+eventFeed:
+  type: ics
+  url: "https://maxlinebrewing.com/events.ics"
+lastVerified: "2026-12-12"

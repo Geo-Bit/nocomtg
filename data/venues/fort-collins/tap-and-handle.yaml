@@ -1,0 +1,38 @@
+id: tap-and-handle
+name: Tap and Handle
+city: Fort Collins
+neighborhood: Old Town
+category: cafe_bar
+address: "307 S College Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tap+and+Handle+307+S+College+Ave+Fort+Collins+CO"
+website: "https://tapandhandle.com/"
+calendarUrl: "https://tapandhandle.com/"
+hours:
+  mon: { open: "11:30", close: "23:00" }
+  tue: { open: "11:30", close: "23:00" }
+  wed: { open: "11:30", close: "23:00" }
+  thu: { open: "11:30", close: "23:00" }
+  fri: { open: "11:30", close: "24:00" }
+  sat: { open: "11:30", close: "24:00" }
+  sun: { open: "11:30", close: "23:00" }
+mtgProfile:
+  tableSize: medium
+  lighting: moderate
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "74 craft taps + full pub kitchen (Wednesdays feature $8.50 double smash burgers)."
+  commanderNotes: "Rare craft beer spot in Old Town that actually stays open late — 11 PM Sun–Thu and midnight Fri–Sat — with a full kitchen and no noisy trivia nights. Aim for the larger booths/back tables for 4–5 playmats; arrive slightly before dinner rush on Fri/Sat."
+eventConfidence: low_event_venue
+recurringEvents:
+  - title: "Wednesday Smash Burger Special"
+    day: wed
+    start: "11:30"
+    end: "23:00"
+    impact: info
+    notes: "$8.50 double smash burgers all day — awesome perk for a Wednesday Commander night."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

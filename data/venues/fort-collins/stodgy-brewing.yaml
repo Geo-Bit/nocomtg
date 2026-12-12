@@ -1,0 +1,65 @@
+id: stodgy-brewing
+name: Stodgy Brewing Company
+city: Fort Collins
+neighborhood: West FoCo
+category: brewery
+address: "1802 Laporte Ave, Fort Collins, CO 80521"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Stodgy+Brewing+Company+1802+Laporte+Ave+Fort+Collins+CO"
+website: "https://stodgybrewing.com/"
+calendarUrl: "https://stodgybrewing.com/events/"
+hours:
+  mon: { open: "13:00", close: "21:00" }
+  tue: { open: "13:00", close: "21:00" }
+  wed: { open: "13:00", close: "21:00" }
+  thu: { open: "13:00", close: "21:00" }
+  fri: { open: "12:00", close: "22:00" }
+  sat: { open: "11:00", close: "22:00" }
+  sun: { open: "12:00", close: "19:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: byo_food
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Taproom drinks; private rooms also reservable online."
+  commanderNotes: "Cozy northwest Fort Collins taproom with great indoor tables, a huge patio in warm weather, and reservable private spaces. Watch out for recurring 1st/3rd Tuesday fiddle jams, 1st/3rd Wednesday Euchre, and 3rd Thursday Painting with a Twist."
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Old Time Fiddle Jam"
+    day: tue
+    weeksOfMonth: [1, 3, 5]
+    start: "18:30"
+    end: "20:30"
+    impact: conflict
+    notes: "Live acoustic jam in taproom on 1st, 3rd, and 5th Tuesdays."
+  - title: "Shut Up & Write!"
+    day: tue
+    start: "18:30"
+    end: "20:00"
+    impact: busy
+    notes: "Quiet writing group in taproom."
+  - title: "Euchre Tournament"
+    day: wed
+    weeksOfMonth: [1, 3]
+    start: "17:30"
+    end: "20:30"
+    impact: conflict
+    notes: "1st & 3rd Wednesdays — fills indoor tables."
+  - title: "Painting with a Twist"
+    day: thu
+    weeksOfMonth: [3]
+    start: "18:30"
+    end: "20:30"
+    impact: conflict
+    notes: "3rd Thursday hosted painting event."
+  - title: "Mahjong at Stodgy"
+    day: sat
+    start: "14:00"
+    end: "17:00"
+    impact: busy
+    notes: "Hosted in the private room; main taproom stays open."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

@@ -1,0 +1,40 @@
+{
+  "name": "nocomtg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find Magic: The Gathering & Commander friendly venues in Fort Collins and Northern Colorado.",
+  "scripts": {
+    "dev": "vite",
+    "sync": "tsx scripts/sync-events.ts",
+    "validate": "tsx scripts/sync-events.ts --validate-only",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.1.0",
+    "node-ical": "^0.21.0",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.3",
+    "vitest": "^3.1.2",
+    "yaml": "^2.7.1"
+  }
+}

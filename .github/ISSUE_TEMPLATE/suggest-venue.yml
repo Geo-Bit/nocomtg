@@ -1,0 +1,59 @@
+name: Suggest a Venue
+description: Suggest a Fort Collins or Northern Colorado spot that's great for Magic / Commander nights
+title: "Suggest venue: "
+labels: ["venue-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow **NoCoMTG**! Share what you know about a brewery, game store, cafe, or bar with good tables for Magic: The Gathering.
+
+  - type: input
+    id: venue_name
+    attributes:
+      label: Venue Name
+      placeholder: "e.g., Purpose Brewing & Cellars"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: city
+    attributes:
+      label: City
+      options:
+        - Fort Collins
+        - Loveland
+        - Timnath
+        - Windsor
+        - Greeley
+        - Other Northern Colorado
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Venue Type
+      options:
+        - Brewery / Taproom
+        - Local Game Store (LGS)
+        - Cafe / Bar / Restaurant
+    validations:
+      required: true
+
+  - type: input
+    id: address_or_link
+    attributes:
+      label: Website / Google Maps Link (and Calendar URL if known)
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: mtg_notes
+    attributes:
+      label: Why is it good for Commander / Magic?
+      description: Mention table space for 4–5 playmats, lighting, noise, food/drinks, late hours, or known recurring events (like Trivia Tuesdays).
+      placeholder: "Big back tables fit 5 playmats easily, open until 10 PM Fri/Sat, trivia on Thursdays 7–9 PM..."
+    validations:
+      required: true

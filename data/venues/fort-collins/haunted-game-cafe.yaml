@@ -1,0 +1,45 @@
+id: haunted-game-cafe
+name: The Haunted Game Cafe
+city: Fort Collins
+neighborhood: Midtown
+category: lgs
+address: "3307 S College Ave #107, Fort Collins, CO 80525"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Haunted+Game+Cafe+3307+S+College+Ave+Fort+Collins+CO"
+website: "https://www.hauntedgamecafe.com/"
+calendarUrl: "https://www.hauntedgamecafe.com/pages/calendar-and-event-info"
+hours:
+  mon: { open: "11:00", close: "19:00" }
+  tue: { open: "11:00", close: "19:00" }
+  wed: { open: "10:00", close: "22:00" }
+  thu: { open: "10:00", close: "22:00" }
+  fri: { open: "10:00", close: "22:00" }
+  sat: { open: "10:00", close: "22:00" }
+  sun: { open: "11:00", close: "19:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: snacks
+  drinks: coffee_tea
+  cost: free
+  costNote: "Free casual play; optional table reservations available online."
+  commanderNotes: "Fort Collins' flagship board game cafe & MTG store. Huge dedicated gaming tables easily fit 4–5 Commander playmats, bright overhead lighting, espresso/cafe drinks, and Magic singles on site. Open until 10 PM Wed–Sat."
+eventConfidence: live_feed
+recurringEvents:
+  - title: "Friday Night Magic (Casual)"
+    day: fri
+    start: "18:00"
+    end: "22:00"
+    impact: mtg_event
+    notes: "Casual Magic & FNM; check live calendar for draft/format details."
+  - title: "Casual Commander"
+    day: sat
+    start: "13:00"
+    end: "18:00"
+    impact: mtg_event
+    notes: "Open casual Commander pods — no advance registration needed."
+eventFeed:
+  type: ics
+  url: "https://calendar.google.com/calendar/ical/hauntedgamecafe%40gmail.com/public/basic.ics"
+lastVerified: "2026-12-12"

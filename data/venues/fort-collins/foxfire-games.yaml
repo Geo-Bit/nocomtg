@@ -1,0 +1,32 @@
+id: foxfire-games
+name: Foxfire Games
+city: Fort Collins
+neighborhood: Campus West
+category: lgs
+address: "1228 W Elizabeth St Ste C4 & C5, Fort Collins, CO 80521"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Foxfire+Games+1228+W+Elizabeth+St+Fort+Collins+CO"
+website: "https://www.foxfiregamestore.com/"
+calendarUrl: "https://www.foxfiregamestore.com/events"
+hours:
+  mon: { open: "12:00", close: "22:00" }
+  tue: { open: "12:00", close: "22:00" }
+  wed: { open: "12:00", close: "22:00" }
+  thu: { open: "12:00", close: "22:00" }
+  fri: { open: "12:00", close: "22:00" }
+  sat: { open: "10:00", close: "22:00" }
+  sun: { open: "12:00", close: "18:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: snacks
+  drinks: non_alcoholic_only
+  cost: free
+  costNote: "Free open play; private game room rentable for up to 8 players."
+  commanderNotes: "One of the few Fort Collins game stores open until 10 PM every weeknight (Mon–Sat). Hosts daily rotating tabletop/TCG events — check their Google Calendar before heading over, or reserve their private 8-person game room for a guaranteed pod table."
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"
