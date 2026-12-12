@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T20:44:05.363Z",
+  "syncedAt": "2026-12-12T20:45:54.583Z",
   "windowStart": "2026-12-11",
   "windowEnd": "2027-02-10",
   "feeds": {
@@ -49,7 +49,7 @@
     },
     "haunted-game-cafe": {
       "status": "ok",
-      "eventCount": 53
+      "eventCount": 54
     },
     "the-lyric": {
       "status": "none",

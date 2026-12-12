@@ -76,20 +76,11 @@ function normalizeUrl(raw: unknown): string | undefined {
   return undefined;
 }
 
-export function toUtcParts(dt: Date): DenverParts {
-  const y = dt.getUTCFullYear();
-  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(dt.getUTCDate()).padStart(2, '0');
-  const hh = String(dt.getUTCHours()).padStart(2, '0');
-  const mm = String(dt.getUTCMinutes()).padStart(2, '0');
-  return { date: `${y}-${m}-${d}`, time: `${hh}:${mm}` };
-}
-
-function buildEventRecordFromParts(
+function buildEventRecord(
   venueId: string,
   title: string,
-  startParts: DenverParts,
-  endParts: DenverParts | undefined,
+  startDate: Date,
+  endDate: Date | undefined,
   allDay: boolean,
   description: string,
   categories: string[],
@@ -100,6 +91,7 @@ function buildEventRecordFromParts(
   const cleanedTitle = cleanText(title);
   if (!cleanedTitle) return null;
 
+  const startParts = toDenverParts(startDate);
   if (startParts.date < windowStartISO || startParts.date > windowEndISO) {
     return null;
   }
@@ -110,7 +102,12 @@ function buildEventRecordFromParts(
   if (allDay) {
     start = '00:00';
     end = '24:00';
-  } else if (endParts) {
+  } else {
+    const resolvedEnd =
+      endDate && !Number.isNaN(endDate.getTime()) && endDate > startDate
+        ? endDate
+        : new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+    const endParts = toDenverParts(resolvedEnd);
     end = endParts.time === '00:00' ? '24:00' : endParts.time;
   }
 
@@ -129,41 +126,6 @@ function buildEventRecordFromParts(
     ...(url ? { url } : {}),
     ...(cleanedDesc ? { description: cleanedDesc } : {}),
   };
-}
-
-function buildEventRecord(
-  venueId: string,
-  title: string,
-  startDate: Date,
-  endDate: Date | undefined,
-  allDay: boolean,
-  description: string,
-  categories: string[],
-  url: string | undefined,
-  windowStartISO: string,
-  windowEndISO: string
-): SyncedEvent | null {
-  const startParts = toDenverParts(startDate);
-  let endParts: DenverParts | undefined;
-  if (!allDay) {
-    const resolvedEnd =
-      endDate && !Number.isNaN(endDate.getTime()) && endDate > startDate
-        ? endDate
-        : new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
-    endParts = toDenverParts(resolvedEnd);
-  }
-  return buildEventRecordFromParts(
-    venueId,
-    title,
-    startParts,
-    endParts,
-    allDay,
-    description,
-    categories,
-    url,
-    windowStartISO,
-    windowEndISO
-  );
 }
 
 export function parseIcsEvents(
@@ -191,8 +153,11 @@ export function parseIcsEvents(
       ev.end && ev.end > ev.start ? ev.end.getTime() - ev.start.getTime() : 2 * 60 * 60 * 1000;
 
     if (ev.rrule) {
-      const rruleTz = ev.rrule.options.tzid;
-      const occurrences = ev.rrule.between(windowStart, windowEnd, true);
+      const hasRruleTz = Boolean(ev.rrule.options.tzid);
+      // Pad query range by 1 day on each side to account for rrule's host-offset shift
+      const paddedStart = new Date(windowStart.getTime() - 24 * 60 * 60 * 1000);
+      const paddedEnd = new Date(windowEnd.getTime() + 24 * 60 * 60 * 1000);
+      const occurrences = ev.rrule.between(paddedStart, paddedEnd, true);
       const exdates = new Set<string>();
       if (ev.exdate) {
         for (const ex of Object.values(ev.exdate)) {
@@ -202,61 +167,32 @@ export function parseIcsEvents(
         }
       }
 
-      for (const occStart of occurrences) {
-        // When RRULE has a TZID (e.g. America/Denver), rrule.between() stores floating
-        // wall-clock local time inside the Date's UTC fields rather than a true UTC instant.
-        const occIsWallClock = Boolean(rruleTz);
-        const occDateKey = occIsWallClock ? toUtcParts(occStart).date : toDenverParts(occStart).date;
+      for (const rawOcc of occurrences) {
+        // rrule.js shifts TZID-aware occurrences by -getTimezoneOffset() so their UTC fields
+        // match the host's local clock; adding getTimezoneOffset() restores the true UTC instant.
+        const occStart = hasRruleTz
+          ? new Date(rawOcc.getTime() + rawOcc.getTimezoneOffset() * 60_000)
+          : rawOcc;
+        const occDateKey = toDenverParts(occStart).date;
         if (exdates.has(occDateKey)) continue;
 
         const override = ev.recurrences?.[occDateKey] as (VEvent & { datetype?: string }) | undefined;
-        if (override?.start) {
-          const record = buildEventRecord(
-            venueId,
-            typeof override.summary === 'string' ? override.summary : baseTitle,
-            override.start,
-            override.end ?? new Date(override.start.getTime() + durationMs),
-            override.datetype === 'date',
-            typeof override.description === 'string' ? override.description : baseDesc,
-            categories,
-            normalizeUrl(override.url) ?? url,
-            windowStartISO,
-            windowEndISO
-          );
-          if (record) results.push(record);
-          continue;
-        }
+        const actualStart = override?.start ?? occStart;
+        const actualEnd = override?.end ?? new Date(actualStart.getTime() + durationMs);
 
-        if (occIsWallClock) {
-          const occEnd = new Date(occStart.getTime() + durationMs);
-          const record = buildEventRecordFromParts(
-            venueId,
-            baseTitle,
-            toUtcParts(occStart),
-            allDay ? undefined : toUtcParts(occEnd),
-            allDay,
-            baseDesc,
-            categories,
-            url,
-            windowStartISO,
-            windowEndISO
-          );
-          if (record) results.push(record);
-        } else {
-          const record = buildEventRecord(
-            venueId,
-            baseTitle,
-            occStart,
-            new Date(occStart.getTime() + durationMs),
-            allDay,
-            baseDesc,
-            categories,
-            url,
-            windowStartISO,
-            windowEndISO
-          );
-          if (record) results.push(record);
-        }
+        const record = buildEventRecord(
+          venueId,
+          override && typeof override.summary === 'string' ? override.summary : baseTitle,
+          actualStart,
+          actualEnd,
+          override ? override.datetype === 'date' : allDay,
+          override && typeof override.description === 'string' ? override.description : baseDesc,
+          categories,
+          normalizeUrl(override?.url) ?? url,
+          windowStartISO,
+          windowEndISO
+        );
+        if (record) results.push(record);
       }
     } else {
       const record = buildEventRecord(

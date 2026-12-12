@@ -562,6 +562,17 @@
   },
   {
     "venueId": "haunted-game-cafe",
+    "title": "SWU Casual Play",
+    "date": "2026-12-11",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "busy",
+    "source": "feed",
+    "description": "Come play with other Star Wars: Unlimited players in this casual event! $2 entry fee. Must bring your own deck. No prizes or structured play, but a weekly play promo pack for coming."
+  },
+  {
+    "venueId": "haunted-game-cafe",
     "title": "MTG Casual Commander",
     "date": "2026-12-12",
     "start": "13:00",
@@ -961,17 +972,6 @@
   },
   {
     "venueId": "haunted-game-cafe",
-    "title": "Pokémon League Challenge",
-    "date": "2027-01-27",
-    "start": "18:30",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "conflict",
-    "source": "feed",
-    "description": "Join us for the Haunted Game Cafe's monthly League Challenge for the Pokemon TCG! League Challenge events are entry-level competitions, great for players of all experience levels, where competitors can earn Championship Points (CP) in a Standard-format tournament. Players need to"
-  },
-  {
-    "venueId": "haunted-game-cafe",
     "title": "Pokémon Casual League Play",
     "date": "2027-01-27",
     "start": "18:30",
@@ -980,6 +980,17 @@
     "impact": "conflict",
     "source": "feed",
     "description": "The Haunted Game Cafe has a shiny new Pokémon League! Our casual League playtimes are a fun and accessible way for Pokémon TCG fans to get together and play regardless of experience level or skill. Using your own cards, you can play, trade, and even earn cool prizes with other Po"
+  },
+  {
+    "venueId": "haunted-game-cafe",
+    "title": "Pokémon League Challenge",
+    "date": "2027-01-27",
+    "start": "18:30",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "conflict",
+    "source": "feed",
+    "description": "Join us for the Haunted Game Cafe's monthly League Challenge for the Pokemon TCG! League Challenge events are entry-level competitions, great for players of all experience levels, where competitors can earn Championship Points (CP) in a Standard-format tournament. Players need to"
   },
   {
     "venueId": "haunted-game-cafe",
