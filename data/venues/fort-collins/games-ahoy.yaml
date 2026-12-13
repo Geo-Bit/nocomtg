@@ -24,9 +24,31 @@ mtgProfile:
   drinks: non_alcoholic_only
   cost: free
   costNote: "Local video & tabletop game store open till 9 PM Mon–Sat."
-  commanderNotes: "Midtown Fort Collins game shop mentioned on r/FortCollins alongside Haunted Game Cafe and Gryphon Games. Open until 9 PM Mon–Sat (7 PM Sun); check their Facebook page for weekly TCG/Magic event nights."
+  commanderNotes: "Official Wizards Play Network (WPN) store in Midtown Fort Collins that hosts FREE Open Play Commander Nights every Monday, Friday, and Saturday at 6 PM (no entry or table fee). Open until 9 PM Mon–Sat."
+community:
+  tier: local_favorite
+  highlight: "WPN store with FREE Open Play Commander Mon, Fri & Sat nights — no table fee."
+  source: "Wizards Event Locator / r/FortCollins"
 eventConfidence: check_calendar
-recurringEvents: []
+recurringEvents:
+  - title: "FREE Open Play Commander Night"
+    day: mon
+    start: "18:00"
+    end: "21:00"
+    impact: mtg_event
+    notes: "Bring a group or join pick-up pods — no entry or table fee."
+  - title: "FREE Open Play Commander Night"
+    day: fri
+    start: "18:00"
+    end: "21:00"
+    impact: mtg_event
+    notes: "Bring a group or join pick-up pods — no entry or table fee."
+  - title: "FREE Open Play Commander Night"
+    day: sat
+    start: "18:00"
+    end: "21:00"
+    impact: mtg_event
+    notes: "Bring a group or join pick-up pods — no entry or table fee."
 eventFeed:
   type: none
 lastVerified: "2026-12-12"

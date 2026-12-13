@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-13T03:56:26.848Z",
+  "syncedAt": "2026-12-13T04:01:40.349Z",
   "windowStart": "2026-12-11",
   "windowEnd": "2027-02-10",
   "feeds": {
@@ -47,14 +47,6 @@
       "status": "none",
       "eventCount": 0
     },
-    "high-point-bar": {
-      "status": "none",
-      "eventCount": 0
-    },
-    "horse-and-dragon": {
-      "status": "none",
-      "eventCount": 0
-    },
     "intersect-brewing": {
       "status": "none",
       "eventCount": 0
@@ -75,27 +67,11 @@
       "status": "none",
       "eventCount": 0
     },
-    "pour-brothers": {
-      "status": "none",
-      "eventCount": 0
-    },
     "prost-brewing-foco": {
       "status": "none",
       "eventCount": 0
     },
-    "purpose-brewing": {
-      "status": "none",
-      "eventCount": 0
-    },
-    "road-34": {
-      "status": "none",
-      "eventCount": 0
-    },
     "salt-road-brewing": {
-      "status": "none",
-      "eventCount": 0
-    },
-    "scrumpys-cider-bar": {
       "status": "none",
       "eventCount": 0
     },
@@ -120,10 +96,6 @@
       "eventCount": 0
     },
     "the-mayor-of-old-town": {
-      "status": "none",
-      "eventCount": 0
-    },
-    "trailhead-tavern": {
       "status": "none",
       "eventCount": 0
     },

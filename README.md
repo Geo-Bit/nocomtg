@@ -38,6 +38,8 @@ npm run dev       # Start local dev server
 
 ## Adding a Venue or City
 
+**Curation standard:** NoCoMTG is intentionally curated for comfortable 4–5 player Commander/Magic sessions rather than listing every bar in town. Venues should have readable lighting, clean tables that fit 4–5 playmats, reasonable conversation noise (no dim/loud college dive bars), and a welcoming stance toward multi-hour tabletop play.
+
 1. Copy an existing file from `data/venues/fort-collins/` into `data/venues/<city-slug>/<venue-id>.yaml` (e.g. `data/venues/loveland/my-brewery.yaml`).
 2. Fill in hours (`HH:MM`, supporting `"24:00"` for midnight and `"01:00"`/`"02:00"` for past-midnight closes), Commander table notes, known recurring events, and an optional public `eventFeed` (`ics`, `tribe_events`, `squarespace`).
 3. Run `npm run sync && npm test` to validate the schema and test any configured feed.
@@ -45,12 +47,13 @@ npm run dev       # Start local dev server
 
 ---
 
-## Custom Domain Setup (Optional, e.g., `nocomtg.com`)
+## Custom Domain (`nocomtg.com` via Cloudflare)
 
-When ready to attach a custom domain:
-1. Add a `public/CNAME` file containing `nocomtg.com` (or configure it in **Settings → Pages → Custom domain**).
-2. Point your registrar's DNS A/ALIAS records to GitHub Pages and enable **Enforce HTTPS**.
-3. The app uses relative asset paths (`base: './'`), so it works cleanly on both `github.io/nocomtg/` and a root custom domain with no code changes.
+The site is configured for `https://nocomtg.com` via `public/CNAME` and GitHub Pages.
+
+Required Cloudflare DNS records (set **Proxy status: DNS only / grey cloud** while GitHub issues the TLS certificate):
+- `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `CNAME` `www` → `geo-bit.github.io`
 
 ---
 
