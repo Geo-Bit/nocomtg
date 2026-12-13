@@ -6,7 +6,7 @@ category: lgs
 address: "2721 S College Ave, Fort Collins, CO 80525"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Games+Ahoy+2721+S+College+Ave+Fort+Collins+CO"
 website: "https://www.facebook.com/gamesahoy/"
-calendarUrl: "https://www.facebook.com/gamesahoy/"
+calendarUrl: "https://calendar.google.com/calendar/u/0/embed?src=23236e6cca2ecb5f860db5a5da75ada27f70cfe56a1c42545f5b7806af7367fe@group.calendar.google.com&ctz=America/Denver"
 hours:
   mon: { open: "11:00", close: "21:00" }
   tue: { open: "11:00", close: "21:00" }
@@ -29,7 +29,7 @@ community:
   tier: local_favorite
   highlight: "WPN store with FREE Open Play Commander Mon, Fri & Sat nights — no table fee."
   source: "Wizards Event Locator / r/FortCollins"
-eventConfidence: check_calendar
+eventConfidence: live_feed
 recurringEvents:
   - title: "FREE Open Play Commander Night"
     day: mon
@@ -50,5 +50,7 @@ recurringEvents:
     impact: mtg_event
     notes: "Bring a group or join pick-up pods — no entry or table fee."
 eventFeed:
-  type: none
-lastVerified: "2026-12-12"
+  type: ics
+  url: "https://calendar.google.com/calendar/ical/23236e6cca2ecb5f860db5a5da75ada27f70cfe56a1c42545f5b7806af7367fe%40group.calendar.google.com/public/basic.ics"
+  titleExclude: "\\(Longmont\\)(?!.*Foco)"
+lastVerified: "2026-12-13"

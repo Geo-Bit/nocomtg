@@ -6,7 +6,7 @@ category: brewery
 address: "1035 S Taft Hill Rd, Fort Collins, CO 80521"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mythmaker+Brewing+1035+S+Taft+Hill+Rd+Fort+Collins+CO"
 website: "https://www.mythmakerbrewing.com/"
-calendarUrl: "https://www.mythmakerbrewing.com/"
+calendarUrl: "https://www.mythmakerbrewing.com/home/events-food-truck-calendar"
 hours:
   mon: { open: "12:00", close: "21:00" }
   tue: { open: "12:00", close: "21:00" }
@@ -29,7 +29,7 @@ community:
   tier: hidden_gem
   highlight: "Chill west-side taproom that rarely feels overcrowded Thu–Sun for a casual card night."
   source: "Local pick"
-eventConfidence: check_calendar
+eventConfidence: live_feed
 recurringEvents:
   - title: "Monday Trivia Night"
     day: mon
@@ -50,5 +50,6 @@ recurringEvents:
     impact: conflict
     notes: "Weekly themed bingo starting at 6 PM."
 eventFeed:
-  type: none
-lastVerified: "2026-12-12"
+  type: ics
+  url: "https://calendar.google.com/calendar/ical/c_50raf1sssnkevsaiokod7rgjjg%40group.calendar.google.com/public/basic.ics"
+lastVerified: "2026-12-13"

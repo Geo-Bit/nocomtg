@@ -6,7 +6,7 @@ category: brewery
 address: "2160 W Drake Rd A-1, Fort Collins, CO 80526"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Intersect+Brewing+2160+W+Drake+Rd+Fort+Collins+CO"
 website: "https://www.intersectbrewing.com/"
-calendarUrl: "https://www.intersectbrewing.com/"
+calendarUrl: "https://www.intersectbrewing.com/events-1"
 hours:
   mon: { open: "15:00", close: "21:00" }
   tue: { open: "15:00", close: "21:00" }
@@ -25,8 +25,15 @@ mtgProfile:
   cost: purchase_expected
   costNote: "Craft beer, wine, NA beers/kombucha, and taproom food menu."
   commanderNotes: "Relaxed neighborhood taproom tucked near Drake & Taft Hill with 2,000 sq ft of indoor seating, pinball, vinyl records, and great NA drink choices. Good for earlier evening pods (5–9 PM) since they close at 9 PM."
-eventConfidence: check_calendar
-recurringEvents: []
+eventConfidence: live_feed
+recurringEvents:
+  - title: "Trivia Thursdays!"
+    day: thu
+    start: "18:30"
+    end: "20:30"
+    impact: conflict
+    notes: "Weekly Thursday trivia in the taproom."
 eventFeed:
-  type: none
-lastVerified: "2026-12-12"
+  type: squarespace
+  url: "https://www.intersectbrewing.com/events-1?format=json"
+lastVerified: "2026-12-13"

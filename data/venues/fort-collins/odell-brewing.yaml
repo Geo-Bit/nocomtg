@@ -6,7 +6,7 @@ category: brewery
 address: "800 E Lincoln Ave, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Odell+Brewing+Company+800+E+Lincoln+Ave+Fort+Collins+CO"
 website: "https://www.odellbrewing.com/taproom/fort-collins/"
-calendarUrl: "https://www.odellbrewing.com/taproom/fort-collins/"
+calendarUrl: "https://www.eventbrite.com/o/odell-brewing-fort-collins-68437702783"
 hours:
   mon: { open: "12:00", close: "21:00" }
   tue: { open: "12:00", close: "21:00" }
@@ -25,14 +25,26 @@ mtgProfile:
   cost: purchase_expected
   costNote: "Daily food trucks on site; no outside alcohol."
   commanderNotes: "Iconic FoCo taproom with huge indoor & patio tables and daily food trucks. Weeknights (Mon–Thu) are much easier for grabbing a big 5-person table than packed Fri/Sat afternoons. Closes at 9 PM."
-eventConfidence: check_calendar
+eventConfidence: live_feed
 recurringEvents:
-  - title: "Monday Trivia Night"
+  - title: "Trivia Night @ Odell FoCo"
     day: mon
     start: "18:00"
     end: "20:00"
     impact: conflict
     notes: "Weekly Monday trivia starting at 6 PM."
+  - title: "Open Game Nights at Odell Brewing Co."
+    day: tue
+    start: "16:00"
+    end: "20:30"
+    impact: mtg_event
+    notes: "Weekly Tuesday open tabletop & card game night!"
+  - title: "Run Club - Odell FoCo"
+    day: tue
+    start: "17:45"
+    end: "19:30"
+    impact: busy
+    notes: "Run/Walk club gathers on Tuesdays — taproom gets busier around 6:30 PM."
   - title: "Brewery Tours"
     day: fri
     start: "13:00"
@@ -52,5 +64,6 @@ recurringEvents:
     impact: info
     notes: "Tours at 1 PM and 3 PM."
 eventFeed:
-  type: none
-lastVerified: "2026-12-12"
+  type: eventbrite
+  url: "https://www.eventbrite.com/o/odell-brewing-fort-collins-68437702783"
+lastVerified: "2026-12-13"

@@ -12,6 +12,16 @@ const FOOD_TRUCK_PATTERNS = [
   /\bbbq\b/i,
   /\btaqueria\b/i,
   /\bwagon\b/i,
+  /\blobster\b/i,
+  /\bmomos\b/i,
+  /\bquisine\b/i,
+  /\bafrican\s*food\b/i,
+  /\bcatrina/i,
+  /\bsouthern\s*soul\b/i,
+  /\bantojitos\b/i,
+  /\bdumpling/i,
+  /\bnoodles?\b/i,
+  /\bcrepes?\b/i,
 ];
 
 const INFO_PATTERNS = [
@@ -19,6 +29,8 @@ const INFO_PATTERNS = [
   /\bbrewery\s*tour/i,
   /\btours?\b/i,
   /\bdouble[- ]punch\b/i,
+  /\bwine\s*wednesdays?\b/i,
+  /\bopen\s*gaming\b/i,
   /\bspecial\b/i,
   /\btapping\b/i,
   /\bsourdough\b/i,
@@ -55,6 +67,7 @@ const MTG_EVENT_PATTERNS = [
   /\bpioneer\b/i,
   /\bcube\s*draft\b/i,
   /\btwo[- ]headed\s*giant\b/i,
+  /\bopen\s*game\s*nights?\b/i,
 ];
 
 const CONFLICT_PATTERNS = [

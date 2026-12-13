@@ -25,7 +25,7 @@ mtgProfile:
   cost: purchase_expected
   costNote: "Nearby Foothills Mall restaurants make grabbing food easy."
   commanderNotes: "The upstairs mezzanine ('the mezz') overlooks the brewhouse with plenty of table space and bright lighting for a 4–5 player Commander pod — just double-check it isn't booked for a private party. Skip Tuesday Trivia and Wednesday Bingo."
-eventConfidence: check_calendar
+eventConfidence: live_feed
 recurringEvents:
   - title: "Double-Punch Mondays"
     day: mon
@@ -46,5 +46,6 @@ recurringEvents:
     impact: conflict
     notes: "Weekly bingo fills taproom tables."
 eventFeed:
-  type: none
-lastVerified: "2026-12-12"
+  type: squarespace
+  url: "https://www.gildedgoatbrewing.com/midtown-events?format=json"
+lastVerified: "2026-12-13"

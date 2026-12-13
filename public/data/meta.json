@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-13T15:25:58.611Z",
+  "syncedAt": "2026-12-13T15:39:32.993Z",
   "windowStart": "2026-12-12",
   "windowEnd": "2027-02-11",
   "feeds": {
@@ -28,16 +28,16 @@
       "eventCount": 0
     },
     "foxfire-games": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 130
     },
     "games-ahoy": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 109
     },
     "gilded-goat-midtown": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 15
     },
     "gnebriated-gnome": {
       "status": "none",
@@ -48,24 +48,24 @@
       "eventCount": 0
     },
     "intersect-brewing": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 3
     },
     "maxline-brewing": {
       "status": "ok",
       "eventCount": 50
     },
     "mythmaker-brewing": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 81
     },
     "new-belgium-brewing": {
       "status": "ok",
       "eventCount": 57
     },
     "odell-brewing": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 10
     },
     "prost-brewing-foco": {
       "status": "none",
@@ -76,8 +76,8 @@
       "eventCount": 0
     },
     "stodgy-brewing": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 2
     },
     "tap-and-handle": {
       "status": "none",
@@ -100,8 +100,8 @@
       "eventCount": 0
     },
     "verboten-brewing-north": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 4
     },
     "wolverine-farm": {
       "status": "ok",

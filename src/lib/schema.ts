@@ -64,11 +64,16 @@ export const EventFeedSchema = z
       'json_ld',
       'spothopper',
       'new_belgium',
+      'eventbrite',
+      'mec_rss',
+      'stodgy_html',
       'html_food_trucks',
       'rss',
       'none',
     ]),
     url: z.string().url().optional(),
+    locationFilter: z.string().optional(),
+    titleExclude: z.string().optional(),
   })
   .refine((feed) => feed.type === 'none' || Boolean(feed.url), {
     message: 'Feed URL is required when eventFeed.type is not "none"',

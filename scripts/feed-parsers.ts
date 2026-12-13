@@ -525,6 +525,252 @@ export function parseSpotHopperEvents(
   return deduplicateFeedEvents(results);
 }
 
+const WEEKDAY_INDEX: Record<string, number> = {
+  sunday: 0,
+  sun: 0,
+  monday: 1,
+  mon: 1,
+  tuesday: 2,
+  tue: 2,
+  wednesday: 3,
+  wed: 3,
+  thursday: 4,
+  thu: 4,
+  friday: 5,
+  fri: 5,
+  saturday: 6,
+  sat: 6,
+};
+
+function addDaysISO(baseISO: string, days: number): string {
+  const [y, m, d] = baseISO.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+}
+
+function parse12HourClock(raw: string): string | null {
+  const m = raw.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
+  if (!m) return null;
+  let h = Number(m[1]) % 12;
+  if (m[3].toLowerCase() === 'pm') h += 12;
+  const min = m[2] ?? '00';
+  return `${String(h).padStart(2, '0')}:${min}`;
+}
+
+function addHoursHHMM(hhmm: string, hours: number): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  const total = Math.min(1440, h * 60 + m + hours * 60);
+  if (total === 1440) return '24:00';
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/**
+ * Parses Eventbrite organizer pages (<section ...eventCardDetails...>).
+ * Resolves relative date strings ("Today", "Tomorrow", "Tuesday", "Sun, Dec 20") relative to todayISO in Mountain Time.
+ */
+export function parseEventbriteOrganizerHtml(
+  html: string,
+  venueId: string,
+  todayISO: string,
+  windowStartISO: string,
+  windowEndISO: string
+): SyncedEvent[] {
+  const results: SyncedEvent[] = [];
+  const cards = [...html.matchAll(/<section[^>]+eventCardDetails[^>]*>([\s\S]*?)<\/section>/gi)];
+  const [todayY, todayM, todayD] = todayISO.split('-').map(Number);
+  const todayDow = new Date(Date.UTC(todayY, todayM - 1, todayD)).getUTCDay();
+
+  for (const cm of cards) {
+    const block = cm[1];
+    const rawHref = block.match(/href="([^"]+)"/i)?.[1];
+    const title = cleanText(block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i)?.[1] ?? '');
+    if (!title) continue;
+
+    const paragraphs = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((p) => cleanText(p[1]))
+      .filter(Boolean);
+
+    const dateLine = paragraphs.find((p) => /•/.test(p));
+    if (!dateLine) continue;
+
+    const [datePartRaw, timePartRaw] = dateLine.split('•').map((s) => s.trim());
+    if (!datePartRaw || !timePartRaw) continue;
+
+    const timeMatch = timePartRaw.match(/(\d{1,2}(?::\d{2})?\s*(?:AM|PM))/i);
+    const start = timeMatch ? parse12HourClock(timeMatch[1]) : null;
+    if (!start) continue;
+    const end = addHoursHHMM(start, 2);
+
+    let dateISO: string | null = null;
+    if (/^today$/i.test(datePartRaw)) {
+      dateISO = todayISO;
+    } else if (/^tomorrow$/i.test(datePartRaw)) {
+      dateISO = addDaysISO(todayISO, 1);
+    } else if (WEEKDAY_INDEX[datePartRaw.toLowerCase()] !== undefined) {
+      const targetDow = WEEKDAY_INDEX[datePartRaw.toLowerCase()];
+      const diff = (targetDow - todayDow + 7) % 7 || 7;
+      dateISO = addDaysISO(todayISO, diff);
+    } else {
+      const md = datePartRaw.match(/([A-Za-z]+)\s+(\d{1,2})(?:,?\s+(\d{4}))?/);
+      if (md && MONTH_INDEX[md[1].toLowerCase()]) {
+        const monthNum = MONTH_INDEX[md[1].toLowerCase()];
+        const dayNum = Number(md[2]);
+        let year = md[3] ? Number(md[3]) : todayY;
+        if (!md[3] && todayM >= 11 && monthNum <= 4) year = todayY + 1;
+        dateISO = `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+      }
+    }
+
+    if (!dateISO || dateISO < windowStartISO || dateISO > windowEndISO) continue;
+
+    let url: string | undefined;
+    if (rawHref) {
+      try {
+        url = new URL(rawHref, 'https://www.eventbrite.com').toString();
+      } catch {
+        url = undefined;
+      }
+    }
+
+    const impact = classifyEventImpact(title, '', []);
+    results.push({
+      venueId,
+      title,
+      date: dateISO,
+      start,
+      end,
+      allDay: false,
+      impact,
+      source: 'feed',
+      ...(url ? { url } : {}),
+    });
+  }
+
+  return deduplicateFeedEvents(results);
+}
+
+/**
+ * Parses WordPress Modern Events Calendar (MEC) RSS feeds (e.g., Verboten Brewing),
+ * supporting optional locationFilter for multi-location breweries.
+ */
+export function parseMecRssFeed(
+  xml: string,
+  venueId: string,
+  windowStartISO: string,
+  windowEndISO: string,
+  locationFilter?: string
+): SyncedEvent[] {
+  const results: SyncedEvent[] = [];
+  const items = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
+
+  for (const item of items) {
+    const title = cleanText(item.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '');
+    const link = cleanText(item.match(/<link>([\s\S]*?)<\/link>/i)?.[1] ?? '');
+    const startDate = cleanText(item.match(/<mec:startDate>([\s\S]*?)<\/mec:startDate>/i)?.[1] ?? '');
+    const startHourRaw = cleanText(item.match(/<mec:startHour>([\s\S]*?)<\/mec:startHour>/i)?.[1] ?? '');
+    const endHourRaw = cleanText(item.match(/<mec:endHour>([\s\S]*?)<\/mec:endHour>/i)?.[1] ?? '');
+    const location = cleanText(item.match(/<mec:location>([\s\S]*?)<\/mec:location>/i)?.[1] ?? '');
+    const category = cleanText(item.match(/<mec:category>([\s\S]*?)<\/mec:category>/i)?.[1] ?? '');
+    const desc = cleanText(
+      (item.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/i)?.[1] ??
+        item.match(/<description>([\s\S]*?)<\/description>/i)?.[1] ??
+        '')
+    ).slice(0, 280);
+
+    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) continue;
+    if (startDate < windowStartISO || startDate > windowEndISO) continue;
+    if (locationFilter && !location.toLowerCase().includes(locationFilter.toLowerCase())) {
+      continue;
+    }
+
+    const start = parse12HourClock(startHourRaw) ?? '18:00';
+    let end = parse12HourClock(endHourRaw);
+    if (!end || end <= start) {
+      end = addHoursHHMM(start, 2);
+    }
+
+    const impact = classifyEventImpact(title, desc, category ? [category] : []);
+    results.push({
+      venueId,
+      title,
+      date: startDate,
+      start,
+      end,
+      allDay: false,
+      impact,
+      source: 'feed',
+      ...(link && /^https?:\/\//.test(link) ? { url: link } : {}),
+      ...(desc ? { description: desc } : {}),
+    });
+  }
+
+  return deduplicateFeedEvents(results);
+}
+
+/**
+ * Parses Stodgy Brewing's static /events/ page Featured Events ("Title" followed by "Weekday, MM/DD: H:MM PM - H:MM PM").
+ */
+export function parseStodgyEventsHtml(
+  html: string,
+  venueId: string,
+  sourceUrl: string,
+  windowStartISO: string,
+  windowEndISO: string
+): SyncedEvent[] {
+  const startYear = Number(windowStartISO.slice(0, 4));
+  const startMonth = Number(windowStartISO.slice(5, 7));
+
+  const lines = html
+    .replace(/<script[\s\S]*?<\/script>/gi, '\n')
+    .replace(/<style[\s\S]*?<\/style>/gi, '\n')
+    .replace(/<[^>]+>/g, '\n')
+    .split('\n')
+    .map((l) => cleanText(l))
+    .filter(Boolean);
+
+  const featuredDateRe =
+    /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s*(\d{1,2})\/(\d{1,2}):\s*(\d{1,2}:\d{2}\s*[AP]M)\s*-\s*(\d{1,2}:\d{2}\s*[AP]M)$/i;
+
+  const results: SyncedEvent[] = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const m = lines[i].match(featuredDateRe);
+    if (!m) continue;
+    const title = lines[i - 1];
+    if (!title || /^featured events$/i.test(title)) continue;
+
+    const monthNum = Number(m[1]);
+    const dayNum = Number(m[2]);
+    let year = startYear;
+    if (startMonth >= 11 && monthNum <= 4) year = startYear + 1;
+
+    const dateISO = `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+    if (dateISO < windowStartISO || dateISO > windowEndISO) continue;
+
+    const start = parse12HourClock(m[3]);
+    const end = parse12HourClock(m[4]);
+    if (!start || !end) continue;
+
+    const desc = lines[i + 1] && !featuredDateRe.test(lines[i + 1]) ? lines[i + 1].slice(0, 280) : '';
+    const impact = classifyEventImpact(title, desc, []);
+
+    results.push({
+      venueId,
+      title,
+      date: dateISO,
+      start,
+      end,
+      allDay: false,
+      impact,
+      source: 'feed',
+      url: sourceUrl,
+      ...(desc ? { description: desc } : {}),
+    });
+  }
+
+  return deduplicateFeedEvents(results);
+}
+
 /**
  * Parses New Belgium Brewing's Fort Collins page (EventsCarouselModule for Upcoming Events + Food Trucks,
  * plus the ADJUSTED HOURS holiday closure block).

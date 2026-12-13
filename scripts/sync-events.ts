@@ -11,12 +11,15 @@ import {
 } from '../src/lib/schema';
 import {
   deduplicateFeedEvents,
+  parseEventbriteOrganizerHtml,
   parseHtmlFoodTrucks,
   parseIcsEvents,
   parseJsonLdEvents,
+  parseMecRssFeed,
   parseNewBelgiumEvents,
   parseSpotHopperEvents,
   parseSquarespaceJson,
+  parseStodgyEventsHtml,
   parseTribeEventsJson,
   toDenverParts,
 } from './feed-parsers';
@@ -26,7 +29,9 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const VENUES_DIR = path.join(ROOT_DIR, 'data', 'venues');
 const OUT_DIR = path.join(ROOT_DIR, 'public', 'data');
 
-const USER_AGENT = 'NoCoMTG-EventSync/1.0 (+https://github.com/Geo-Bit/nocomtg)';
+const USER_AGENT = 'NoCoMTG-EventSync/1.0 (+https://nocomtg.com)';
+const BROWSER_USER_AGENT =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const FETCH_TIMEOUT_MS = 15_000;
 const SYNC_DAYS_AHEAD = 60;
 
@@ -73,20 +78,29 @@ export async function loadAndValidateVenues(venuesDir = VENUES_DIR): Promise<Ven
   return venues.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-async function fetchWithTimeout(url: string): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    return await fetch(url, {
-      headers: {
-        'User-Agent': USER_AGENT,
-        Accept: 'text/calendar, application/json, application/xml, text/plain, */*',
-      },
-      signal: controller.signal,
-    });
-  } finally {
-    clearTimeout(timer);
+async function fetchWithTimeout(url: string, useBrowserUa = false): Promise<Response> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    try {
+      return await fetch(url, {
+        headers: {
+          'User-Agent': useBrowserUa ? BROWSER_USER_AGENT : USER_AGENT,
+          Accept: 'text/calendar, application/json, application/xml, text/html, text/plain, */*',
+        },
+        signal: controller.signal,
+      });
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 750));
+      }
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr;
 }
 
 async function fetchSingleFeed(
@@ -98,47 +112,57 @@ async function fetchSingleFeed(
   windowEndISO: string
 ): Promise<SyncedEvent[]> {
   if (feed.type === 'none' || !feed.url) return [];
-  const res = await fetchWithTimeout(feed.url);
+  const res = await fetchWithTimeout(feed.url, feed.type === 'eventbrite');
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} ${res.statusText}`);
   }
 
+  let parsed: SyncedEvent[] = [];
   if (feed.type === 'ics') {
     const text = await res.text();
-    return parseIcsEvents(text, venue.id, windowStart, windowEnd);
-  }
-  if (feed.type === 'tribe_events') {
+    parsed = parseIcsEvents(text, venue.id, windowStart, windowEnd);
+  } else if (feed.type === 'tribe_events') {
     const json = await res.json();
-    return parseTribeEventsJson(json, venue.id, windowStartISO, windowEndISO);
-  }
-  if (feed.type === 'squarespace') {
+    parsed = parseTribeEventsJson(json, venue.id, windowStartISO, windowEndISO);
+  } else if (feed.type === 'squarespace') {
     const json = await res.json();
-    return parseSquarespaceJson(json, venue.id, venue.website, windowStartISO, windowEndISO);
-  }
-  if (feed.type === 'json_ld') {
+    parsed = parseSquarespaceJson(json, venue.id, venue.website, windowStartISO, windowEndISO);
+  } else if (feed.type === 'json_ld') {
     const html = await res.text();
-    return parseJsonLdEvents(html, venue.id, venue.website, windowStartISO, windowEndISO);
-  }
-  if (feed.type === 'spothopper') {
+    parsed = parseJsonLdEvents(html, venue.id, venue.website, windowStartISO, windowEndISO);
+  } else if (feed.type === 'spothopper') {
     const html = await res.text();
-    return parseSpotHopperEvents(html, venue.id, feed.url, windowStartISO, windowEndISO);
-  }
-  if (feed.type === 'new_belgium') {
+    parsed = parseSpotHopperEvents(html, venue.id, feed.url, windowStartISO, windowEndISO);
+  } else if (feed.type === 'new_belgium') {
     const html = await res.text();
-    return parseNewBelgiumEvents(html, venue.id, feed.url, windowStartISO, windowEndISO);
-  }
-  if (feed.type === 'html_food_trucks') {
+    parsed = parseNewBelgiumEvents(html, venue.id, feed.url, windowStartISO, windowEndISO);
+  } else if (feed.type === 'eventbrite') {
     const html = await res.text();
-    return parseHtmlFoodTrucks(html, venue.id, feed.url, windowStartISO, windowEndISO);
-  }
-  if (feed.type === 'rss') {
+    const todayISO = toDenverParts(new Date()).date;
+    parsed = parseEventbriteOrganizerHtml(html, venue.id, todayISO, windowStartISO, windowEndISO);
+  } else if (feed.type === 'mec_rss') {
+    const xml = await res.text();
+    parsed = parseMecRssFeed(xml, venue.id, windowStartISO, windowEndISO, feed.locationFilter);
+  } else if (feed.type === 'stodgy_html') {
+    const html = await res.text();
+    parsed = parseStodgyEventsHtml(html, venue.id, feed.url, windowStartISO, windowEndISO);
+  } else if (feed.type === 'html_food_trucks') {
+    const html = await res.text();
+    parsed = parseHtmlFoodTrucks(html, venue.id, feed.url, windowStartISO, windowEndISO);
+  } else if (feed.type === 'rss') {
     const text = await res.text();
     if (!text.includes('<rss') && !text.includes('<feed')) {
       throw new Error('Response is not a valid RSS/Atom feed');
     }
-    return [];
+    parsed = [];
   }
-  return [];
+
+  if (feed.titleExclude) {
+    const excludeRe = new RegExp(feed.titleExclude, 'i');
+    parsed = parsed.filter((ev) => !excludeRe.test(ev.title));
+  }
+
+  return parsed;
 }
 
 async function syncVenueFeed(

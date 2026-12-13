@@ -524,7 +524,7 @@
       "costNote": "Free open play; private game room rentable for up to 8 players.",
       "commanderNotes": "One of the few Fort Collins game stores open until 10 PM every weeknight (Mon–Sat). Hosts daily rotating tabletop/TCG events — check their Google Calendar before heading over, or reserve their private 8-person game room for a guaranteed pod table."
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
       {
         "title": "Casual Commander Night",
@@ -536,9 +536,10 @@
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "ics",
+      "url": "https://calendar.google.com/calendar/ical/matthew%40foxfiregamestore.com/public/basic.ics"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "games-ahoy",
@@ -549,7 +550,7 @@
     "address": "2721 S College Ave, Fort Collins, CO 80525",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Games+Ahoy+2721+S+College+Ave+Fort+Collins+CO",
     "website": "https://www.facebook.com/gamesahoy/",
-    "calendarUrl": "https://www.facebook.com/gamesahoy/",
+    "calendarUrl": "https://calendar.google.com/calendar/u/0/embed?src=23236e6cca2ecb5f860db5a5da75ada27f70cfe56a1c42545f5b7806af7367fe@group.calendar.google.com&ctz=America/Denver",
     "hours": {
       "mon": {
         "open": "11:00",
@@ -596,7 +597,7 @@
       "highlight": "WPN store with FREE Open Play Commander Mon, Fri & Sat nights — no table fee.",
       "source": "Wizards Event Locator / r/FortCollins"
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
       {
         "title": "FREE Open Play Commander Night",
@@ -624,9 +625,11 @@
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "ics",
+      "url": "https://calendar.google.com/calendar/ical/23236e6cca2ecb5f860db5a5da75ada27f70cfe56a1c42545f5b7806af7367fe%40group.calendar.google.com/public/basic.ics",
+      "titleExclude": "\\(Longmont\\)(?!.*Foco)"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "gilded-goat-midtown",
@@ -679,7 +682,7 @@
       "costNote": "Nearby Foothills Mall restaurants make grabbing food easy.",
       "commanderNotes": "The upstairs mezzanine ('the mezz') overlooks the brewhouse with plenty of table space and bright lighting for a 4–5 player Commander pod — just double-check it isn't booked for a private party. Skip Tuesday Trivia and Wednesday Bingo."
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
       {
         "title": "Double-Punch Mondays",
@@ -707,9 +710,10 @@
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "squarespace",
+      "url": "https://www.gildedgoatbrewing.com/midtown-events?format=json"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "gnebriated-gnome",
@@ -835,7 +839,7 @@
     "address": "2160 W Drake Rd A-1, Fort Collins, CO 80526",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Intersect+Brewing+2160+W+Drake+Rd+Fort+Collins+CO",
     "website": "https://www.intersectbrewing.com/",
-    "calendarUrl": "https://www.intersectbrewing.com/",
+    "calendarUrl": "https://www.intersectbrewing.com/events-1",
     "hours": {
       "mon": {
         "open": "15:00",
@@ -877,12 +881,22 @@
       "costNote": "Craft beer, wine, NA beers/kombucha, and taproom food menu.",
       "commanderNotes": "Relaxed neighborhood taproom tucked near Drake & Taft Hill with 2,000 sq ft of indoor seating, pinball, vinyl records, and great NA drink choices. Good for earlier evening pods (5–9 PM) since they close at 9 PM."
     },
-    "eventConfidence": "check_calendar",
-    "recurringEvents": [],
+    "eventConfidence": "live_feed",
+    "recurringEvents": [
+      {
+        "title": "Trivia Thursdays!",
+        "day": "thu",
+        "start": "18:30",
+        "end": "20:30",
+        "impact": "conflict",
+        "notes": "Weekly Thursday trivia in the taproom."
+      }
+    ],
     "eventFeed": {
-      "type": "none"
+      "type": "squarespace",
+      "url": "https://www.intersectbrewing.com/events-1?format=json"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "maxline-brewing",
@@ -957,7 +971,7 @@
     "address": "1035 S Taft Hill Rd, Fort Collins, CO 80521",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mythmaker+Brewing+1035+S+Taft+Hill+Rd+Fort+Collins+CO",
     "website": "https://www.mythmakerbrewing.com/",
-    "calendarUrl": "https://www.mythmakerbrewing.com/",
+    "calendarUrl": "https://www.mythmakerbrewing.com/home/events-food-truck-calendar",
     "hours": {
       "mon": {
         "open": "12:00",
@@ -1004,7 +1018,7 @@
       "highlight": "Chill west-side taproom that rarely feels overcrowded Thu–Sun for a casual card night.",
       "source": "Local pick"
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
       {
         "title": "Monday Trivia Night",
@@ -1032,9 +1046,10 @@
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "ics",
+      "url": "https://calendar.google.com/calendar/ical/c_50raf1sssnkevsaiokod7rgjjg%40group.calendar.google.com/public/basic.ics"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "new-belgium-brewing",
@@ -1129,7 +1144,7 @@
     "address": "800 E Lincoln Ave, Fort Collins, CO 80524",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Odell+Brewing+Company+800+E+Lincoln+Ave+Fort+Collins+CO",
     "website": "https://www.odellbrewing.com/taproom/fort-collins/",
-    "calendarUrl": "https://www.odellbrewing.com/taproom/fort-collins/",
+    "calendarUrl": "https://www.eventbrite.com/o/odell-brewing-fort-collins-68437702783",
     "hours": {
       "mon": {
         "open": "12:00",
@@ -1171,15 +1186,31 @@
       "costNote": "Daily food trucks on site; no outside alcohol.",
       "commanderNotes": "Iconic FoCo taproom with huge indoor & patio tables and daily food trucks. Weeknights (Mon–Thu) are much easier for grabbing a big 5-person table than packed Fri/Sat afternoons. Closes at 9 PM."
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
       {
-        "title": "Monday Trivia Night",
+        "title": "Trivia Night @ Odell FoCo",
         "day": "mon",
         "start": "18:00",
         "end": "20:00",
         "impact": "conflict",
         "notes": "Weekly Monday trivia starting at 6 PM."
+      },
+      {
+        "title": "Open Game Nights at Odell Brewing Co.",
+        "day": "tue",
+        "start": "16:00",
+        "end": "20:30",
+        "impact": "mtg_event",
+        "notes": "Weekly Tuesday open tabletop & card game night!"
+      },
+      {
+        "title": "Run Club - Odell FoCo",
+        "day": "tue",
+        "start": "17:45",
+        "end": "19:30",
+        "impact": "busy",
+        "notes": "Run/Walk club gathers on Tuesdays — taproom gets busier around 6:30 PM."
       },
       {
         "title": "Brewery Tours",
@@ -1207,9 +1238,10 @@
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "eventbrite",
+      "url": "https://www.eventbrite.com/o/odell-brewing-fort-collins-68437702783"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "prost-brewing-foco",
@@ -1383,8 +1415,16 @@
       "highlight": "Frequently cited on r/FortCollins for board-game meetups, great patio, and reservable rooms.",
       "source": "r/FortCollins"
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
+      {
+        "title": "Bluegrass Jam",
+        "day": "mon",
+        "start": "18:00",
+        "end": "21:00",
+        "impact": "conflict",
+        "notes": "Weekly open indoor bluegrass jam every Monday."
+      },
       {
         "title": "Old Time Fiddle Jam",
         "day": "tue",
@@ -1439,9 +1479,10 @@
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "stodgy_html",
+      "url": "https://stodgybrewing.com/events/"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "tap-and-handle",
@@ -1841,12 +1882,14 @@
       "costNote": "Award-winning Verboten beers + in-house kitchen (kitchen closes 8 PM Sun–Thu, 9 PM Fri–Sat).",
       "commanderNotes": "Midtown taproom of Loveland's acclaimed Verboten Brewing — bright, clean space with an in-house kitchen and later 10 PM closing on Wednesdays, Fridays, and Saturdays."
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [],
     "eventFeed": {
-      "type": "none"
+      "type": "mec_rss",
+      "url": "https://verbotenbrewing.com/events/feed/",
+      "locationFilter": "Fort Collins"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "wolverine-farm",

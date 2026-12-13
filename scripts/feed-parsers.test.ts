@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   cleanText,
+  parseEventbriteOrganizerHtml,
   parseHtmlFoodTrucks,
   parseIcsEvents,
   parseJsonLdEvents,
+  parseMecRssFeed,
   parseNewBelgiumEvents,
   parseSpotHopperEvents,
   parseSquarespaceJson,
+  parseStodgyEventsHtml,
   parseTribeEventsJson,
 } from './feed-parsers';
 
@@ -235,6 +238,92 @@ END:VCALENDAR`;
     expect(events.find((e) => e.date === '2026-12-31')).toMatchObject({
       start: '18:00',
       end: '24:00',
+      impact: 'conflict',
+    });
+  });
+
+  it('parses Eventbrite organizer cards with Today/Tomorrow/Weekday/Explicit dates', () => {
+    const html = `
+      <section class="EventCardDetails__eventCardDetails">
+        <a href="/e/trivia-night-123"><h3>Trivia Night @ Odell FoCo</h3></a>
+        <p>Tomorrow • 6:00 PM and 9+ more</p>
+      </section>
+      <section class="EventCardDetails__eventCardDetails">
+        <a href="/e/open-game-456"><h3>Open Game Nights at Odell Brewing Co.</h3></a>
+        <p>Tuesday • 4:00 PM and 9+ more</p>
+      </section>
+      <section class="EventCardDetails__eventCardDetails">
+        <a href="/e/yoga-789"><h3>Slow Flow Yoga</h3></a>
+        <p>Sun, Dec 20 • 4:00 PM</p>
+      </section>
+    `;
+    const events = parseEventbriteOrganizerHtml(
+      html,
+      'odell-brewing',
+      '2026-12-13', // Sunday
+      '2026-12-12',
+      '2027-01-15'
+    );
+    expect(events).toHaveLength(3);
+    expect(events[0]).toMatchObject({ date: '2026-12-14', start: '18:00', impact: 'conflict' });
+    expect(events[1]).toMatchObject({ date: '2026-12-15', start: '16:00', impact: 'mtg_event' });
+    expect(events[2]).toMatchObject({ date: '2026-12-20', start: '16:00', impact: 'conflict' });
+  });
+
+  it('parses Modern Events Calendar (MEC) RSS and filters by location', () => {
+    const xml = `
+      <rss><channel>
+        <item>
+          <title>Monday Night Poker</title>
+          <link>https://verbotenbrewing.com/events/poker/</link>
+          <mec:startDate>2026-12-14</mec:startDate>
+          <mec:startHour>6:00 pm</mec:startHour>
+          <mec:endHour>8:00 pm</mec:endHour>
+          <mec:location>127 E. 5th St, Loveland, CO 80537</mec:location>
+        </item>
+        <item>
+          <title>Forbidden Run Club Tuesdays</title>
+          <link>https://verbotenbrewing.com/events/run-club/</link>
+          <mec:startDate>2026-12-15</mec:startDate>
+          <mec:startHour>5:30 pm</mec:startHour>
+          <mec:endHour>5:30 pm</mec:endHour>
+          <mec:location>1611 S College Ave Unit 1609, Fort Collins, CO 80525</mec:location>
+        </item>
+      </channel></rss>
+    `;
+    const events = parseMecRssFeed(xml, 'verboten-brewing-north', '2026-12-12', '2026-12-31', 'Fort Collins');
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({
+      date: '2026-12-15',
+      title: 'Forbidden Run Club Tuesdays',
+      start: '17:30',
+      end: '19:30',
+      impact: 'conflict',
+    });
+  });
+
+  it('parses Stodgy Brewing static HTML featured events', () => {
+    const html = `
+      <div>
+        <h2>Featured Events</h2>
+        <h3>Euchre Tournament</h3>
+        <p>Wednesday, 12/16: 5:30 PM - 8:30 PM</p>
+        <p>First and Third Wednesday of every month.</p>
+      </div>
+    `;
+    const events = parseStodgyEventsHtml(
+      html,
+      'stodgy-brewing',
+      'https://stodgybrewing.com/events/',
+      '2026-12-12',
+      '2027-01-15'
+    );
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({
+      date: '2026-12-16',
+      title: 'Euchre Tournament',
+      start: '17:30',
+      end: '20:30',
       impact: 'conflict',
     });
   });
