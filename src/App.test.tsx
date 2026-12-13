@@ -14,6 +14,7 @@ const MOCK_DATA: AppData = {
       mapsUrl: 'https://maps.google.com/?q=haunted',
       website: 'https://www.hauntedgamecafe.com/',
       calendarUrl: 'https://www.hauntedgamecafe.com/pages/calendar-and-event-info',
+      menuUrl: 'https://www.hauntedgamecafe.com/pages/cafe-menu',
       hours: {
         mon: { open: '11:00', close: '19:00' },
         tue: { open: '11:00', close: '19:00' },
@@ -87,7 +88,18 @@ const MOCK_DATA: AppData = {
       lastVerified: '2026-12-12',
     },
   ],
-  events: [],
+  events: [
+    {
+      venueId: 'gilded-goat-midtown',
+      title: 'La Piadina',
+      date: '2026-12-17',
+      start: '16:00',
+      end: '20:00',
+      allDay: false,
+      impact: 'food_truck',
+      source: 'feed',
+    },
+  ],
   meta: {
     syncedAt: '2026-12-12T20:00:00.000Z',
     windowStart: '2026-12-11',
@@ -112,6 +124,14 @@ describe('App UI', () => {
     expect(screen.getByRole('link', { name: /Reserve/i })).toHaveAttribute(
       'href',
       'https://www.hauntedgamecafe.com/pages/table-reservations'
+    );
+    expect(screen.getByRole('link', { name: /Menu/i })).toHaveAttribute(
+      'href',
+      'https://www.hauntedgamecafe.com/pages/cafe-menu'
+    );
+    expect(screen.getByRole('link', { name: /La Piadina/i })).toHaveAttribute(
+      'href',
+      'https://www.lapiadinafoco.com/'
     );
   });
 

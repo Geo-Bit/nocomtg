@@ -7,6 +7,7 @@ address: "605 S Mason St, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Avogadros+Number+605+S+Mason+St+Fort+Collins+CO"
 website: "https://avogadros.com/"
 calendarUrl: "https://avogadros.com/"
+menuUrl: "https://avogadros.com/fort-collins-avogadro-s-number-food-menu"
 hours:
   mon: { open: "11:00", close: "21:00" }
   tue: { open: "11:00", close: "21:00" }

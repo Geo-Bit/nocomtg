@@ -7,6 +7,7 @@ address: "120 W Laurel St, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Alleycat+Coffee+House+120+W+Laurel+St+Fort+Collins+CO"
 website: "https://www.alleycatcoffeehouse.net/"
 calendarUrl: "https://www.alleycatcoffeehouse.net/"
+menuUrl: "https://www.alleycatcoffeehouse.net/menu"
 hours:
   mon: { open: "07:00", close: "24:00" }
   tue: { open: "07:00", close: "24:00" }

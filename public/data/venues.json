@@ -9,6 +9,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Alleycat+Coffee+House+120+W+Laurel+St+Fort+Collins+CO",
     "website": "https://www.alleycatcoffeehouse.net/",
     "calendarUrl": "https://www.alleycatcoffeehouse.net/",
+    "menuUrl": "https://www.alleycatcoffeehouse.net/menu",
     "hours": {
       "mon": {
         "open": "07:00",
@@ -72,6 +73,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Avogadros+Number+605+S+Mason+St+Fort+Collins+CO",
     "website": "https://avogadros.com/",
     "calendarUrl": "https://avogadros.com/",
+    "menuUrl": "https://avogadros.com/fort-collins-avogadro-s-number-food-menu",
     "hours": {
       "mon": {
         "open": "11:00",
@@ -164,6 +166,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Breckenridge+Brewery+1020+E+Lincoln+Ave+Fort+Collins+CO",
     "website": "https://www.breckbrew.com/visit/fort-collins-co/",
     "calendarUrl": "https://www.breckbrew.com/visit/fort-collins-co/",
+    "menuUrl": "https://www.breckbrew.com/visit/fort-collins-co/",
     "hours": {
       "mon": null,
       "tue": {
@@ -228,6 +231,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=CooperSmiths+Pub+and+Brewing+5+Old+Town+Square+Fort+Collins+CO",
     "website": "https://coopersmithspub.com/",
     "calendarUrl": "https://coopersmithspub.com/spring-into-fun-with-coopersmiths-new-weekly-specials-events/",
+    "menuUrl": "https://coopersmithspub.com/menu/",
     "hours": {
       "mon": {
         "open": "11:00",
@@ -322,6 +326,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=DC+Oakes+Brewhouse+3581+E+Harmony+Rd+Fort+Collins+CO",
     "website": "https://www.dcoakesbrewhouse.com/",
     "calendarUrl": "https://www.dcoakesbrewhouse.com/",
+    "menuUrl": "https://www.dcoakesbrewhouse.com/eats",
     "hours": {
       "mon": {
         "open": "11:00",
@@ -852,6 +857,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Intersect+Brewing+2160+W+Drake+Rd+Fort+Collins+CO",
     "website": "https://www.intersectbrewing.com/",
     "calendarUrl": "https://www.intersectbrewing.com/events-1",
+    "menuUrl": "https://www.intersectbrewing.com/",
     "hours": {
       "mon": {
         "open": "15:00",
@@ -1512,6 +1518,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tap+and+Handle+307+S+College+Ave+Fort+Collins+CO",
     "website": "https://tapandhandle.com/",
     "calendarUrl": "https://tapandhandle.com/",
+    "menuUrl": "https://tapandhandle.com/74-handles-of-greatness",
     "hours": {
       "mon": {
         "open": "11:30",
@@ -1735,6 +1742,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Lyric+1209+N+College+Ave+Fort+Collins+CO",
     "website": "https://www.lyriccinema.com/",
     "calendarUrl": "https://www.lyriccinema.com/events",
+    "menuUrl": "https://www.lyriccinema.com/menu",
     "hours": {
       "mon": {
         "open": "11:30",
@@ -1802,6 +1810,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Mayor+of+Old+Town+632+S+Mason+St+Fort+Collins+CO",
     "website": "https://themayorofoldtown.com/",
     "calendarUrl": "https://themayorofoldtown.com/",
+    "menuUrl": "https://themayorofoldtown.com/food-menu/",
     "hours": {
       "mon": {
         "open": "12:00",
@@ -1865,6 +1874,7 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Verboten+Brewing+North+1611+S+College+Ave+Fort+Collins+CO",
     "website": "https://verbotenbrewing.com/fort-collins-location/",
     "calendarUrl": "https://verbotenbrewing.com/events/",
+    "menuUrl": "https://verbotenbrewing.com/fort-collins-location/",
     "hours": {
       "mon": {
         "open": "15:00",

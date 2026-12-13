@@ -7,6 +7,7 @@ address: "632 S Mason St, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Mayor+of+Old+Town+632+S+Mason+St+Fort+Collins+CO"
 website: "https://themayorofoldtown.com/"
 calendarUrl: "https://themayorofoldtown.com/"
+menuUrl: "https://themayorofoldtown.com/food-menu/"
 hours:
   mon: { open: "12:00", close: "22:00" }
   tue: { open: "12:00", close: "22:00" }

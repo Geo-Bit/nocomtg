@@ -7,6 +7,7 @@ address: "1611 S College Ave Unit 1609, Fort Collins, CO 80525"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Verboten+Brewing+North+1611+S+College+Ave+Fort+Collins+CO"
 website: "https://verbotenbrewing.com/fort-collins-location/"
 calendarUrl: "https://verbotenbrewing.com/events/"
+menuUrl: "https://verbotenbrewing.com/fort-collins-location/"
 hours:
   mon: { open: "15:00", close: "21:00" }
   tue: { open: "15:00", close: "21:00" }

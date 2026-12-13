@@ -13,9 +13,11 @@ import {
   Sparkles,
   Star,
   Truck,
+  Utensils,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { formatTime12Hour } from '../lib/availability';
+import { resolveFoodTruckLink } from '../lib/foodTruckLinks';
 import { getReportUpdateUrl } from '../lib/githubLinks';
 import {
   DAY_LABELS,
@@ -315,6 +317,18 @@ export function VenuePlanner({
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
             )}
+            {selectedVenue.menuUrl && (
+              <a
+                href={selectedVenue.menuUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-stone-600 hover:text-stone-950"
+              >
+                <Utensils className="h-3.5 w-3.5 text-stone-400" />
+                Menu
+                <ExternalLink className="h-3 w-3 opacity-60" />
+              </a>
+            )}
             {selectedVenue.reservations?.available && (
               <a
                 href={selectedVenue.reservations.url}
@@ -424,6 +438,7 @@ export function VenuePlanner({
               <DayRecommendationRow
                 key={day.date}
                 day={day}
+                venueWebsite={selectedVenue.website}
                 isToday={day.date === todayISO}
                 onCompareNight={onCompareNight}
               />
@@ -463,6 +478,7 @@ export function VenuePlanner({
                   <DayRecommendationRow
                     key={day.date}
                     day={day}
+                    venueWebsite={selectedVenue.website}
                     isToday={day.date === todayISO}
                     onCompareNight={onCompareNight}
                   />
@@ -478,10 +494,12 @@ export function VenuePlanner({
 
 function DayRecommendationRow({
   day,
+  venueWebsite,
   isToday,
   onCompareNight,
 }: {
   day: VenueDayRecommendation;
+  venueWebsite: string;
   isToday: boolean;
   onCompareNight: (date: string, start: string, end: string) => void;
 }) {
@@ -556,15 +574,34 @@ function DayRecommendationRow({
                   {ev.title}
                 </span>
               ))}
-              {day.foodTrucks.map((t, i) => (
-                <span
-                  key={`truck-${i}`}
-                  className="inline-flex items-center gap-1 rounded-lg border border-orange-200/80 bg-orange-50/80 px-2 py-0.5 text-[11px] font-medium text-orange-950"
-                >
-                  <Truck className="h-3 w-3 text-orange-700" />
-                  {t.title}
-                </span>
-              ))}
+              {day.foodTrucks.map((t, i) => {
+                const resolved = resolveFoodTruckLink(t.title, t.url, venueWebsite);
+                return (
+                  <a
+                    key={`truck-${i}`}
+                    href={resolved.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={
+                      resolved.cuisine
+                        ? `${t.title} — ${resolved.cuisine}`
+                        : `Look up ${t.title} menu`
+                    }
+                    className="inline-flex items-center gap-1 rounded-lg border border-orange-200/80 bg-orange-50/80 px-2 py-0.5 text-[11px] font-medium text-orange-950 transition hover:border-orange-300 hover:bg-orange-100/80"
+                  >
+                    <Truck className="h-3 w-3 text-orange-700" />
+                    <span className="underline decoration-orange-300 underline-offset-2">
+                      {t.title}
+                    </span>
+                    {resolved.cuisine && (
+                      <span className="hidden font-normal text-orange-900/75 sm:inline">
+                        · {resolved.cuisine}
+                      </span>
+                    )}
+                    <ExternalLink className="h-2.5 w-2.5 opacity-55" />
+                  </a>
+                );
+              })}
             </div>
           )}
         </div>

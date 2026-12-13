@@ -488,17 +488,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Pauper Tournament",
-    "date": "2026-12-18",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$10 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Limited Draft",
     "date": "2026-12-18",
     "start": "18:00",
@@ -507,6 +496,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$30 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Pauper Tournament",
+    "date": "2026-12-18",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$10 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -917,17 +917,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Pauper Tournament",
-    "date": "2027-01-08",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$10 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Limited Draft",
     "date": "2027-01-08",
     "start": "18:00",
@@ -936,6 +925,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$30 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Pauper Tournament",
+    "date": "2027-01-08",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$10 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1093,17 +1093,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Pauper Tournament",
-    "date": "2027-01-15",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$10 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Limited Draft",
     "date": "2027-01-15",
     "start": "18:00",
@@ -1112,6 +1101,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$30 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Pauper Tournament",
+    "date": "2027-01-15",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$10 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1258,17 +1258,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Pauper Tournament",
-    "date": "2027-01-22",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$10 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Limited Draft",
     "date": "2027-01-22",
     "start": "18:00",
@@ -1277,6 +1266,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$30 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Pauper Tournament",
+    "date": "2027-01-22",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$10 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1434,17 +1434,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Pauper Tournament",
-    "date": "2027-01-29",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$10 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Limited Draft",
     "date": "2027-01-29",
     "start": "18:00",
@@ -1453,6 +1442,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$30 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Pauper Tournament",
+    "date": "2027-01-29",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$10 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1599,17 +1599,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Pauper Tournament",
-    "date": "2027-02-05",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$10 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Limited Draft",
     "date": "2027-02-05",
     "start": "18:00",
@@ -1618,6 +1607,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$30 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Pauper Tournament",
+    "date": "2027-02-05",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$10 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1844,20 +1844,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2026-12-16",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2026-12-16",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2034,20 +2034,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2026-12-30",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2026-12-30",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2164,20 +2164,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2027-01-06",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2027-01-06",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2294,20 +2294,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2027-01-13",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2027-01-13",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2424,20 +2424,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2027-01-20",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2027-01-20",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2554,20 +2554,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2027-01-27",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2027-01-27",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2684,20 +2684,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2027-02-03",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2027-02-03",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -2814,20 +2814,20 @@
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Riftbound",
+    "title": "(Foco) Smash Bros Melee",
     "date": "2027-02-10",
     "start": "18:00",
-    "end": "21:00",
+    "end": "23:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
   },
   {
     "venueId": "games-ahoy",
-    "title": "(Foco) Smash Bros Melee",
+    "title": "(Foco) Riftbound",
     "date": "2027-02-10",
     "start": "18:00",
-    "end": "23:00",
+    "end": "21:00",
     "allDay": false,
     "impact": "busy",
     "source": "feed"
@@ -3273,7 +3273,7 @@
     "start": "16:00",
     "end": "20:00",
     "allDay": false,
-    "impact": "food_truck",
+    "impact": "info",
     "source": "feed",
     "url": "https://maxlinebrewing.com/events/christmas-eve-no-food-truck-3/"
   },
@@ -3284,7 +3284,7 @@
     "start": "15:00",
     "end": "20:00",
     "allDay": false,
-    "impact": "food_truck",
+    "impact": "conflict",
     "source": "feed",
     "url": "https://maxlinebrewing.com/events/closed-christmas-day-3/"
   },
@@ -3375,7 +3375,7 @@
     "start": "16:00",
     "end": "20:00",
     "allDay": false,
-    "impact": "food_truck",
+    "impact": "info",
     "source": "feed",
     "url": "https://maxlinebrewing.com/events/new-years-eve-no-food-truck-2/"
   },
@@ -3933,8 +3933,7 @@
     "end": "19:00",
     "allDay": false,
     "impact": "busy",
-    "source": "feed",
-    "description": "Out front every Tuesday from 5:00 to 7:00! Get a free beer with every rental or tune-up!"
+    "source": "feed"
   },
   {
     "venueId": "mythmaker-brewing",
@@ -4644,6 +4643,18 @@
   },
   {
     "venueId": "new-belgium-brewing",
+    "title": "Closed Today",
+    "date": "2026-12-24",
+    "start": "00:00",
+    "end": "24:00",
+    "allDay": true,
+    "impact": "conflict",
+    "source": "feed",
+    "url": "https://www.newbelgium.com/visit/fort-collins/",
+    "description": "The Liquid Center is Closed Today"
+  },
+  {
+    "venueId": "new-belgium-brewing",
     "title": "Closed (Holiday / Adjusted Hours)",
     "date": "2026-12-24",
     "start": "00:00",
@@ -4656,11 +4667,11 @@
   {
     "venueId": "new-belgium-brewing",
     "title": "Closed Today",
-    "date": "2026-12-24",
-    "start": "12:00",
-    "end": "19:30",
-    "allDay": false,
-    "impact": "food_truck",
+    "date": "2026-12-25",
+    "start": "00:00",
+    "end": "24:00",
+    "allDay": true,
+    "impact": "conflict",
     "source": "feed",
     "url": "https://www.newbelgium.com/visit/fort-collins/",
     "description": "The Liquid Center is Closed Today"
@@ -4675,18 +4686,6 @@
     "impact": "conflict",
     "source": "feed",
     "url": "https://www.newbelgium.com/visit/fort-collins/"
-  },
-  {
-    "venueId": "new-belgium-brewing",
-    "title": "Closed Today",
-    "date": "2026-12-25",
-    "start": "12:00",
-    "end": "19:30",
-    "allDay": false,
-    "impact": "food_truck",
-    "source": "feed",
-    "url": "https://www.newbelgium.com/visit/fort-collins/",
-    "description": "The Liquid Center is Closed Today"
   },
   {
     "venueId": "new-belgium-brewing",
@@ -4785,6 +4784,18 @@
   },
   {
     "venueId": "new-belgium-brewing",
+    "title": "Closed Today",
+    "date": "2027-01-01",
+    "start": "00:00",
+    "end": "24:00",
+    "allDay": true,
+    "impact": "conflict",
+    "source": "feed",
+    "url": "https://www.newbelgium.com/visit/fort-collins/",
+    "description": "The Liquid Center is Closed Today"
+  },
+  {
+    "venueId": "new-belgium-brewing",
     "title": "Closed (Holiday / Adjusted Hours)",
     "date": "2027-01-01",
     "start": "00:00",
@@ -4793,18 +4804,6 @@
     "impact": "conflict",
     "source": "feed",
     "url": "https://www.newbelgium.com/visit/fort-collins/"
-  },
-  {
-    "venueId": "new-belgium-brewing",
-    "title": "Closed Today",
-    "date": "2027-01-01",
-    "start": "12:00",
-    "end": "19:30",
-    "allDay": false,
-    "impact": "food_truck",
-    "source": "feed",
-    "url": "https://www.newbelgium.com/visit/fort-collins/",
-    "description": "The Liquid Center is Closed Today"
   },
   {
     "venueId": "new-belgium-brewing",
@@ -6912,10 +6911,10 @@
     "venueId": "zwei-brewing",
     "title": "CLOSED for Christmas",
     "date": "2026-12-25",
-    "start": "12:00",
-    "end": "20:30",
-    "allDay": false,
-    "impact": "food_truck",
+    "start": "00:00",
+    "end": "24:00",
+    "allDay": true,
+    "impact": "conflict",
     "source": "feed",
     "url": "https://www.zweibrewing.com/food-truck.aspx"
   },

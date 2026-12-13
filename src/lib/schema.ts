@@ -130,6 +130,7 @@ export const VenueSchema = z.object({
   website: z.string().url(),
   calendarUrl: z.string().url().optional(),
   foodTruckUrl: z.string().url().optional(),
+  menuUrl: z.string().url().optional(),
   hours: HoursMapSchema,
   mtgProfile: MtgProfileSchema,
   reservations: ReservationsSchema.optional(),

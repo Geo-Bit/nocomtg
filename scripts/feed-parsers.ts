@@ -819,14 +819,16 @@ export function parseNewBelgiumEvents(
       if (dateISO < windowStartISO || dateISO > windowEndISO) continue;
 
       if (isFoodTruckCarousel) {
+        if (/\bno\s+food\s*truck\b/i.test(title)) continue;
+        const isClosed = /\bclosed\b/i.test(title);
         results.push({
           venueId,
           title,
           date: dateISO,
-          start: '12:00',
-          end: '19:30',
-          allDay: false,
-          impact: 'food_truck',
+          start: isClosed ? '00:00' : '12:00',
+          end: isClosed ? '24:00' : '19:30',
+          allDay: isClosed,
+          impact: isClosed ? 'conflict' : 'food_truck',
           source: 'feed',
           url: sourceUrl,
           ...(details ? { description: details } : {}),
@@ -973,18 +975,19 @@ export function parseHtmlFoodTrucks(
     if (dateISO < windowStartISO || dateISO > windowEndISO) continue;
 
     const truckName = lines[i + 1];
-    if (!truckName || dateLineRe.test(truckName) || /^no\s+food\s+truck/i.test(truckName)) {
+    if (!truckName || dateLineRe.test(truckName) || /\bno\s+food\s*truck\b/i.test(truckName)) {
       continue;
     }
 
+    const isClosed = /\bclosed\b/i.test(truckName);
     results.push({
       venueId,
       title: truckName,
       date: dateISO,
-      start: '12:00',
-      end: '20:30',
-      allDay: false,
-      impact: 'food_truck',
+      start: isClosed ? '00:00' : '12:00',
+      end: isClosed ? '24:00' : '20:30',
+      allDay: isClosed,
+      impact: isClosed ? 'conflict' : 'food_truck',
       source: 'feed',
       url: sourceUrl,
     });

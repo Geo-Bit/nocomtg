@@ -7,6 +7,7 @@ address: "307 S College Ave, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tap+and+Handle+307+S+College+Ave+Fort+Collins+CO"
 website: "https://tapandhandle.com/"
 calendarUrl: "https://tapandhandle.com/"
+menuUrl: "https://tapandhandle.com/74-handles-of-greatness"
 hours:
   mon: { open: "11:30", close: "23:00" }
   tue: { open: "11:30", close: "23:00" }

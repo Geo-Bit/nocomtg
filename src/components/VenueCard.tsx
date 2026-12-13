@@ -10,6 +10,7 @@ import {
   Sparkles,
   Star,
   Truck,
+  Utensils,
 } from 'lucide-react';
 import { useState } from 'react';
 import {
@@ -19,6 +20,7 @@ import {
   type EvaluatedEvent,
   type VenueEvaluation,
 } from '../lib/availability';
+import { resolveFoodTruckLink } from '../lib/foodTruckLinks';
 import { getReportUpdateUrl } from '../lib/githubLinks';
 import { DAY_KEYS, DAY_LABELS, type EventImpact, type VenueCategory } from '../lib/schema';
 
@@ -129,13 +131,14 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
       </span>
     );
 
-  const metaParts = [
+  const metaPrefix = [
     CATEGORY_LABELS[venue.category],
     venue.neighborhood,
     TABLE_SHORT[venue.mtgProfile.tableSize],
-    FOOD_SHORT[venue.mtgProfile.food],
-    venue.mtgProfile.allAges ? 'All ages' : '21+ evenings',
-  ];
+  ].join(' · ');
+
+  const foodLabel = FOOD_SHORT[venue.mtgProfile.food];
+  const ageLabel = venue.mtgProfile.allAges ? 'All ages' : '21+ evenings';
 
   return (
     <article className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 shadow-2xs transition hover:border-stone-300 hover:shadow-sm">
@@ -169,7 +172,22 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-stone-500">{metaParts.join(' · ')}</p>
+            <p className="mt-1 text-xs text-stone-500">
+              {metaPrefix} ·{' '}
+              {venue.menuUrl ? (
+                <a
+                  href={venue.menuUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-stone-700 underline decoration-stone-300 underline-offset-2 transition hover:text-emerald-900 hover:decoration-emerald-700"
+                >
+                  {foodLabel}
+                </a>
+              ) : (
+                foodLabel
+              )}{' '}
+              · {ageLabel}
+            </p>
           </div>
           <div className="shrink-0 pt-0.5">{statusBadge}</div>
         </div>
@@ -190,18 +208,37 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
               </div>
             ))}
 
-            {foodTrucksToday.map((truck, idx) => (
-              <div
-                key={`${truck.title}-${idx}`}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs ${eventRowClasses('food_truck')}`}
-              >
-                <span className="flex min-w-0 items-center gap-1.5 font-medium">
-                  <Truck className="h-3.5 w-3.5 shrink-0 text-orange-700" />
-                  <span className="truncate">Food truck: {truck.title}</span>
-                </span>
-                <span className="shrink-0 text-[11px] opacity-75">{formatEventTime(truck)}</span>
-              </div>
-            ))}
+            {foodTrucksToday.map((truck, idx) => {
+              const resolved = resolveFoodTruckLink(truck.title, truck.url, venue.website);
+              return (
+                <a
+                  key={`${truck.title}-${idx}`}
+                  href={resolved.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={
+                    resolved.cuisine
+                      ? `${truck.title} — ${resolved.cuisine}`
+                      : `Look up ${truck.title} menu`
+                  }
+                  className={`group flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs transition hover:border-orange-300 hover:bg-orange-50 ${eventRowClasses('food_truck')}`}
+                >
+                  <span className="flex min-w-0 items-center gap-1.5 font-medium">
+                    <Truck className="h-3.5 w-3.5 shrink-0 text-orange-700" />
+                    <span className="truncate underline decoration-orange-300 underline-offset-2 group-hover:decoration-orange-700">
+                      {truck.title}
+                    </span>
+                    {resolved.cuisine && (
+                      <span className="hidden truncate font-normal text-orange-900/75 sm:inline">
+                        · {resolved.cuisine}
+                      </span>
+                    )}
+                    <ExternalLink className="h-3 w-3 shrink-0 opacity-55 group-hover:opacity-90" />
+                  </span>
+                  <span className="shrink-0 text-[11px] opacity-75">{formatEventTime(truck)}</span>
+                </a>
+              );
+            })}
           </div>
         )}
 
@@ -266,6 +303,18 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
             >
               <CalendarCheck className="h-3.5 w-3.5" />
               Reserve
+              <ExternalLink className="h-3 w-3 opacity-60" />
+            </a>
+          )}
+          {venue.menuUrl && (
+            <a
+              href={venue.menuUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-stone-600 transition hover:text-stone-950"
+            >
+              <Utensils className="h-3.5 w-3.5 text-stone-400" />
+              Menu
               <ExternalLink className="h-3 w-3 opacity-60" />
             </a>
           )}

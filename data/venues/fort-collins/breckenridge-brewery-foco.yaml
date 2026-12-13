@@ -7,6 +7,7 @@ address: "1020 E Lincoln Ave, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Breckenridge+Brewery+1020+E+Lincoln+Ave+Fort+Collins+CO"
 website: "https://www.breckbrew.com/visit/fort-collins-co/"
 calendarUrl: "https://www.breckbrew.com/visit/fort-collins-co/"
+menuUrl: "https://www.breckbrew.com/visit/fort-collins-co/"
 hours:
   mon: null
   tue: { open: "11:00", close: "21:00" }

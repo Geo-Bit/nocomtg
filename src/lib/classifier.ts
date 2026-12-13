@@ -126,6 +126,14 @@ export function classifyEventImpact(
   const categoryText = categories.join(' ');
   const combined = `${title} ${categoryText} ${description}`.trim();
 
+  // Full venue closures always win, even when posted inside a Food Trucks calendar/category
+  if (/\bclosed\b/i.test(title) && !PARTIAL_SPACE_BUSY_PATTERNS.some((re) => re.test(title))) {
+    return 'conflict';
+  }
+  if (/\bno\s+food\s*truck\b/i.test(title)) {
+    return 'info';
+  }
+
   // Explicit category wins cleanly for WordPress / ICS feeds (e.g. Maxline Food Trucks vs Live Music)
   if (/\bfood\s*trucks?\b/i.test(categoryText)) {
     return 'food_truck';

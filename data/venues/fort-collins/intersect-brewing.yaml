@@ -7,6 +7,7 @@ address: "2160 W Drake Rd A-1, Fort Collins, CO 80526"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Intersect+Brewing+2160+W+Drake+Rd+Fort+Collins+CO"
 website: "https://www.intersectbrewing.com/"
 calendarUrl: "https://www.intersectbrewing.com/events-1"
+menuUrl: "https://www.intersectbrewing.com/"
 hours:
   mon: { open: "15:00", close: "21:00" }
   tue: { open: "15:00", close: "21:00" }

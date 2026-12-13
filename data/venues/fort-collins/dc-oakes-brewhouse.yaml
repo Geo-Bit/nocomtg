@@ -7,6 +7,7 @@ address: "3581 E Harmony Rd, Fort Collins, CO 80528"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=DC+Oakes+Brewhouse+3581+E+Harmony+Rd+Fort+Collins+CO"
 website: "https://www.dcoakesbrewhouse.com/"
 calendarUrl: "https://www.dcoakesbrewhouse.com/"
+menuUrl: "https://www.dcoakesbrewhouse.com/eats"
 hours:
   mon: { open: "11:00", close: "23:00" }
   tue: { open: "11:00", close: "23:00" }
