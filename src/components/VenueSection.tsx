@@ -8,6 +8,7 @@ interface VenueSectionProps {
   evaluations: VenueEvaluation[];
   selectedDate: string;
   defaultCollapsed?: boolean;
+  onInspectVenue?: (venueId: string) => void;
 }
 
 const SECTION_META: Record<
@@ -44,6 +45,7 @@ export function VenueSection({
   evaluations,
   selectedDate,
   defaultCollapsed = false,
+  onInspectVenue,
 }: VenueSectionProps) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const meta = SECTION_META[bucket];
@@ -125,7 +127,12 @@ export function VenueSection({
       {!collapsed && (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {evaluations.map((ev) => (
-            <VenueCard key={ev.venue.id} evaluation={ev} selectedDate={selectedDate} />
+            <VenueCard
+              key={ev.venue.id}
+              evaluation={ev}
+              selectedDate={selectedDate}
+              onInspectVenue={onInspectVenue}
+            />
           ))}
         </div>
       )}

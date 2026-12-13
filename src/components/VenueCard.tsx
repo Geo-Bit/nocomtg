@@ -24,6 +24,7 @@ import { DAY_KEYS, DAY_LABELS, type EventImpact, type VenueCategory } from '../l
 interface VenueCardProps {
   evaluation: VenueEvaluation;
   selectedDate: string;
+  onInspectVenue?: (venueId: string) => void;
 }
 
 const CATEGORY_LABELS: Record<VenueCategory, string> = {
@@ -74,7 +75,7 @@ function formatRecurringDay(day: string, weeks?: number[]): string {
   return `${weeks.map(ord).join('/')} ${dayLabel}`;
 }
 
-export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
+export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCardProps) {
   const [expanded, setExpanded] = useState(false);
   const {
     venue,
@@ -248,22 +249,33 @@ export function VenueCard({ evaluation, selectedDate }: VenueCardProps) {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          aria-expanded={expanded}
-          className="inline-flex items-center gap-0.5 font-medium text-stone-500 transition hover:text-stone-900"
-        >
-          {expanded ? (
-            <>
-              Less <ChevronUp className="h-3.5 w-3.5" />
-            </>
-          ) : (
-            <>
-              Details <ChevronDown className="h-3.5 w-3.5" />
-            </>
+        <div className="flex items-center gap-3">
+          {onInspectVenue && (
+            <button
+              type="button"
+              onClick={() => onInspectVenue(venue.id)}
+              className="font-medium text-emerald-800 transition hover:text-emerald-950"
+            >
+              Best nights →
+            </button>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-0.5 font-medium text-stone-500 transition hover:text-stone-900"
+          >
+            {expanded ? (
+              <>
+                Less <ChevronUp className="h-3.5 w-3.5" />
+              </>
+            ) : (
+              <>
+                Details <ChevronDown className="h-3.5 w-3.5" />
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Expandable drawer */}

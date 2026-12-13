@@ -1,8 +1,10 @@
+import { CalendarSearch, Compass } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { FilterBar } from './components/FilterBar';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NightPicker } from './components/NightPicker';
+import { VenuePlanner } from './components/VenuePlanner';
 import { VenueSection } from './components/VenueSection';
 import { evaluateVenueAvailability, rankEvaluations } from './lib/availability';
 import { filterVenues } from './lib/filters';
@@ -105,14 +107,69 @@ export function App({ initialData, initialSearch }: AppProps) {
     };
   }, [data, filterState]);
 
+  function inspectVenue(venueId: string) {
+    updateFilterState({ mode: 'venue', venueId });
+    if (typeof window !== 'undefined' && window.scrollTo) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function compareNight(date: string, start: string, end: string) {
+    updateFilterState({ mode: 'night', date, start, end });
+    if (typeof window !== 'undefined' && window.scrollTo) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F7F5F0] text-stone-900">
       <Header venueCount={data?.venues.length ?? 0} />
 
       <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        <NightPicker state={filterState} onChange={updateFilterState} />
-
-        <FilterBar state={filterState} cities={cities} onChange={updateFilterState} />
+        {/* Clean two-pathway mode switcher */}
+        <div
+          className="inline-flex rounded-xl border border-stone-200/90 bg-white p-1 shadow-2xs"
+          role="tablist"
+          aria-label="Planning mode"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filterState.mode === 'night'}
+            onClick={() => updateFilterState({ mode: 'night' })}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              filterState.mode === 'night'
+                ? 'bg-emerald-800 text-white shadow-2xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <CalendarSearch className="h-3.5 w-3.5" />
+            By Night
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filterState.mode === 'venue'}
+            onClick={() =>
+              updateFilterState({
+                mode: 'venue',
+                venueId:
+                  filterState.venueId ||
+                  data?.venues.find((v) => v.id === 'avogadros-number')?.id ||
+                  data?.venues[0]?.id ||
+                  '',
+              })
+            }
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              filterState.mode === 'venue'
+                ? 'bg-emerald-800 text-white shadow-2xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <Compass className="h-3.5 w-3.5" />
+            By Venue
+          </button>
+        </div>
 
         {loadError && (
           <div
@@ -134,43 +191,69 @@ export function App({ initialData, initialSearch }: AppProps) {
           </div>
         )}
 
-        {data && grouped.totalMatched === 0 && (
-          <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
-            <p className="text-base font-semibold text-stone-900">No venues match these filters</p>
-            <p className="mt-1 text-xs text-stone-500">
-              Try clearing a Commander filter or broadening your search.
-            </p>
-            <button
-              type="button"
-              onClick={() =>
-                updateFilterState({ category: 'all', tags: [], search: '', city: 'all' })
-              }
-              className="mt-4 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-900"
-            >
-              Reset all filters
-            </button>
-          </div>
+        {data && filterState.mode === 'venue' && (
+          <VenuePlanner
+            venues={data.venues}
+            events={data.events}
+            feeds={data.meta?.feeds}
+            selectedVenueId={filterState.venueId}
+            preference={filterState.pref}
+            onSelectVenue={(venueId) => updateFilterState({ mode: 'venue', venueId })}
+            onChangePreference={(pref) => updateFilterState({ pref })}
+            onCompareNight={compareNight}
+          />
         )}
 
-        {data && grouped.totalMatched > 0 && (
-          <div className="space-y-8">
-            <VenueSection
-              bucket="clear"
-              evaluations={grouped.clear}
-              selectedDate={filterState.date}
-            />
-            <VenueSection
-              bucket="check"
-              evaluations={grouped.check}
-              selectedDate={filterState.date}
-            />
-            <VenueSection
-              bucket="conflict"
-              evaluations={grouped.conflict}
-              selectedDate={filterState.date}
-              defaultCollapsed
-            />
-          </div>
+        {data && filterState.mode === 'night' && (
+          <>
+            <NightPicker state={filterState} onChange={updateFilterState} />
+
+            <FilterBar state={filterState} cities={cities} onChange={updateFilterState} />
+
+            {grouped.totalMatched === 0 && (
+              <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
+                <p className="text-base font-semibold text-stone-900">
+                  No venues match these filters
+                </p>
+                <p className="mt-1 text-xs text-stone-500">
+                  Try clearing a Commander filter or broadening your search.
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateFilterState({ category: 'all', tags: [], search: '', city: 'all' })
+                  }
+                  className="mt-4 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-900"
+                >
+                  Reset all filters
+                </button>
+              </div>
+            )}
+
+            {grouped.totalMatched > 0 && (
+              <div className="space-y-8">
+                <VenueSection
+                  bucket="clear"
+                  evaluations={grouped.clear}
+                  selectedDate={filterState.date}
+                  onInspectVenue={inspectVenue}
+                />
+                <VenueSection
+                  bucket="check"
+                  evaluations={grouped.check}
+                  selectedDate={filterState.date}
+                  onInspectVenue={inspectVenue}
+                />
+                <VenueSection
+                  bucket="conflict"
+                  evaluations={grouped.conflict}
+                  selectedDate={filterState.date}
+                  defaultCollapsed
+                  onInspectVenue={inspectVenue}
+                />
+              </div>
+            )}
+          </>
         )}
       </main>
 

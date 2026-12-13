@@ -124,4 +124,21 @@ describe('App UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /Details/i }));
     expect(screen.getByText(/Upstairs mezzanine tables/i)).toBeInTheDocument();
   });
+
+  it('supports By Venue pathway to inspect recommended days for a chosen spot', () => {
+    render(<App initialData={MOCK_DATA} initialSearch="?date=2026-12-17&start=18:00&end=22:00" />);
+
+    // Jump straight from a venue card via "Best nights ->"
+    const bestNightBtns = screen.getAllByRole('button', { name: /Best nights/i });
+    fireEvent.click(bestNightBtns[0]);
+
+    expect(screen.getByRole('heading', { name: /Recommended Windows/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'The Haunted Game Cafe' })).toBeInTheDocument();
+
+    // Switch venue via selector dropdown to Gilded Goat
+    fireEvent.change(screen.getByLabelText('Choose a venue'), {
+      target: { value: 'gilded-goat-midtown' },
+    });
+    expect(screen.getByRole('heading', { name: 'Gilded Goat Brewing — Midtown' })).toBeInTheDocument();
+  });
 });

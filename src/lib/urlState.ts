@@ -1,4 +1,7 @@
 import type { VenueCategory } from './schema';
+import type { VenueTimePreference } from './venuePlanner';
+
+export type ViewMode = 'night' | 'venue';
 
 export type FilterTag =
   | 'spacious'
@@ -10,6 +13,9 @@ export type FilterTag =
   | 'local_favorite';
 
 export interface AppFilterState {
+  mode: ViewMode;
+  venueId: string;
+  pref: VenueTimePreference;
   date: string;
   start: string;
   end: string;
@@ -19,6 +25,8 @@ export interface AppFilterState {
   search: string;
 }
 
+const VALID_MODES = new Set<ViewMode>(['night', 'venue']);
+const VALID_PREFS = new Set<VenueTimePreference>(['any', 'evening', 'afternoon']);
 const VALID_CATEGORIES = new Set(['all', 'lgs', 'brewery', 'cafe_bar']);
 const VALID_TAGS = new Set<FilterTag>([
   'spacious',
@@ -53,6 +61,9 @@ export function getNextWeekdayISO(baseDateStr: string, targetDow: number): strin
 
 export function getDefaultFilterState(todayStr = formatLocalDateISO(new Date())): AppFilterState {
   return {
+    mode: 'night',
+    venueId: '',
+    pref: 'any',
     date: todayStr,
     start: '18:00',
     end: '22:00',
@@ -70,6 +81,9 @@ export function parseFilterStateFromSearch(
   const defaults = getDefaultFilterState(todayStr);
   const params = new URLSearchParams(searchStr);
 
+  const mode = params.get('mode');
+  const venueId = params.get('venue');
+  const pref = params.get('pref');
   const date = params.get('date');
   const start = params.get('start');
   const end = params.get('end');
@@ -80,7 +94,20 @@ export function parseFilterStateFromSearch(
 
   const timeRe = /^([01]\d|2[0-3]):[0-5]\d$|^24:00$/;
 
+  const resolvedMode: ViewMode =
+    mode && VALID_MODES.has(mode as ViewMode)
+      ? (mode as ViewMode)
+      : venueId && venueId.trim()
+        ? 'venue'
+        : defaults.mode;
+
   return {
+    mode: resolvedMode,
+    venueId: venueId ? venueId.trim() : defaults.venueId,
+    pref:
+      pref && VALID_PREFS.has(pref as VenueTimePreference)
+        ? (pref as VenueTimePreference)
+        : defaults.pref,
     date: date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : defaults.date,
     start: start && timeRe.test(start) ? start : defaults.start,
     end: end && timeRe.test(end) ? end : defaults.end,
@@ -101,6 +128,12 @@ export function parseFilterStateFromSearch(
 
 export function serializeFilterStateToSearch(state: AppFilterState): string {
   const params = new URLSearchParams();
+  if (state.mode === 'venue') {
+    params.set('mode', 'venue');
+    if (state.venueId) params.set('venue', state.venueId);
+    if (state.pref !== 'any') params.set('pref', state.pref);
+    return `?${params.toString()}`;
+  }
   params.set('date', state.date);
   params.set('start', state.start);
   params.set('end', state.end);

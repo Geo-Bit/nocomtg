@@ -282,6 +282,9 @@ describe('evaluateVenueAvailability', () => {
 describe('URL filter state serialization', () => {
   it('round-trips date, time window, category, tags, and search query', () => {
     const input = {
+      mode: 'night' as const,
+      venueId: '',
+      pref: 'any' as const,
       date: '2026-12-18',
       start: '19:00',
       end: '23:00',
@@ -293,5 +296,25 @@ describe('URL filter state serialization', () => {
     const qs = serializeFilterStateToSearch(input);
     const parsed = parseFilterStateFromSearch(qs, '2026-12-12');
     expect(parsed).toEqual(input);
+  });
+
+  it('round-trips By Venue mode URL state', () => {
+    const qs = serializeFilterStateToSearch({
+      mode: 'venue',
+      venueId: 'avogadros-number',
+      pref: 'evening',
+      date: '2026-12-12',
+      start: '18:00',
+      end: '22:00',
+      city: 'all',
+      category: 'all',
+      tags: [],
+      search: '',
+    });
+    expect(qs).toBe('?mode=venue&venue=avogadros-number&pref=evening');
+    const parsed = parseFilterStateFromSearch(qs, '2026-12-12');
+    expect(parsed.mode).toBe('venue');
+    expect(parsed.venueId).toBe('avogadros-number');
+    expect(parsed.pref).toBe('evening');
   });
 });
