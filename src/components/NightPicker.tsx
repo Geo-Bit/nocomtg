@@ -1,12 +1,15 @@
-import { Check, Share2 } from 'lucide-react';
+import { Calendar, Check, Clock, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import { formatTime12Hour } from '../lib/availability';
-import type { AppFilterState } from '../lib/urlState';
-import type { DayPulseItem } from '../lib/weekPulse';
+import {
+  addDaysISO,
+  formatLocalDateISO,
+  getNextWeekdayISO,
+  type AppFilterState,
+} from '../lib/urlState';
 
 interface NightPickerProps {
   state: AppFilterState;
-  weekPulse: DayPulseItem[];
   onChange: (patch: Partial<AppFilterState>) => void;
 }
 
@@ -53,7 +56,7 @@ const WINDOW_PRESETS = [
   { label: '1–5 PM', start: '13:00', end: '17:00' },
 ];
 
-function formatEditorialDate(dateStr: string): string {
+function formatLongDate(dateStr: string): string {
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
   return new Intl.DateTimeFormat('en-US', {
@@ -64,12 +67,21 @@ function formatEditorialDate(dateStr: string): string {
   }).format(dt);
 }
 
-export function NightPicker({ state, weekPulse, onChange }: NightPickerProps) {
+export function NightPicker({ state, onChange }: NightPickerProps) {
   const [copied, setCopied] = useState(false);
   const isPreset = WINDOW_PRESETS.some((p) => p.start === state.start && p.end === state.end);
   const [showCustomTime, setShowCustomTime] = useState(!isPreset);
 
-  const maxOpen = Math.max(1, ...weekPulse.map((d) => d.openCount));
+  const today = formatLocalDateISO(new Date());
+
+  const quickDates = [
+    { label: 'Tonight', date: today },
+    { label: 'Tomorrow', date: addDaysISO(today, 1) },
+    { label: 'Thu', date: getNextWeekdayISO(today, 4) },
+    { label: 'Fri', date: getNextWeekdayISO(today, 5) },
+    { label: 'Sat', date: getNextWeekdayISO(today, 6) },
+    { label: 'Sun', date: getNextWeekdayISO(today, 0) },
+  ].filter((item, index, arr) => arr.findIndex((x) => x.date === item.date) === index);
 
   async function handleShare() {
     try {
@@ -82,151 +94,122 @@ export function NightPicker({ state, weekPulse, onChange }: NightPickerProps) {
   }
 
   return (
-    <section aria-label="Pick play date and time" className="space-y-4">
-      {/* Editorial headline + Share action */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <section
+      aria-label="Pick play date and time"
+      className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs sm:p-5"
+    >
+      {/* Clean summary header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-[30px] sm:leading-tight">
-            {formatEditorialDate(state.date)}
-          </h1>
-          <p className="mt-0.5 font-mono-tabular text-xs text-[var(--ink-secondary)]">
-            PLAY WINDOW · {formatTime12Hour(state.start)} – {formatTime12Hour(state.end)}
-          </p>
+          <h2 className="text-base font-semibold text-stone-900">
+            {formatLongDate(state.date)}{' '}
+            <span className="font-normal text-stone-400">·</span>{' '}
+            <span className="text-emerald-800">
+              {formatTime12Hour(state.start)} – {formatTime12Hour(state.end)}
+            </span>
+          </h2>
         </div>
 
         <button
           type="button"
           onClick={handleShare}
-          className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--rule-strong)] bg-[var(--sheet)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:border-[var(--ink)]"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-stone-500 transition hover:bg-stone-100 hover:text-stone-800"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-[var(--pine)]" />
-              Link copied
+              <Check className="h-3.5 w-3.5 text-emerald-700" />
+              <span className="text-emerald-800">Copied link</span>
             </>
           ) : (
             <>
-              <Share2 className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+              <Share2 className="h-3.5 w-3.5" />
               Share night
             </>
           )}
         </button>
       </div>
 
-      {/* 7-Day Availability Pulse Strip */}
-      <div className="overflow-hidden rounded-md border border-[var(--rule)] bg-[var(--sheet)]">
-        <div className="overflow-x-auto no-scrollbar">
-          <div className="grid min-w-[490px] grid-cols-7 divide-x divide-[var(--rule)]">
-            {weekPulse.map((day) => {
-              const active = state.date === day.date;
-              const fillPct = Math.round((day.openCount / maxOpen) * 100);
-              return (
-                <button
-                  key={day.date}
-                  type="button"
-                  onClick={() => onChange({ date: day.date })}
-                  className={`group flex flex-col justify-between px-2.5 py-2.5 text-left transition ${
-                    active
-                      ? 'bg-[var(--pine)] text-[#FBF9F4]'
-                      : 'bg-transparent text-[var(--ink)] hover:bg-[var(--paper)]/70'
-                  }`}
-                >
-                  <div className="flex items-baseline justify-between gap-1">
-                    <span
-                      className={`font-mono-tabular text-[11px] font-medium uppercase ${
-                        active ? 'text-[#D6E5DD]' : 'text-[var(--ink-muted)]'
-                      }`}
-                    >
-                      {day.isToday ? 'Today' : day.weekdayShort}
-                    </span>
-                    <span className="font-mono-tabular text-sm font-semibold">{day.dayNum}</span>
-                  </div>
+      {/* Streamlined 2-row control layout: Day + Play window */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {quickDates.map((chip) => {
+            const active = state.date === chip.date;
+            return (
+              <button
+                key={chip.date}
+                type="button"
+                onClick={() => onChange({ date: chip.date })}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  active
+                    ? 'bg-emerald-800 text-white shadow-xs'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200/80 hover:text-stone-900'
+                }`}
+              >
+                {chip.label}
+              </button>
+            );
+          })}
 
-                  <div className="mt-2.5 space-y-1">
-                    <div
-                      className={`h-1 w-full overflow-hidden rounded-full ${
-                        active ? 'bg-white/25' : 'bg-[var(--paper-deep)]'
-                      }`}
-                    >
-                      <div
-                        className={`h-full rounded-full ${
-                          active ? 'bg-[#E5A24C]' : 'bg-[var(--pine)]/75'
-                        }`}
-                        style={{ width: `${fillPct}%` }}
-                      />
-                    </div>
-                    <p
-                      className={`font-mono-tabular text-[10px] ${
-                        active ? 'text-[#E6EFE9]' : 'text-[var(--ink-secondary)]'
-                      }`}
-                    >
-                      {day.openCount} open
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          <label className="relative ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-stone-600 transition hover:border-stone-300 hover:text-stone-900">
+            <Calendar className="h-3.5 w-3.5 text-stone-400" />
+            <input
+              type="date"
+              aria-label="Play date"
+              value={state.date}
+              onChange={(e) => e.target.value && onChange({ date: e.target.value })}
+              className="cursor-pointer bg-transparent text-xs font-medium text-stone-700 outline-none"
+            />
+          </label>
         </div>
 
-        {/* Play window + arbitrary date control strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--rule)] bg-[var(--paper)]/45 px-3 py-2.5">
-          <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 font-mono-tabular text-[11px] text-[var(--ink-muted)]">
-              HOURS:
-            </span>
-            {WINDOW_PRESETS.map((preset) => {
-              const active =
-                !showCustomTime && state.start === preset.start && state.end === preset.end;
-              return (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => {
-                    setShowCustomTime(false);
-                    onChange({ start: preset.start, end: preset.end });
-                  }}
-                  className={`rounded-[3px] px-2 py-1 font-mono-tabular text-xs font-medium transition ${
-                    active
-                      ? 'bg-[var(--ink)] text-[var(--sheet)]'
-                      : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-deep)] hover:text-[var(--ink)]'
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setShowCustomTime((v) => !v)}
-              className={`rounded-[3px] px-2 py-1 text-xs font-medium transition ${
-                showCustomTime || !isPreset
-                  ? 'bg-[var(--ink)] text-[var(--sheet)]'
-                  : 'text-[var(--ink-muted)] hover:bg-[var(--paper-deep)] hover:text-[var(--ink)]'
-              }`}
-            >
-              Custom
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-stone-100 pt-3">
+          <span className="mr-1 inline-flex items-center gap-1 text-xs font-medium text-stone-400">
+            <Clock className="h-3.5 w-3.5" />
+            Window
+          </span>
+          {WINDOW_PRESETS.map((preset) => {
+            const active = !showCustomTime && state.start === preset.start && state.end === preset.end;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setShowCustomTime(false);
+                  onChange({ start: preset.start, end: preset.end });
+                }}
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  active
+                    ? 'bg-stone-900 text-white'
+                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200/80 hover:text-stone-900'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
 
-          <input
-            type="date"
-            aria-label="Play date"
-            value={state.date}
-            onChange={(e) => e.target.value && onChange({ date: e.target.value })}
-            className="cursor-pointer rounded-[3px] border border-[var(--rule-strong)] bg-[var(--sheet)] px-2.5 py-1 font-mono-tabular text-xs font-medium text-[var(--ink)] outline-none transition hover:border-[var(--ink)] focus:border-[var(--pine)]"
-          />
+          <button
+            type="button"
+            onClick={() => setShowCustomTime((v) => !v)}
+            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              showCustomTime || !isPreset
+                ? 'bg-stone-900 text-white'
+                : 'text-stone-500 hover:bg-stone-100 hover:text-stone-800'
+            }`}
+          >
+            Custom
+          </button>
         </div>
 
         {showCustomTime && (
-          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--rule)] bg-[var(--sheet)] px-3 py-2.5 text-xs">
-            <label className="inline-flex items-center gap-2 text-[var(--ink-secondary)]">
-              <span>Start</span>
+          <div className="flex flex-wrap items-center gap-2 rounded-xl bg-stone-50 p-2.5 text-xs">
+            <label className="inline-flex items-center gap-1.5 text-stone-600">
+              <span>From</span>
               <select
                 aria-label="Start time"
                 value={state.start}
                 onChange={(e) => onChange({ start: e.target.value })}
-                className="rounded-[3px] border border-[var(--rule-strong)] bg-[var(--paper)]/50 px-2.5 py-1 font-mono-tabular text-xs font-medium text-[var(--ink)] outline-none focus:border-[var(--pine)]"
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-800 outline-none focus:border-emerald-700"
               >
                 {START_TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -235,13 +218,13 @@ export function NightPicker({ state, weekPulse, onChange }: NightPickerProps) {
                 ))}
               </select>
             </label>
-            <label className="inline-flex items-center gap-2 text-[var(--ink-secondary)]">
-              <span>End</span>
+            <label className="inline-flex items-center gap-1.5 text-stone-600">
+              <span>until</span>
               <select
                 aria-label="End time"
                 value={state.end}
                 onChange={(e) => onChange({ end: e.target.value })}
-                className="rounded-[3px] border border-[var(--rule-strong)] bg-[var(--paper)]/50 px-2.5 py-1 font-mono-tabular text-xs font-medium text-[var(--ink)] outline-none focus:border-[var(--pine)]"
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-800 outline-none focus:border-emerald-700"
               >
                 {END_TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>

@@ -104,14 +104,14 @@ describe('App UI', () => {
     expect(screen.getByText('Gilded Goat Brewing — Midtown')).toBeInTheDocument();
   });
 
-  it('auto-compacts Conflict or Closed by default, opens Field Note drawer, and saves playgroup favorites', () => {
+  it('auto-compacts Conflict or Closed by default and expands on click, filters by category, and expands details', () => {
     render(<App initialData={MOCK_DATA} initialSearch="?date=2026-12-15&start=18:00&end=21:00" />);
 
     // On Tuesday 2026-12-15, Gilded Goat has Trivia Night -> Conflict, auto-collapsed by default!
     expect(screen.getByRole('heading', { name: 'Conflict or Closed' })).toBeInTheDocument();
     expect(screen.queryByText('Trivia Night')).not.toBeInTheDocument();
 
-    // Expanding Conflict or Closed reveals the Trivia Night conflict row
+    // Expanding Conflict or Closed reveals the Trivia Night conflict card
     fireEvent.click(screen.getByRole('button', { name: /Conflict or Closed/i }));
     expect(screen.getByText('Trivia Night')).toBeInTheDocument();
 
@@ -120,15 +120,9 @@ describe('App UI', () => {
     expect(screen.queryByText('The Haunted Game Cafe')).not.toBeInTheDocument();
     expect(screen.getByText('Gilded Goat Brewing — Midtown')).toBeInTheDocument();
 
-    // Open slide-over Field Note drawer
-    fireEvent.click(screen.getByRole('button', { name: /Field notes/i }));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    // Expand details drawer
+    fireEvent.click(screen.getByRole('button', { name: /Details/i }));
     expect(screen.getByText(/Upstairs mezzanine tables/i)).toBeInTheDocument();
-
-    // Close drawer & test saving venue to local pod favorites
-    fireEvent.click(screen.getByRole('button', { name: /Close field notes/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Save Gilded Goat/i }));
-    expect(screen.getByRole('button', { name: /Saved \(1\)/i })).toBeInTheDocument();
   });
 
   it('supports By Venue pathway to inspect recommended days for a chosen spot', () => {

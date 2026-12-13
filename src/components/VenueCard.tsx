@@ -1,40 +1,36 @@
 import {
-  ArrowRight,
-  Bookmark,
   CalendarDays,
-  Check,
-  Copy,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Flag,
   MapPin,
   Radio,
   Sparkles,
+  Star,
   Truck,
 } from 'lucide-react';
 import { useState } from 'react';
 import {
   formatMinutesShort,
   formatTime12Hour,
+  getDayKey,
   type EvaluatedEvent,
   type VenueEvaluation,
 } from '../lib/availability';
-import type { EventImpact, VenueCategory } from '../lib/schema';
-import { buildPodPitch } from '../lib/timeline';
-import { TimelineBar } from './TimelineBar';
+import { getReportUpdateUrl } from '../lib/githubLinks';
+import { DAY_KEYS, DAY_LABELS, type EventImpact, type VenueCategory } from '../lib/schema';
 
 interface VenueCardProps {
   evaluation: VenueEvaluation;
   selectedDate: string;
-  reqStart: string;
-  reqEnd: string;
-  isSaved: boolean;
-  onToggleSave: (venueId: string) => void;
-  onOpenDrawer: (evaluation: VenueEvaluation) => void;
-  onInspectVenue: (venueId: string) => void;
+  onInspectVenue?: (venueId: string) => void;
 }
 
 const CATEGORY_LABELS: Record<VenueCategory, string> = {
   brewery: 'Brewery',
   lgs: 'Game Store',
-  cafe_bar: 'Cafe & Pub',
+  cafe_bar: 'Cafe & Bar',
 };
 
 const TABLE_SHORT = {
@@ -51,18 +47,18 @@ const FOOD_SHORT = {
   none: 'No food',
 };
 
-function calloutStyle(impact: EventImpact): string {
+function eventRowClasses(impact: EventImpact): string {
   switch (impact) {
     case 'conflict':
-      return 'border-[var(--rust-border)] bg-[var(--rust-soft)] text-[var(--rust)]';
+      return 'bg-rose-50 text-rose-900 border-rose-200/80';
     case 'busy':
-      return 'border-[var(--copper-border)] bg-[var(--copper-soft)] text-[var(--copper)]';
+      return 'bg-amber-50 text-amber-900 border-amber-200/80';
     case 'mtg_event':
-      return 'border-[var(--plum-border)] bg-[var(--plum-soft)] text-[var(--plum)]';
+      return 'bg-violet-50 text-violet-900 border-violet-200/80';
     case 'food_truck':
-      return 'border-[var(--copper-border)] bg-[#FAF1E9] text-[#8A3E1D]';
+      return 'bg-orange-50/80 text-orange-950 border-orange-200/70';
     case 'info':
-      return 'border-[var(--rule)] bg-[var(--paper)]/70 text-[var(--ink-secondary)]';
+      return 'bg-stone-50 text-stone-700 border-stone-200/80';
   }
 }
 
@@ -71,18 +67,16 @@ function formatEventTime(ev: EvaluatedEvent): string {
   return `${formatTime12Hour(ev.start)}–${formatTime12Hour(ev.end)}`;
 }
 
-export function VenueCard({
-  evaluation,
-  selectedDate,
-  reqStart,
-  reqEnd,
-  isSaved,
-  onToggleSave,
-  onOpenDrawer,
-  onInspectVenue,
-}: VenueCardProps) {
-  const [pitchCopied, setPitchCopied] = useState(false);
+function formatRecurringDay(day: string, weeks?: number[]): string {
+  const dayLabel = DAY_LABELS[day as keyof typeof DAY_LABELS] ?? day;
+  if (!weeks || weeks.length === 0) return `Every ${dayLabel}`;
+  const ord = (n: number) =>
+    n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`;
+  return `${weeks.map(ord).join('/')} ${dayLabel}`;
+}
 
+export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCardProps) {
+  const [expanded, setExpanded] = useState(false);
   const {
     venue,
     bucket,
@@ -94,222 +88,306 @@ export function VenueCard({
     liveFeedVerified,
   } = evaluation;
 
+  const selectedDayKey = getDayKey(selectedDate);
+
+  // Also show any food truck scheduled for the venue today even if its listed end is slightly before window end
   const foodTrucksToday = allEventsOnDate.filter((e) => e.impact === 'food_truck');
   const primaryOverlaps = overlappingEvents.filter((e) => e.impact !== 'food_truck');
 
-  const railColor =
-    bucket === 'clear'
-      ? 'bg-[var(--pine)]'
-      : bucket === 'check'
-        ? 'bg-[var(--copper)]'
-        : 'bg-[var(--rust)]/70';
-
-  const statusLabel =
-    bucket === 'clear'
-      ? `OPEN TILL ${formatTime12Hour(dayHours!.close)}`
-      : bucket === 'check'
-        ? hoursStatus === 'partial' && earlyCloseMinutes > 0
-          ? `CLOSES ${formatTime12Hour(dayHours!.close)} (${formatMinutesShort(earlyCloseMinutes)} EARLY)`
-          : `OPEN TILL ${formatTime12Hour(dayHours!.close)}`
-        : hoursStatus === 'closed'
-          ? 'CLOSED'
+  const statusBadge =
+    bucket === 'clear' ? (
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+        <span className="h-2 w-2 rounded-full bg-emerald-600" />
+        Open till {formatTime12Hour(dayHours!.close)}
+      </span>
+    ) : bucket === 'check' ? (
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
+        <span className="h-2 w-2 rounded-full bg-amber-500" />
+        {hoursStatus === 'partial' && earlyCloseMinutes > 0
+          ? `Closes ${formatTime12Hour(dayHours!.close)} (${formatMinutesShort(earlyCloseMinutes)} early)`
+          : `Open till ${formatTime12Hour(dayHours!.close)}`}
+      </span>
+    ) : (
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800">
+        <span className="h-2 w-2 rounded-full bg-rose-500" />
+        {hoursStatus === 'closed'
+          ? 'Closed'
           : hoursStatus === 'closes_too_early'
-            ? `CLOSES ${formatTime12Hour(dayHours!.close)}`
-            : 'EVENT CONFLICT';
+            ? `Closes ${formatTime12Hour(dayHours!.close)}`
+            : 'Conflict'}
+      </span>
+    );
 
-  const statusColor =
-    bucket === 'clear'
-      ? 'text-[var(--pine)]'
-      : bucket === 'check'
-        ? 'text-[var(--copper)]'
-        : 'text-[var(--rust)]';
-
-  const metaLine = [
+  const metaParts = [
     CATEGORY_LABELS[venue.category],
     venue.neighborhood,
     TABLE_SHORT[venue.mtgProfile.tableSize],
     FOOD_SHORT[venue.mtgProfile.food],
-    `${venue.mtgProfile.lighting} · ${venue.mtgProfile.noise}`,
-  ].join(' · ');
-
-  async function handleCopyPitch() {
-    try {
-      await navigator.clipboard.writeText(buildPodPitch(evaluation, selectedDate, reqStart, reqEnd));
-      setPitchCopied(true);
-      setTimeout(() => setPitchCopied(false), 1800);
-    } catch {
-      setPitchCopied(false);
-    }
-  }
+    venue.mtgProfile.allAges ? 'All ages' : '21+ evenings',
+  ];
 
   return (
-    <article className="group relative bg-[var(--sheet)] transition-colors hover:bg-[var(--sheet-hover)]">
-      {/* Crisp architectural left status rail */}
-      <span
-        aria-hidden="true"
-        className={`absolute inset-y-0 left-0 w-[3px] ${railColor}`}
-      />
-
-      <div className="grid grid-cols-1 gap-4 py-4 pl-5 pr-4 sm:py-5 sm:pl-6 sm:pr-5 lg:grid-cols-12 lg:items-center lg:gap-6">
-        {/* Left editorial column (7/12) */}
-        <div className="min-w-0 space-y-2 lg:col-span-7">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                <button
-                  type="button"
-                  onClick={() => onOpenDrawer(evaluation)}
-                  className="text-left font-display text-[19px] font-semibold leading-snug tracking-tight text-[var(--ink)] underline-offset-4 transition hover:text-[var(--pine)] hover:underline"
+    <article className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 shadow-2xs transition hover:border-stone-300 hover:shadow-sm">
+      <div className="space-y-3">
+        {/* Title + clean status */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-[15px] font-semibold tracking-tight text-stone-900">
+                {venue.name}
+              </h3>
+              {venue.community?.tier === 'local_favorite' && (
+                <span
+                  className="inline-flex items-center gap-0.5 text-[11px] font-medium text-amber-700"
+                  title={venue.community.highlight ?? 'Local favorite'}
                 >
-                  {venue.name}
-                </button>
-                {venue.community?.tier === 'local_favorite' && (
-                  <span className="font-display text-xs italic text-[var(--copper)]">
-                    Local favorite
-                  </span>
-                )}
-                {venue.community?.tier === 'hidden_gem' && (
-                  <span className="font-display text-xs italic text-[var(--pine)]">
-                    Hidden gem
-                  </span>
-                )}
-              </div>
-              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">{metaLine}</p>
+                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                  Favorite
+                </span>
+              )}
+              {venue.community?.tier === 'hidden_gem' && (
+                <span className="text-[11px] font-medium text-emerald-700">Hidden gem</span>
+              )}
             </div>
-
-            <button
-              type="button"
-              aria-label={isSaved ? `Remove ${venue.name} from saved` : `Save ${venue.name}`}
-              aria-pressed={isSaved}
-              onClick={() => onToggleSave(venue.id)}
-              className={`shrink-0 rounded-[3px] p-1.5 transition ${
-                isSaved
-                  ? 'text-[var(--copper)] hover:bg-[var(--copper-soft)]'
-                  : 'text-[var(--ink-muted)]/60 hover:bg-[var(--paper)] hover:text-[var(--ink)]'
-              }`}
-              title={isSaved ? 'Saved to your playgroup spots' : 'Save to your playgroup spots'}
-            >
-              <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
-            </button>
+            <p className="mt-1 text-xs text-stone-500">{metaParts.join(' · ')}</p>
           </div>
+          <div className="shrink-0 pt-0.5">{statusBadge}</div>
+        </div>
 
-          {/* High-signal event & food truck callouts */}
-          {(primaryOverlaps.length > 0 || foodTrucksToday.length > 0) && (
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
-              {primaryOverlaps.map((ev, idx) => (
-                <span
-                  key={`${ev.title}-${ev.start}-${idx}`}
-                  className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-xs font-medium ${calloutStyle(ev.impact)}`}
-                >
-                  {ev.impact === 'mtg_event' && <Sparkles className="h-3 w-3 shrink-0" />}
-                  <span>{ev.title}</span>
-                  <span className="font-mono-tabular text-[11px] opacity-80">
-                    {formatEventTime(ev)}
-                  </span>
+        {/* High-signal contextual callouts (events & food trucks) */}
+        {(primaryOverlaps.length > 0 || foodTrucksToday.length > 0) && (
+          <div className="space-y-1.5">
+            {primaryOverlaps.map((ev, idx) => (
+              <div
+                key={`${ev.title}-${ev.start}-${idx}`}
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs ${eventRowClasses(ev.impact)}`}
+              >
+                <span className="flex min-w-0 items-center gap-1.5 font-medium">
+                  {ev.impact === 'mtg_event' && <Sparkles className="h-3.5 w-3.5 shrink-0" />}
+                  <span className="truncate">{ev.title}</span>
                 </span>
-              ))}
-              {foodTrucksToday.map((truck, idx) => (
-                <span
-                  key={`${truck.title}-${idx}`}
-                  className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 text-xs font-medium ${calloutStyle('food_truck')}`}
-                >
-                  <Truck className="h-3 w-3 shrink-0" />
-                  <span>{truck.title}</span>
-                  <span className="font-mono-tabular text-[11px] opacity-75">
-                    {formatEventTime(truck)}
-                  </span>
+                <span className="shrink-0 text-[11px] opacity-80">{formatEventTime(ev)}</span>
+              </div>
+            ))}
+
+            {foodTrucksToday.map((truck, idx) => (
+              <div
+                key={`${truck.title}-${idx}`}
+                className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs ${eventRowClasses('food_truck')}`}
+              >
+                <span className="flex min-w-0 items-center gap-1.5 font-medium">
+                  <Truck className="h-3.5 w-3.5 shrink-0 text-orange-700" />
+                  <span className="truncate">Food truck: {truck.title}</span>
                 </span>
-              ))}
-            </div>
+                <span className="shrink-0 text-[11px] opacity-75">{formatEventTime(truck)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Quiet confidence cue */}
+        <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500">
+          {liveFeedVerified ? (
+            <span className="inline-flex items-center gap-1 text-emerald-800/90">
+              <Radio className="h-3 w-3" />
+              Live calendar synced
+            </span>
+          ) : bucket === 'check' && hoursStatus === 'open_full' && primaryOverlaps.length === 0 ? (
+            <span className="text-amber-800/90">No live feed — quick calendar check recommended</span>
+          ) : (
+            <span>
+              {DAY_LABELS[selectedDayKey]}:{' '}
+              {dayHours
+                ? `${formatTime12Hour(dayHours.open)} – ${formatTime12Hour(dayHours.close)}`
+                : 'Closed'}
+            </span>
           )}
+          <span className="capitalize text-stone-400">
+            {venue.mtgProfile.lighting} · {venue.mtgProfile.noise}
+          </span>
+        </div>
+      </div>
 
-          {/* Quiet editorial action links */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-xs text-[var(--ink-muted)]">
-            <button
-              type="button"
-              onClick={() => onOpenDrawer(evaluation)}
-              className="font-medium text-[var(--ink)] transition hover:text-[var(--pine)]"
+      {/* Quiet link footer */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={venue.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-stone-600 transition hover:text-stone-950"
+          >
+            <MapPin className="h-3.5 w-3.5 text-stone-400" />
+            Directions
+          </a>
+          {venue.calendarUrl && (
+            <a
+              href={venue.calendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1 font-medium transition ${
+                bucket === 'check'
+                  ? 'text-amber-800 hover:text-amber-950'
+                  : 'text-stone-600 hover:text-stone-950'
+              }`}
             >
-              Field notes
-            </button>
+              <CalendarDays className="h-3.5 w-3.5 opacity-70" />
+              Calendar
+              <ExternalLink className="h-3 w-3 opacity-60" />
+            </a>
+          )}
+          {venue.foodTruckUrl && (
+            <a
+              href={venue.foodTruckUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-stone-600 transition hover:text-stone-950"
+            >
+              <Truck className="h-3.5 w-3.5 text-stone-400" />
+              Trucks
+            </a>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          {onInspectVenue && (
             <button
               type="button"
               onClick={() => onInspectVenue(venue.id)}
-              className="inline-flex items-center gap-0.5 font-medium text-[var(--pine)] transition hover:text-[var(--pine-hover)]"
+              className="font-medium text-emerald-800 transition hover:text-emerald-950"
             >
-              Best nights
-              <ArrowRight className="h-3 w-3" />
+              Best nights →
             </button>
-            <button
-              type="button"
-              onClick={handleCopyPitch}
-              className="inline-flex items-center gap-1 transition hover:text-[var(--ink)]"
-            >
-              {pitchCopied ? (
-                <>
-                  <Check className="h-3 w-3 text-[var(--pine)]" />
-                  <span className="text-[var(--pine)]">Pitch copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3 w-3" />
-                  Copy pitch
-                </>
-              )}
-            </button>
-            <a
-              href={venue.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition hover:text-[var(--ink)]"
-            >
-              <MapPin className="h-3 w-3" />
-              Map
-            </a>
-            {venue.calendarUrl && (
-              <a
-                href={venue.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1 transition ${
-                  bucket === 'check'
-                    ? 'font-medium text-[var(--copper)] hover:underline'
-                    : 'hover:text-[var(--ink)]'
-                }`}
-              >
-                <CalendarDays className="h-3 w-3" />
-                Calendar
-              </a>
+          )}
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-0.5 font-medium text-stone-500 transition hover:text-stone-900"
+          >
+            {expanded ? (
+              <>
+                Less <ChevronUp className="h-3.5 w-3.5" />
+              </>
+            ) : (
+              <>
+                Details <ChevronDown className="h-3.5 w-3.5" />
+              </>
             )}
-          </div>
-        </div>
-
-        {/* Right timetable column (5/12) */}
-        <div className="space-y-2 border-t border-[var(--rule)]/70 pt-3 lg:col-span-5 lg:border-t-0 lg:pt-0">
-          <div className="flex items-center justify-between gap-2 font-mono-tabular text-[11px]">
-            <span className={`font-semibold tracking-tight ${statusColor}`}>{statusLabel}</span>
-            {liveFeedVerified ? (
-              <span
-                className="inline-flex items-center gap-1 text-[10px] text-[var(--pine)]"
-                title="Upcoming events synced nightly from this venue's public feed"
-              >
-                <Radio className="h-3 w-3" />
-                SYNCED
-              </span>
-            ) : bucket === 'check' && hoursStatus === 'open_full' && primaryOverlaps.length === 0 ? (
-              <span className="text-[10px] text-[var(--copper)]">CHECK CAL</span>
-            ) : null}
-          </div>
-
-          <TimelineBar
-            dayHours={dayHours}
-            events={allEventsOnDate}
-            reqStart={reqStart}
-            reqEnd={reqEnd}
-            compact
-          />
+          </button>
         </div>
       </div>
+
+      {/* Expandable drawer */}
+      {expanded && (
+        <div className="mt-3 space-y-3 border-t border-stone-100 pt-3.5 text-xs text-stone-600">
+          {venue.community?.highlight && (
+            <p className="rounded-xl bg-amber-50/70 px-3 py-2 text-amber-950">
+              <span className="font-semibold">Community note:</span> {venue.community.highlight}
+              {venue.community.source && (
+                <span className="ml-1 text-amber-800/75">({venue.community.source})</span>
+              )}
+            </p>
+          )}
+
+          <div>
+            <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+              Commander Table Notes
+            </h4>
+            <p className="leading-relaxed text-stone-700">{venue.mtgProfile.commanderNotes}</p>
+            {venue.mtgProfile.costNote && (
+              <p className="mt-1 text-stone-500">{venue.mtgProfile.costNote}</p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                Weekly Hours
+              </h4>
+              <ul className="space-y-0.5 text-[11px]">
+                {DAY_KEYS.map((d) => {
+                  const h = venue.hours[d];
+                  const isSelected = d === selectedDayKey;
+                  return (
+                    <li
+                      key={d}
+                      className={`flex justify-between rounded px-1.5 py-0.5 ${
+                        isSelected ? 'bg-emerald-50 font-semibold text-emerald-900' : 'text-stone-500'
+                      }`}
+                    >
+                      <span>{DAY_LABELS[d]}</span>
+                      <span>
+                        {h ? `${formatTime12Hour(h.open)} – ${formatTime12Hour(h.close)}` : 'Closed'}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="space-y-2.5">
+              {allEventsOnDate.length > 0 && (
+                <div>
+                  <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    Scheduled on {selectedDate}
+                  </h4>
+                  <ul className="space-y-1 text-[11px]">
+                    {allEventsOnDate.map((ev, i) => (
+                      <li key={`${ev.title}-${i}`} className="text-stone-700">
+                        <span className="font-medium">{ev.title}</span>{' '}
+                        <span className="text-stone-400">({formatEventTime(ev)})</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {venue.recurringEvents.length > 0 && (
+                <div>
+                  <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                    Recurring Schedule
+                  </h4>
+                  <ul className="space-y-1 text-[11px] text-stone-500">
+                    {venue.recurringEvents.map((rec, i) => (
+                      <li key={`${rec.title}-${i}`}>
+                        <span className="font-medium text-stone-700">{rec.title}</span> ·{' '}
+                        {formatRecurringDay(rec.day, rec.weeksOfMonth)}{' '}
+                        {formatTime12Hour(rec.start)}–{formatTime12Hour(rec.end)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-stone-400">
+            <span>
+              {venue.address} · Verified {venue.lastVerified}
+            </span>
+            <div className="flex items-center gap-3">
+              <a
+                href={venue.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-stone-500 hover:text-stone-900 hover:underline"
+              >
+                Website ↗
+              </a>
+              <a
+                href={getReportUpdateUrl(venue)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-stone-500 hover:text-amber-800 hover:underline"
+              >
+                <Flag className="h-3 w-3" />
+                Report update
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
