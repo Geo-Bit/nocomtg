@@ -14,7 +14,7 @@ hours:
   thu: { open: "12:00", close: "22:00" }
   fri: { open: "12:00", close: "22:00" }
   sat: { open: "12:00", close: "22:00" }
-  sun: { open: "12:00", close: "19:00" }
+  sun: { open: "12:00", close: "20:00" }
 mtgProfile:
   tableSize: spacious
   lighting: bright
@@ -24,12 +24,12 @@ mtgProfile:
   drinks: beer_craft
   cost: purchase_expected
   costNote: "Postcard Pizza serves Detroit-style pizza Thu–Sun evenings; outside food welcome."
-  commanderNotes: "Beloved Old Town public-house taproom with a relaxed, TV-free atmosphere, great beer garden, and Detroit-style Postcard Pizza Thu–Sun evenings. Open until 10 PM Thu–Sat — awesome for Friday/Saturday Commander (skip Thursday Trivia at 7 PM)."
+  commanderNotes: "Beloved Old Town public-house taproom with a relaxed, TV-free atmosphere, great beer garden, and Detroit-style Postcard Pizza Thu–Sun evenings. They explicitly do not host regular live music — only Thursday 7 PM Trivia. Open until 10 PM Thu–Sat (8 PM Sun–Wed)."
 community:
   tier: local_favorite
-  highlight: "Chill, conversation-friendly Old Town taproom with Postcard Pizza Thu–Sun."
+  highlight: "Chill, conversation-friendly Old Town taproom with Postcard Pizza Thu–Sun and no live music."
   source: "r/FortCollins"
-eventConfidence: check_calendar
+eventConfidence: low_event_venue
 recurringEvents:
   - title: "Thursday Trivia Night"
     day: thu
@@ -58,9 +58,9 @@ recurringEvents:
   - title: "Postcard Pizza Pop-Up"
     day: sun
     start: "16:00"
-    end: "19:00"
+    end: "19:30"
     impact: food_truck
     notes: "Detroit-style pizza served Thu–Sun evenings."
 eventFeed:
   type: none
-lastVerified: "2026-12-12"
+lastVerified: "2026-12-13"

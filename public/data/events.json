@@ -488,17 +488,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Limited Draft",
-    "date": "2026-12-18",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$30 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Pauper Tournament",
     "date": "2026-12-18",
     "start": "18:00",
@@ -507,6 +496,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$10 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Limited Draft",
+    "date": "2026-12-18",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$30 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -917,17 +917,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Limited Draft",
-    "date": "2027-01-08",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$30 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Pauper Tournament",
     "date": "2027-01-08",
     "start": "18:00",
@@ -936,6 +925,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$10 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Limited Draft",
+    "date": "2027-01-08",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$30 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1093,17 +1093,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Limited Draft",
-    "date": "2027-01-15",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$30 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Pauper Tournament",
     "date": "2027-01-15",
     "start": "18:00",
@@ -1112,6 +1101,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$10 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Limited Draft",
+    "date": "2027-01-15",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$30 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1258,17 +1258,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Limited Draft",
-    "date": "2027-01-22",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$30 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Pauper Tournament",
     "date": "2027-01-22",
     "start": "18:00",
@@ -1277,6 +1266,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$10 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Limited Draft",
+    "date": "2027-01-22",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$30 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1434,17 +1434,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Limited Draft",
-    "date": "2027-01-29",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$30 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Pauper Tournament",
     "date": "2027-01-29",
     "start": "18:00",
@@ -1453,6 +1442,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$10 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Limited Draft",
+    "date": "2027-01-29",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$30 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -1599,17 +1599,6 @@
   },
   {
     "venueId": "foxfire-games",
-    "title": "Friday Night Magic - Limited Draft",
-    "date": "2027-02-05",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "$30 Entry"
-  },
-  {
-    "venueId": "foxfire-games",
     "title": "Friday Night Magic - Pauper Tournament",
     "date": "2027-02-05",
     "start": "18:00",
@@ -1618,6 +1607,17 @@
     "impact": "mtg_event",
     "source": "feed",
     "description": "$10 Entry"
+  },
+  {
+    "venueId": "foxfire-games",
+    "title": "Friday Night Magic - Limited Draft",
+    "date": "2027-02-05",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "$30 Entry"
   },
   {
     "venueId": "foxfire-games",
@@ -3651,7 +3651,8 @@
     "end": "20:00",
     "allDay": false,
     "impact": "food_truck",
-    "source": "feed"
+    "source": "feed",
+    "description": "A local food truck serving up Poke Bowls, Meat Bowls, Ramen Bowls, Sashimi, Takoyaki, Dumplings and Spring Rolls! https://www.facebook.com/scroogemakifocotruck"
   },
   {
     "venueId": "mythmaker-brewing",
@@ -3731,17 +3732,6 @@
   },
   {
     "venueId": "mythmaker-brewing",
-    "title": "Christmas Cookie/Ugly Christmas Sweater Competition",
-    "date": "2026-12-19",
-    "start": "14:00",
-    "end": "17:00",
-    "allDay": false,
-    "impact": "busy",
-    "source": "feed",
-    "description": "Bake your best Christmas cookie for a chance to win a Mythmaker Gift Card! Extra points if you wear your best Christmas sweater!"
-  },
-  {
-    "venueId": "mythmaker-brewing",
     "title": "La Piadina",
     "date": "2026-12-19",
     "start": "14:00",
@@ -3750,6 +3740,17 @@
     "impact": "food_truck",
     "source": "feed",
     "description": "Piadina is an Italian flatbread sandwich, originally from the Romagna region of Italy. They've been happily feeding them to Northern Colorado since 2013. 😊 ❤️ https://www.facebook.com/LaPiadinaFoodTruck/"
+  },
+  {
+    "venueId": "mythmaker-brewing",
+    "title": "Christmas Cookie/Ugly Christmas Sweater Competition",
+    "date": "2026-12-19",
+    "start": "14:00",
+    "end": "17:00",
+    "allDay": false,
+    "impact": "busy",
+    "source": "feed",
+    "description": "Bake your best Christmas cookie for a chance to win a Mythmaker Gift Card! Extra points if you wear your best Christmas sweater!"
   },
   {
     "venueId": "mythmaker-brewing",
@@ -3932,8 +3933,7 @@
     "end": "19:00",
     "allDay": false,
     "impact": "busy",
-    "source": "feed",
-    "description": "Out front every Tuesday from 5:00 to 7:00! Get a free beer with every rental or tune-up!"
+    "source": "feed"
   },
   {
     "venueId": "mythmaker-brewing",
@@ -5915,17 +5915,6 @@
   },
   {
     "venueId": "haunted-game-cafe",
-    "title": "Pokémon Casual League Play",
-    "date": "2027-01-27",
-    "start": "18:30",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "conflict",
-    "source": "feed",
-    "description": "The Haunted Game Cafe has a shiny new Pokémon League! Our casual League playtimes are a fun and accessible way for Pokémon TCG fans to get together and play regardless of experience level or skill. Using your own cards, you can play, trade, and even earn cool prizes with other Po"
-  },
-  {
-    "venueId": "haunted-game-cafe",
     "title": "Pokémon League Challenge",
     "date": "2027-01-27",
     "start": "18:30",
@@ -5934,6 +5923,17 @@
     "impact": "conflict",
     "source": "feed",
     "description": "Join us for the Haunted Game Cafe's monthly League Challenge for the Pokemon TCG! League Challenge events are entry-level competitions, great for players of all experience levels, where competitors can earn Championship Points (CP) in a Standard-format tournament. Players need to"
+  },
+  {
+    "venueId": "haunted-game-cafe",
+    "title": "Pokémon Casual League Play",
+    "date": "2027-01-27",
+    "start": "18:30",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "conflict",
+    "source": "feed",
+    "description": "The Haunted Game Cafe has a shiny new Pokémon League! Our casual League playtimes are a fun and accessible way for Pokémon TCG fans to get together and play regardless of experience level or skill. Using your own cards, you can play, trade, and even earn cool prizes with other Po"
   },
   {
     "venueId": "haunted-game-cafe",
@@ -6034,17 +6034,6 @@
   },
   {
     "venueId": "haunted-game-cafe",
-    "title": "MTG FNM Standard Draft",
-    "date": "2027-02-05",
-    "start": "18:00",
-    "end": "22:00",
-    "allDay": false,
-    "impact": "mtg_event",
-    "source": "feed",
-    "description": "Come play the latest release of Magic: the Gathering in our Friday Night Magic Draft tournament events! $25 entry fee. No deck required. Sign up in-store on the day of the event. Winners will receive prize packs!"
-  },
-  {
-    "venueId": "haunted-game-cafe",
     "title": "SWU Casual Play",
     "date": "2027-02-05",
     "start": "18:00",
@@ -6053,6 +6042,17 @@
     "impact": "busy",
     "source": "feed",
     "description": "Come play with other Star Wars: Unlimited players in this casual event! $2 entry fee. Must bring your own deck. No prizes or structured play, but a weekly play promo pack for coming."
+  },
+  {
+    "venueId": "haunted-game-cafe",
+    "title": "MTG FNM Standard Draft",
+    "date": "2027-02-05",
+    "start": "18:00",
+    "end": "22:00",
+    "allDay": false,
+    "impact": "mtg_event",
+    "source": "feed",
+    "description": "Come play the latest release of Magic: the Gathering in our Friday Night Magic Draft tournament events! $25 entry fee. No deck required. Sign up in-store on the day of the event. Winners will receive prize packs!"
   },
   {
     "venueId": "haunted-game-cafe",
