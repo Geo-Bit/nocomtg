@@ -21,10 +21,18 @@ export function venueMatchesTag(venue: Venue, tag: FilterTag): boolean {
   }
 }
 
-export function filterVenues(venues: Venue[], state: AppFilterState): Venue[] {
+export function filterVenues(
+  venues: Venue[],
+  state: AppFilterState,
+  savedVenueIds: string[] = []
+): Venue[] {
   const needle = state.search.trim().toLowerCase();
+  const savedSet = new Set(savedVenueIds);
+
   return venues.filter((venue) => {
     if (state.city !== 'all' && venue.city !== state.city) return false;
+    if (state.neighborhood !== 'all' && venue.neighborhood !== state.neighborhood) return false;
+    if (state.savedOnly && !savedSet.has(venue.id)) return false;
     if (state.category !== 'all' && venue.category !== state.category) return false;
     if (!state.tags.every((tag) => venueMatchesTag(venue, tag))) return false;
     if (needle) {

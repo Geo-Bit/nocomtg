@@ -111,9 +111,9 @@ describe('planVenueUpcomingDays', () => {
     expect(tue.tier).toBe('avoid');
     expect(tue.summary).toContain('Tectonic Bingo Night');
 
-    // Wed Trivia (7-9 PM) leaves 3-7 PM (ends at 7 PM, 2h from 5-7 PM -> possible, or avoid if <2h)
-    expect(wed.recommendedSlot).toMatchObject({ start: '17:00', end: '19:00' });
-    expect(wed.tier).toBe('possible');
+    // Wed Trivia (7-9 PM) leaves only 5-7 PM (<2.5h evening) -> avoid for Commander
+    expect(wed.tier).toBe('avoid');
+    expect(wed.summary).toContain('Tectonic Trivia');
 
     // Thu is clear + surfaces La Piadina food truck
     expect(thu.tier).toBe('great');
@@ -150,6 +150,59 @@ describe('planVenueUpcomingDays', () => {
       end: '16:00',
       kind: 'afternoon',
     });
+  });
+
+  it('does not recommend workday afternoon slots when a weekday evening has a conflict', () => {
+    const venue = makeSampleVenue();
+    const events: SyncedEvent[] = [
+      {
+        venueId: 'tectonic-brewing',
+        title: 'Tectonic Bingo Night',
+        date: '2026-12-15', // Tuesday
+        start: '18:00',
+        end: '21:00',
+        allDay: false,
+        impact: 'conflict',
+        source: 'feed',
+      },
+    ];
+    const plan = planVenueUpcomingDays(
+      venue,
+      events,
+      { status: 'ok', eventCount: 1 },
+      '2026-12-15',
+      1,
+      'any'
+    );
+    expect(plan[0].tier).toBe('avoid');
+    expect(plan[0].summary).toContain('Tectonic Bingo Night');
+  });
+
+  it('does not recommend workday afternoon slots when a weekday evening has a 7-10 PM show conflict', () => {
+    const venue = makeSampleVenue();
+    const events: SyncedEvent[] = [
+      {
+        venueId: 'tectonic-brewing',
+        title: 'Open Mic',
+        date: '2026-12-15', // Tuesday
+        start: '19:00',
+        end: '22:00',
+        allDay: false,
+        impact: 'conflict',
+        source: 'feed',
+      },
+    ];
+    const plan = planVenueUpcomingDays(
+      venue,
+      events,
+      { status: 'ok', eventCount: 1 },
+      '2026-12-15',
+      1,
+      'any'
+    );
+    // 7-10 PM show leaves <2.5h after 5 PM -> marked avoid (never suggests 12-4 PM workday lunch!)
+    expect(plan[0].tier).toBe('avoid');
+    expect(plan[0].summary).toContain('Open Mic');
   });
 
   it('marks all-day holiday closures as avoid', () => {

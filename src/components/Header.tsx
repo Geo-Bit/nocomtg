@@ -1,52 +1,115 @@
-import { Plus } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { getSuggestVenueUrl } from '../lib/githubLinks';
+import type { ViewMode } from '../lib/urlState';
+import { Logo } from './Logo';
 
 interface HeaderProps {
   venueCount: number;
+  liveFeedCount: number;
+  mode: ViewMode;
+  onChangeMode: (mode: ViewMode) => void;
 }
 
-export function Header({ venueCount }: HeaderProps) {
+export function Header({ venueCount, liveFeedCount, mode, onChangeMode }: HeaderProps) {
   return (
-    <header className="border-b border-stone-200/80 bg-white/85 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-800 shadow-sm">
-            <svg viewBox="0 0 64 64" className="h-6 w-6" fill="none" aria-hidden="true">
-              <path
-                d="M32 9L52 20.5V43.5L32 55L12 43.5V20.5L32 9Z"
-                stroke="#FAF8F5"
-                strokeWidth="3.5"
-              />
-              <path
-                d="M32 19L43 25.5V38.5L32 45L21 38.5V25.5L32 19Z"
-                stroke="#FBBF24"
-                strokeWidth="2.4"
-              />
-              <circle cx="32" cy="32" r="4.5" fill="#FAF8F5" />
-            </svg>
-          </div>
-          <div>
-            <div className="flex items-baseline gap-2">
-              <h1 className="text-lg font-bold tracking-tight text-stone-900">NoCoMTG</h1>
-              <span className="text-xs font-medium text-stone-500">
-                Fort Collins · {venueCount} spots
-              </span>
+    <header className="bg-[var(--sheet)]/90 backdrop-blur-sm">
+      {/* Thin Horsetooth Pine top rule */}
+      <div className="h-1 w-full bg-[var(--pine)]" />
+
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-4">
+          {/* Brand masthead */}
+          <button
+            type="button"
+            onClick={() => onChangeMode('night')}
+            className="group flex items-center gap-3 text-left"
+          >
+            <Logo className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:-rotate-3" />
+            <div>
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-2xl font-semibold tracking-tight text-[var(--ink)]">
+                  NoCoMTG
+                </span>
+                <span className="hidden font-mono-tabular text-[11px] text-[var(--ink-muted)] sm:inline">
+                  FORT COLLINS · CO
+                </span>
+              </div>
+              <p className="text-xs text-[var(--ink-secondary)]">
+                Field guide to Magic &amp; Commander nights
+              </p>
             </div>
-            <p className="hidden text-xs text-stone-500 sm:block">
-              Open, conflict-free venues for Commander &amp; Magic nights
-            </p>
+          </button>
+
+          {/* Editorial navigation tabs + quiet Suggest link */}
+          <div className="flex items-center gap-6">
+            <nav
+              aria-label="Planning mode"
+              role="tablist"
+              className="flex items-center gap-5"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'night'}
+                onClick={() => onChangeMode('night')}
+                className={`relative pb-1 text-sm font-medium transition ${
+                  mode === 'night'
+                    ? 'text-[var(--ink)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                By Night
+                {mode === 'night' && (
+                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[var(--pine)]" />
+                )}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'venue'}
+                onClick={() => onChangeMode('venue')}
+                className={`relative pb-1 text-sm font-medium transition ${
+                  mode === 'venue'
+                    ? 'text-[var(--ink)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                By Venue
+                {mode === 'venue' && (
+                  <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[var(--pine)]" />
+                )}
+              </button>
+            </nav>
+
+            <a
+              href={getSuggestVenueUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1 border-l border-[var(--rule)] pl-5 text-xs font-medium text-[var(--pine)] transition hover:text-[var(--pine-hover)] sm:inline-flex"
+            >
+              Suggest a spot
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
 
-        <a
-          href={getSuggestVenueUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 shadow-xs transition hover:border-emerald-700/40 hover:bg-emerald-50/60 hover:text-emerald-900"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Suggest a Venue
-        </a>
+        {/* Masthead double rule + edition line */}
+        <div className="editorial-double-rule" />
+        <div className="flex flex-wrap items-center justify-between gap-2 py-2 font-mono-tabular text-[11px] text-[var(--ink-muted)]">
+          <span>
+            {venueCount} CURATED SPOTS · {liveFeedCount} LIVE CALENDARS
+          </span>
+          <span className="hidden sm:inline">4–5 PLAYER COMMANDER EDITION</span>
+          <a
+            href={getSuggestVenueUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 font-sans font-medium text-[var(--pine)] sm:hidden"
+          >
+            Suggest a spot
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+        </div>
       </div>
     </header>
   );

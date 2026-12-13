@@ -20,6 +20,8 @@ export interface AppFilterState {
   start: string;
   end: string;
   city: string; // 'all' or city name
+  neighborhood: string; // 'all' or neighborhood name
+  savedOnly: boolean;
   category: 'all' | VenueCategory;
   tags: FilterTag[];
   search: string;
@@ -68,6 +70,8 @@ export function getDefaultFilterState(todayStr = formatLocalDateISO(new Date()))
     start: '18:00',
     end: '22:00',
     city: 'all',
+    neighborhood: 'all',
+    savedOnly: false,
     category: 'all',
     tags: [],
     search: '',
@@ -88,6 +92,8 @@ export function parseFilterStateFromSearch(
   const start = params.get('start');
   const end = params.get('end');
   const city = params.get('city');
+  const area = params.get('area');
+  const saved = params.get('saved');
   const category = params.get('cat');
   const tagsRaw = params.get('tags');
   const q = params.get('q');
@@ -112,6 +118,8 @@ export function parseFilterStateFromSearch(
     start: start && timeRe.test(start) ? start : defaults.start,
     end: end && timeRe.test(end) ? end : defaults.end,
     city: city && city.trim() ? city.trim() : defaults.city,
+    neighborhood: area && area.trim() ? area.trim() : defaults.neighborhood,
+    savedOnly: saved === '1',
     category:
       category && VALID_CATEGORIES.has(category)
         ? (category as AppFilterState['category'])
@@ -138,6 +146,8 @@ export function serializeFilterStateToSearch(state: AppFilterState): string {
   params.set('start', state.start);
   params.set('end', state.end);
   if (state.city !== 'all') params.set('city', state.city);
+  if (state.neighborhood !== 'all') params.set('area', state.neighborhood);
+  if (state.savedOnly) params.set('saved', '1');
   if (state.category !== 'all') params.set('cat', state.category);
   if (state.tags.length > 0) params.set('tags', state.tags.join(','));
   if (state.search.trim()) params.set('q', state.search.trim());

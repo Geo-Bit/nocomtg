@@ -41,7 +41,7 @@ export interface VenueWeeklySummary {
 }
 
 const MIN_GOOD_SESSION_MINUTES = 180; // 3 hours (comfortable Commander pod)
-const MIN_POSSIBLE_SESSION_MINUTES = 120; // 2 hours (1-2 games)
+const MIN_POSSIBLE_SESSION_MINUTES = 150; // 2.5 hours minimum for a real Commander game
 const EVENING_ANCHOR_MIN = 17 * 60; // 5:00 PM
 const PREFERRED_EVENING_START_MIN = 18 * 60; // 6:00 PM
 const AFTERNOON_START_MIN = 12 * 60; // 12:00 PM
@@ -184,6 +184,7 @@ function clampPreferredSlot(
 
 function pickBestSlot(
   freeSegments: Array<[number, number]>,
+  venueCloseMin: number,
   dayKey: DayKey,
   preference: VenueTimePreference
 ): PlaySlot | null {
@@ -204,17 +205,23 @@ function pickBestSlot(
     return afternoonCandidates[0] ?? null;
   }
 
-  // 'any': prefer a strong evening slot (>=3h); on weekends or early-closing venues fall back to a strong afternoon slot
+  // 'any': prefer a strong evening slot (>=3h); fall back to afternoon ONLY on weekends
+  // or when the venue itself closes by 7 PM (e.g. daytime-only game stores like Gryphon Games).
   const bestEvening = eveningCandidates[0] ?? null;
   const bestAfternoon = afternoonCandidates[0] ?? null;
   if (bestEvening && bestEvening.durationMinutes >= MIN_GOOD_SESSION_MINUTES) {
     return bestEvening;
   }
   const isWeekend = dayKey === 'sat' || dayKey === 'sun';
-  if (bestAfternoon && (isWeekend || !bestEvening || bestAfternoon.durationMinutes > bestEvening.durationMinutes)) {
+  const isDaytimeOnlyVenue = venueCloseMin <= 19 * 60;
+  if (
+    bestAfternoon &&
+    (isWeekend || isDaytimeOnlyVenue) &&
+    (!bestEvening || bestAfternoon.durationMinutes > bestEvening.durationMinutes)
+  ) {
     return bestAfternoon;
   }
-  return bestEvening ?? bestAfternoon;
+  return bestEvening;
 }
 
 export function planVenueUpcomingDays(
@@ -279,7 +286,7 @@ export function planVenueUpcomingDays(
     const [openMin, closeMin] = normalizeInterval(dayHours.open, dayHours.close);
     const blockingIntervals = conflicts.map((c) => normalizeInterval(c.start, c.end));
     const freeSegments = subtractBlockingIntervals(openMin, closeMin, blockingIntervals);
-    const slot = pickBestSlot(freeSegments, dayKey, preference);
+    const slot = pickBestSlot(freeSegments, closeMin, dayKey, preference);
 
     if (!slot) {
       const firstConflict = conflicts[0];

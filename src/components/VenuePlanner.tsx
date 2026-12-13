@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Bookmark,
   CalendarDays,
   Check,
   ChevronDown,
@@ -10,7 +11,6 @@ import {
   Radio,
   Share2,
   Sparkles,
-  Star,
   Truck,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -37,6 +37,8 @@ interface VenuePlannerProps {
   feeds: Record<string, FeedSyncEntry> | undefined;
   selectedVenueId: string;
   preference: VenueTimePreference;
+  savedIds: Set<string>;
+  onToggleSave: (venueId: string) => void;
   onSelectVenue: (venueId: string) => void;
   onChangePreference: (pref: VenueTimePreference) => void;
   onCompareNight: (date: string, start: string, end: string) => void;
@@ -45,7 +47,7 @@ interface VenuePlannerProps {
 const CATEGORY_LABELS: Record<VenueCategory, string> = {
   brewery: 'Brewery',
   lgs: 'Game Store',
-  cafe_bar: 'Cafe & Bar',
+  cafe_bar: 'Cafe & Pub',
 };
 
 const QUICK_PICKS = [
@@ -84,6 +86,8 @@ export function VenuePlanner({
   feeds,
   selectedVenueId,
   preference,
+  savedIds,
+  onToggleSave,
   onSelectVenue,
   onChangePreference,
   onCompareNight,
@@ -162,18 +166,48 @@ export function VenuePlanner({
 
   const liveFeedVerified =
     selectedVenue.eventFeed.type !== 'none' && feeds?.[selectedVenue.id]?.status === 'ok';
+  const isSaved = savedIds.has(selectedVenue.id);
 
   return (
     <div className="space-y-6">
-      {/* Venue picker card */}
-      <section
-        aria-label="Venue selector"
-        className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs sm:p-5"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex-1">
-            <label htmlFor="venue-planner-select" className="block text-xs font-medium text-stone-500">
-              Pick a Fort Collins spot to see its best upcoming nights
+      {/* Venue selector header */}
+      <section aria-label="Venue selector" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-[30px] sm:leading-tight">
+              Plan around a venue
+            </h1>
+            <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+              Pick a spot you love to see its best open days and play windows for the next two weeks.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--rule-strong)] bg-[var(--sheet)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition hover:border-[var(--ink)]"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-[var(--pine)]" />
+                Link copied
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+                Share venue
+              </>
+            )}
+          </button>
+        </div>
+
+        <div className="rounded-md border border-[var(--rule)] bg-[var(--sheet)] p-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <label
+              htmlFor="venue-planner-select"
+              className="shrink-0 font-mono-tabular text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+            >
+              Venue
             </label>
             <select
               id="venue-planner-select"
@@ -183,7 +217,7 @@ export function VenuePlanner({
                 setShowAvoidDays(false);
                 onSelectVenue(e.target.value);
               }}
-              className="mt-1.5 w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-semibold text-stone-900 outline-none transition focus:border-emerald-700 focus:bg-white sm:max-w-md"
+              className="w-full rounded-[4px] border border-[var(--rule-strong)] bg-[var(--paper)]/55 px-3 py-2 text-sm font-semibold text-[var(--ink)] outline-none transition focus:border-[var(--pine)] focus:bg-[var(--sheet)] sm:max-w-md"
             >
               <optgroup label="Game Stores (LGS)">
                 {groupedVenues.lgs.map((v) => (
@@ -209,98 +243,93 @@ export function VenuePlanner({
             </select>
           </div>
 
-          <button
-            type="button"
-            onClick={handleShare}
-            className="inline-flex items-center gap-1.5 self-start rounded-lg px-2.5 py-1.5 text-xs font-medium text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 sm:self-center"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-700" />
-                <span className="text-emerald-800">Copied link</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="h-3.5 w-3.5" />
-                Share venue
-              </>
-            )}
-          </button>
+          {quickPickVenues.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--rule)] pt-3">
+              <span className="mr-1 font-mono-tabular text-[11px] uppercase text-[var(--ink-muted)]">
+                Popular:
+              </span>
+              {quickPickVenues.map((v) => {
+                const active = v.id === selectedVenue.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => {
+                      setShowAvoidDays(false);
+                      onSelectVenue(v.id);
+                    }}
+                    className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition ${
+                      active
+                        ? 'bg-[var(--pine)] text-[var(--sheet)]'
+                        : 'bg-[var(--paper)] text-[var(--ink-secondary)] hover:bg-[var(--paper-deep)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {v.name.replace(/ Company$| & Eatery$| Coffee House$/, '')}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-
-        {/* Popular quick-pick chips */}
-        {quickPickVenues.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-stone-100 pt-3">
-            <span className="mr-1 text-xs text-stone-400">Popular:</span>
-            {quickPickVenues.map((v) => {
-              const active = v.id === selectedVenue.id;
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => {
-                    setShowAvoidDays(false);
-                    onSelectVenue(v.id);
-                  }}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    active
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-stone-100 text-stone-700 hover:bg-stone-200/80'
-                  }`}
-                >
-                  {v.name.replace(/ Company$| & Eatery$| Coffee House$/, '')}
-                </button>
-              );
-            })}
-          </div>
-        )}
       </section>
 
-      {/* Selected venue overview */}
-      <section className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs">
+      {/* Selected venue editorial dossier */}
+      <section className="rounded-md border border-[var(--rule)] bg-[var(--sheet)] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-bold tracking-tight text-stone-900">
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--ink)]">
                 {selectedVenue.name}
               </h2>
               {selectedVenue.community?.tier === 'local_favorite' && (
-                <span className="inline-flex items-center gap-0.5 text-xs font-medium text-amber-700">
-                  <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                  Favorite
+                <span className="font-display text-xs italic text-[var(--copper)]">
+                  Local favorite
                 </span>
               )}
               {liveFeedVerified && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                <span className="inline-flex items-center gap-1 font-mono-tabular text-[10px] font-medium text-[var(--pine)]">
                   <Radio className="h-3 w-3" />
-                  Live calendar synced
+                  SYNCED
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-stone-500">
+            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               {CATEGORY_LABELS[selectedVenue.category]} · {selectedVenue.neighborhood},{' '}
-              {selectedVenue.city} · {weekly.typicalCloseRange}
+              {selectedVenue.city} ·{' '}
+              <span className="font-mono-tabular">{weekly.typicalCloseRange}</span>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
+            <button
+              type="button"
+              onClick={() => onToggleSave(selectedVenue.id)}
+              className={`inline-flex items-center gap-1 rounded-[3px] border px-2 py-1 font-medium transition ${
+                isSaved
+                  ? 'border-[var(--copper-border)] bg-[var(--copper-soft)] text-[var(--copper)]'
+                  : 'border-[var(--rule-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+              }`}
+            >
+              <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
+              {isSaved ? 'Saved' : 'Save'}
+            </button>
             <a
               href={selectedVenue.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-stone-600 hover:text-stone-950"
+              className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)]"
             >
-              <MapPin className="h-3.5 w-3.5 text-stone-400" />
-              Directions
+              <MapPin className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+              Map
             </a>
             {selectedVenue.calendarUrl && (
               <a
                 href={selectedVenue.calendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-stone-600 hover:text-stone-950"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)]"
               >
-                <CalendarDays className="h-3.5 w-3.5 text-stone-400" />
+                <CalendarDays className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 Calendar
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
@@ -309,7 +338,7 @@ export function VenuePlanner({
               href={getReportUpdateUrl(selectedVenue)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-stone-500 hover:text-amber-800"
+              className="inline-flex items-center gap-1 text-[var(--ink-muted)] hover:text-[var(--copper)]"
             >
               <Flag className="h-3 w-3" />
               Report update
@@ -317,11 +346,13 @@ export function VenuePlanner({
           </div>
         </div>
 
-        {/* Weekly rhythm strip */}
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 rounded-xl bg-[#F7F5F0] px-3.5 py-2.5 text-xs">
+        {/* Weekly rhythm ledger bar */}
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 rounded-[4px] border border-[var(--rule)] bg-[var(--paper)]/65 px-3.5 py-2.5 text-xs">
           <div>
-            <span className="font-semibold text-emerald-900">Best days: </span>
-            <span className="text-stone-700">
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase text-[var(--pine)]">
+              Best days:{' '}
+            </span>
+            <span className="font-medium text-[var(--ink)]">
               {weekly.bestDays.length > 0
                 ? weekly.bestDays.map((d) => DAY_LABELS[d]).join(', ')
                 : 'Check individual dates below'}
@@ -329,28 +360,33 @@ export function VenuePlanner({
           </div>
           {weekly.avoidDays.length > 0 && (
             <div>
-              <span className="font-semibold text-rose-800">Usually skip: </span>
-              <span className="text-stone-700">
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase text-[var(--rust)]">
+                Usually skip:{' '}
+              </span>
+              <span className="font-medium text-[var(--ink)]">
                 {weekly.avoidDays.map((d) => DAY_LABELS[d]).join(', ')}
               </span>
             </div>
           )}
         </div>
 
-        <p className="mt-3 text-xs leading-relaxed text-stone-600">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
           {selectedVenue.mtgProfile.commanderNotes}
         </p>
       </section>
 
-      {/* Recommended upcoming 14 days */}
-      <section aria-label="Recommended upcoming play windows" className="space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Recommended 14-day ledger */}
+      <section aria-label="Recommended upcoming play windows" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold tracking-tight text-stone-900">
+            <h3 className="font-display text-xl font-semibold tracking-tight text-[var(--ink)]">
               Recommended Windows (Next 14 Days)
             </h3>
-            <p className="text-xs text-stone-500">
-              {goodDays.length} open {goodDays.length === 1 ? 'day' : 'days'} found
+            <p className="text-xs text-[var(--ink-muted)]">
+              <span className="font-mono-tabular font-semibold text-[var(--pine)]">
+                {goodDays.length}
+              </span>{' '}
+              open {goodDays.length === 1 ? 'day' : 'days'} found
               {!liveFeedVerified && selectedVenue.eventConfidence === 'check_calendar'
                 ? ' · Glance at their calendar to confirm no one-off events'
                 : ''}
@@ -358,7 +394,7 @@ export function VenuePlanner({
           </div>
 
           <div
-            className="inline-flex rounded-xl border border-stone-200 bg-white p-1 shadow-2xs"
+            className="inline-flex rounded-[4px] border border-[var(--rule-strong)] bg-[var(--sheet)] p-0.5"
             role="group"
             aria-label="Preferred time of day"
           >
@@ -370,10 +406,10 @@ export function VenuePlanner({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onChangePreference(opt.value)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition ${
                     active
-                      ? 'bg-stone-900 text-white'
-                      : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-[var(--ink)] text-[var(--sheet)]'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {opt.label}
@@ -384,20 +420,20 @@ export function VenuePlanner({
         </div>
 
         {goodDays.length === 0 ? (
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 text-center text-xs text-stone-500">
-            No {preference === 'evening' ? 'evening' : preference === 'afternoon' ? 'afternoon' : ''} play
-            windows available in the next 14 days. Try switching to{' '}
+          <div className="rounded-md border border-[var(--rule)] bg-[var(--sheet)] p-6 text-center text-xs text-[var(--ink-secondary)]">
+            No {preference === 'evening' ? 'evening' : preference === 'afternoon' ? 'afternoon' : ''}{' '}
+            play windows available in the next 14 days. Try switching to{' '}
             <button
               type="button"
               onClick={() => onChangePreference('any')}
-              className="font-semibold text-emerald-800 underline"
+              className="font-semibold text-[var(--pine)] underline"
             >
               Best times
             </button>
             .
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="overflow-hidden rounded-md border border-[var(--rule)] divide-y divide-[var(--rule)]">
             {goodDays.map((day) => (
               <DayRecommendationRow
                 key={day.date}
@@ -409,34 +445,36 @@ export function VenuePlanner({
           </div>
         )}
 
-        {/* Auto-compacted days to avoid */}
+        {/* Auto-compacted days to skip */}
         {avoidDays.length > 0 && (
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="button"
               aria-expanded={showAvoidDays}
               onClick={() => setShowAvoidDays((v) => !v)}
-              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-stone-200/90 bg-white/80 px-4 py-3 text-left transition hover:border-stone-300 hover:bg-white"
+              className="flex w-full items-center justify-between gap-3 rounded-md border border-[var(--rule)] bg-[var(--sheet)]/80 px-4 py-3 text-left transition hover:border-[var(--rule-strong)] hover:bg-[var(--sheet)]"
             >
               <div className="flex items-center gap-2.5">
                 {showAvoidDays ? (
-                  <ChevronDown className="h-4 w-4 text-stone-400" />
+                  <ChevronDown className="h-4 w-4 text-[var(--ink-muted)]" />
                 ) : (
-                  <ChevronRight className="h-4 w-4 text-stone-400" />
+                  <ChevronRight className="h-4 w-4 text-[var(--ink-muted)]" />
                 )}
-                <span className="h-2 w-2 rounded-full bg-rose-500" />
-                <span className="text-sm font-semibold text-stone-800">Days to Skip</span>
-                <span className="rounded-full bg-stone-200 px-2 py-0.5 text-xs font-semibold text-stone-700">
-                  {avoidDays.length}
+                <span className="h-2 w-2 rounded-full bg-[var(--rust)]" />
+                <span className="font-display text-base font-semibold text-[var(--ink)]">
+                  Days to Skip
+                </span>
+                <span className="font-mono-tabular text-xs font-semibold text-[var(--rust)]">
+                  ({avoidDays.length})
                 </span>
               </div>
-              <span className="text-xs font-medium text-stone-500">
-                {showAvoidDays ? 'Hide' : 'Show'}
+              <span className="font-mono-tabular text-xs font-medium text-[var(--ink-secondary)]">
+                {showAvoidDays ? 'HIDE' : 'SHOW'}
               </span>
             </button>
 
             {showAvoidDays && (
-              <div className="mt-2.5 space-y-2">
+              <div className="mt-2 overflow-hidden rounded-md border border-[var(--rule)] divide-y divide-[var(--rule)]">
                 {avoidDays.map((day) => (
                   <DayRecommendationRow
                     key={day.date}
@@ -465,70 +503,59 @@ function DayRecommendationRow({
 }) {
   const { weekday, monthDay } = formatDateRow(day.date);
 
-  const dotClass =
+  const railClass =
     day.tier === 'great'
-      ? 'bg-emerald-600'
+      ? 'bg-[var(--pine)]'
       : day.tier === 'possible'
-        ? 'bg-amber-500'
-        : 'bg-rose-500';
+        ? 'bg-[var(--copper)]'
+        : 'bg-[var(--rust)]/70';
 
   return (
-    <div
-      className={`flex flex-col justify-between gap-3 rounded-2xl border bg-white px-4 py-3.5 transition sm:flex-row sm:items-center ${
-        day.tier === 'avoid'
-          ? 'border-stone-200/70 opacity-85'
-          : 'border-stone-200/90 shadow-2xs hover:border-stone-300'
-      }`}
-    >
-      <div className="flex items-start gap-3.5">
-        <div className="w-16 shrink-0 pt-0.5">
-          <div className="flex items-center gap-1.5">
-            <span className={`h-2 w-2 rounded-full ${dotClass}`} />
-            <span className="text-xs font-bold uppercase tracking-wide text-stone-900">
-              {weekday}
-            </span>
-          </div>
-          <p className="pl-3.5 text-xs text-stone-500">
-            {isToday ? 'Today' : monthDay}
-          </p>
+    <div className="relative flex flex-col justify-between gap-3 bg-[var(--sheet)] py-3.5 pl-5 pr-4 transition-colors hover:bg-[var(--sheet-hover)] sm:flex-row sm:items-center sm:pl-6">
+      <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-[3px] ${railClass}`} />
+
+      <div className="flex items-start gap-4">
+        <div className="w-16 shrink-0 pt-0.5 font-mono-tabular">
+          <div className="text-xs font-semibold uppercase text-[var(--ink)]">{weekday}</div>
+          <div className="text-[11px] text-[var(--ink-muted)]">{isToday ? 'Today' : monthDay}</div>
         </div>
 
         <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {day.recommendedSlot ? (
-              <span className="text-sm font-semibold text-stone-900">
+              <span className="font-mono-tabular text-sm font-semibold text-[var(--ink)]">
                 {formatTime12Hour(day.recommendedSlot.start)} –{' '}
                 {formatTime12Hour(day.recommendedSlot.end)}
               </span>
             ) : (
-              <span className="text-sm font-semibold text-rose-800">{day.summary}</span>
+              <span className="text-sm font-medium text-[var(--rust)]">{day.summary}</span>
             )}
 
             {day.recommendedSlot && (
               <span
-                className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                  day.tier === 'great'
-                    ? 'bg-emerald-50 text-emerald-800'
-                    : 'bg-amber-50 text-amber-800'
+                className={`font-display text-xs italic ${
+                  day.tier === 'great' ? 'text-[var(--pine)]' : 'text-[var(--copper)]'
                 }`}
               >
                 {day.tier === 'great'
                   ? day.recommendedSlot.kind === 'afternoon'
                     ? 'Great afternoon'
                     : 'Great night'
-                  : 'Short / busy'}
+                  : 'Short or busy'}
               </span>
             )}
           </div>
 
-          {day.recommendedSlot && <p className="text-xs text-stone-500">{day.summary}</p>}
+          {day.recommendedSlot && (
+            <p className="text-xs text-[var(--ink-secondary)]">{day.summary}</p>
+          )}
 
           {(day.foodTrucks.length > 0 || day.mtgEvents.length > 0) && (
             <div className="flex flex-wrap gap-1.5 pt-0.5">
               {day.mtgEvents.map((ev, i) => (
                 <span
                   key={`mtg-${i}`}
-                  className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50 px-2 py-0.5 text-[11px] font-medium text-violet-900"
+                  className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--plum-border)] bg-[var(--plum-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--plum)]"
                 >
                   <Sparkles className="h-3 w-3" />
                   {ev.title}
@@ -537,9 +564,9 @@ function DayRecommendationRow({
               {day.foodTrucks.map((t, i) => (
                 <span
                   key={`truck-${i}`}
-                  className="inline-flex items-center gap-1 rounded-lg border border-orange-200/80 bg-orange-50/80 px-2 py-0.5 text-[11px] font-medium text-orange-950"
+                  className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--copper-border)] bg-[#FAF1E9] px-2 py-0.5 text-[11px] font-medium text-[#8A3E1D]"
                 >
-                  <Truck className="h-3 w-3 text-orange-700" />
+                  <Truck className="h-3 w-3" />
                   {t.title}
                 </span>
               ))}
@@ -554,7 +581,7 @@ function DayRecommendationRow({
           onClick={() =>
             onCompareNight(day.date, day.recommendedSlot!.start, day.recommendedSlot!.end)
           }
-          className="inline-flex shrink-0 items-center gap-1 self-end rounded-lg px-2.5 py-1.5 text-xs font-medium text-emerald-800 transition hover:bg-emerald-50 sm:self-center"
+          className="inline-flex shrink-0 items-center gap-1 self-end text-xs font-medium text-[var(--pine)] transition hover:text-[var(--pine-hover)] sm:self-center"
         >
           Compare night
           <ArrowRight className="h-3.5 w-3.5" />
