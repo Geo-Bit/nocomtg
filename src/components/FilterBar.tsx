@@ -18,6 +18,7 @@ const CATEGORIES: Array<{ value: 'all' | VenueCategory; label: string }> = [
 
 const TAG_OPTIONS: Array<{ value: FilterTag; label: string }> = [
   { value: 'local_favorite', label: 'Local Favorites' },
+  { value: 'reservable', label: 'Reservable Tables / Room' },
   { value: 'spacious', label: 'Big Tables (4–5 mats)' },
   { value: 'food', label: 'Food / Trucks' },
   { value: 'drinks_alcohol', label: 'Craft Beer / Bar' },

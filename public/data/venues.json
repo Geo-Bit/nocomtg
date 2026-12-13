@@ -269,6 +269,12 @@
       "costNote": "House-brewed beer, pizzas, and full dinner menu (Poolside/Billiards side stays open latest).",
       "commanderNotes": "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat. Note: Pubside hosts Tuesday Trivia (6:30–8 PM) and Wednesday Acoustic Live Music (7–9 PM)."
     },
+    "reservations": {
+      "available": true,
+      "url": "https://www.toasttab.com/restaurants/7dc7a2e3-7fbf-40ad-a8a1-2adc73765a91/reserve",
+      "label": "Table reservations",
+      "note": "Online table reservations available via Toast Tables."
+    },
     "community": {
       "tier": "local_favorite",
       "highlight": "Old Town institution since 1989; Poolside side welcomes board & card games late on weekends.",
@@ -523,6 +529,12 @@
       "cost": "free",
       "costNote": "Free open play; private game room rentable for up to 8 players.",
       "commanderNotes": "One of the few Fort Collins game stores open until 10 PM every weeknight (Mon–Sat). Hosts daily rotating tabletop/TCG events — check their Google Calendar before heading over, or reserve their private 8-person game room for a guaranteed pod table."
+    },
+    "reservations": {
+      "available": true,
+      "url": "https://www.foxfiregamestore.com/contact",
+      "label": "Private 8-player room",
+      "note": "Private game room rentable for up to 8 players; open play tables are free."
     },
     "eventConfidence": "live_feed",
     "recurringEvents": [
@@ -1408,7 +1420,13 @@
       "drinks": "beer_craft",
       "cost": "purchase_expected",
       "costNote": "Taproom drinks; private rooms also reservable online.",
-      "commanderNotes": "Cozy northwest Fort Collins taproom with great indoor tables, a huge patio in warm weather, and reservable private spaces. Watch out for recurring 1st/3rd Tuesday fiddle jams, 1st/3rd Wednesday Euchre, and 3rd Thursday Painting with a Twist."
+      "commanderNotes": "Cozy northwest Fort Collins taproom with great indoor tables, a huge patio in warm weather, and a free-to-reserve Private Indoor Room via Calendly. Watch out for recurring Mon Bluegrass Jam, 1st/3rd Tue fiddle jams, 1st/3rd Wed Euchre, and 3rd Thu Painting with a Twist."
+    },
+    "reservations": {
+      "available": true,
+      "url": "https://calendly.com/stodgybrewingco/stodgy-private-room-reservation",
+      "label": "Free private room",
+      "note": "Private indoor room is free to reserve online via Calendly; public taproom seating is first-come, first-served."
     },
     "community": {
       "tier": "local_favorite",
@@ -1667,9 +1685,15 @@
       "allAges": true,
       "food": "snacks",
       "drinks": "coffee_tea",
-      "cost": "free",
-      "costNote": "Free casual play; optional table reservations available online.",
-      "commanderNotes": "Fort Collins' flagship board game cafe & MTG store. Huge dedicated gaming tables easily fit 4–5 Commander playmats, bright overhead lighting, espresso/cafe drinks, and Magic singles on site. Open until 10 PM Wed–Sat."
+      "cost": "table_fee",
+      "costNote": "Per table (not per person): $5/1h · $9/2h · $12/3h · $14/4h for walk-ins or reservations.",
+      "commanderNotes": "Fort Collins' flagship board game cafe & MTG store. Huge dedicated gaming tables (including an MtG Table) easily fit 4–5 Commander playmats, bright overhead lighting, espresso/cafe drinks, and Magic singles on site. Open until 10 PM Wed–Sat."
+    },
+    "reservations": {
+      "available": true,
+      "url": "https://www.hauntedgamecafe.com/pages/table-reservations",
+      "label": "Tables ($12/3h · $14/4h)",
+      "note": "8 themed tables seating 6–7 (including an MtG Table); fee is per table, free refund up to 12h ahead."
     },
     "community": {
       "tier": "local_favorite",

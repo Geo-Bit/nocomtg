@@ -1,4 +1,5 @@
 import {
+  CalendarCheck,
   CalendarDays,
   ChevronDown,
   ChevronUp,
@@ -158,6 +159,15 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
               {venue.community?.tier === 'hidden_gem' && (
                 <span className="text-[11px] font-medium text-emerald-700">Hidden gem</span>
               )}
+              {venue.reservations?.available && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border border-teal-700/20 bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-teal-900"
+                  title={venue.reservations.note ?? venue.reservations.label}
+                >
+                  <CalendarCheck className="h-3 w-3 text-teal-700" />
+                  Reservable
+                </span>
+              )}
             </div>
             <p className="mt-1 text-xs text-stone-500">{metaParts.join(' · ')}</p>
           </div>
@@ -246,6 +256,19 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
               <ExternalLink className="h-3 w-3 opacity-60" />
             </a>
           )}
+          {venue.reservations?.available && (
+            <a
+              href={venue.reservations.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={venue.reservations.note ?? venue.reservations.label}
+              className="inline-flex items-center gap-1 font-medium text-teal-800 transition hover:text-teal-950"
+            >
+              <CalendarCheck className="h-3.5 w-3.5" />
+              Reserve
+              <ExternalLink className="h-3 w-3 opacity-60" />
+            </a>
+          )}
           {venue.foodTruckUrl && (
             <a
               href={venue.foodTruckUrl}
@@ -291,6 +314,23 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
       {/* Expandable drawer */}
       {expanded && (
         <div className="mt-3 space-y-3 border-t border-stone-100 pt-3.5 text-xs text-stone-600">
+          {venue.reservations?.available && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-teal-50/70 px-3 py-2 text-teal-950">
+              <div>
+                <span className="font-semibold">Reservations ({venue.reservations.label}):</span>{' '}
+                {venue.reservations.note ?? 'Advance booking available online.'}
+              </div>
+              <a
+                href={venue.reservations.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-teal-900 underline hover:text-teal-950"
+              >
+                Book online ↗
+              </a>
+            </div>
+          )}
+
           {venue.community?.highlight && (
             <p className="rounded-xl bg-amber-50/70 px-3 py-2 text-amber-950">
               <span className="font-semibold">Community note:</span> {venue.community.highlight}

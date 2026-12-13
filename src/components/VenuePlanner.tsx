@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  CalendarCheck,
   CalendarDays,
   Check,
   ChevronDown,
@@ -276,6 +277,15 @@ export function VenuePlanner({
                   Live calendar synced
                 </span>
               )}
+              {selectedVenue.reservations?.available && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full border border-teal-700/20 bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-teal-900"
+                  title={selectedVenue.reservations.note ?? selectedVenue.reservations.label}
+                >
+                  <CalendarCheck className="h-3 w-3 text-teal-700" />
+                  Reservable · {selectedVenue.reservations.label}
+                </span>
+              )}
             </div>
             <p className="mt-1 text-xs text-stone-500">
               {CATEGORY_LABELS[selectedVenue.category]} · {selectedVenue.neighborhood},{' '}
@@ -302,6 +312,18 @@ export function VenuePlanner({
               >
                 <CalendarDays className="h-3.5 w-3.5 text-stone-400" />
                 Calendar
+                <ExternalLink className="h-3 w-3 opacity-60" />
+              </a>
+            )}
+            {selectedVenue.reservations?.available && (
+              <a
+                href={selectedVenue.reservations.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-teal-800 hover:text-teal-950"
+              >
+                <CalendarCheck className="h-3.5 w-3.5" />
+                Reserve
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
             )}

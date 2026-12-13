@@ -25,6 +25,11 @@ mtgProfile:
   cost: purchase_expected
   costNote: "House-brewed beer, pizzas, and full dinner menu (Poolside/Billiards side stays open latest)."
   commanderNotes: "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat. Note: Pubside hosts Tuesday Trivia (6:30–8 PM) and Wednesday Acoustic Live Music (7–9 PM)."
+reservations:
+  available: true
+  url: "https://www.toasttab.com/restaurants/7dc7a2e3-7fbf-40ad-a8a1-2adc73765a91/reserve"
+  label: "Table reservations"
+  note: "Online table reservations available via Toast Tables."
 community:
   tier: local_favorite
   highlight: "Old Town institution since 1989; Poolside side welcomes board & card games late on weekends."

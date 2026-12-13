@@ -87,6 +87,14 @@ export const CommunityProfileSchema = z.object({
 });
 export type CommunityProfile = z.infer<typeof CommunityProfileSchema>;
 
+export const ReservationsSchema = z.object({
+  available: z.literal(true),
+  url: z.string().url(),
+  label: z.string().min(1),
+  note: z.string().optional(),
+});
+export type ReservationsInfo = z.infer<typeof ReservationsSchema>;
+
 export const MtgProfileSchema = z.object({
   tableSize: z.enum(['spacious', 'medium', 'tight']),
   lighting: z.enum(['bright', 'moderate', 'dim']),
@@ -124,6 +132,7 @@ export const VenueSchema = z.object({
   foodTruckUrl: z.string().url().optional(),
   hours: HoursMapSchema,
   mtgProfile: MtgProfileSchema,
+  reservations: ReservationsSchema.optional(),
   community: CommunityProfileSchema.optional(),
   eventConfidence: EventConfidenceSchema,
   recurringEvents: z.array(RecurringEventSchema).default([]),

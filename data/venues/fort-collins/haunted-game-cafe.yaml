@@ -22,9 +22,14 @@ mtgProfile:
   allAges: true
   food: snacks
   drinks: coffee_tea
-  cost: free
-  costNote: "Free casual play; optional table reservations available online."
-  commanderNotes: "Fort Collins' flagship board game cafe & MTG store. Huge dedicated gaming tables easily fit 4–5 Commander playmats, bright overhead lighting, espresso/cafe drinks, and Magic singles on site. Open until 10 PM Wed–Sat."
+  cost: table_fee
+  costNote: "Per table (not per person): $5/1h · $9/2h · $12/3h · $14/4h for walk-ins or reservations."
+  commanderNotes: "Fort Collins' flagship board game cafe & MTG store. Huge dedicated gaming tables (including an MtG Table) easily fit 4–5 Commander playmats, bright overhead lighting, espresso/cafe drinks, and Magic singles on site. Open until 10 PM Wed–Sat."
+reservations:
+  available: true
+  url: "https://www.hauntedgamecafe.com/pages/table-reservations"
+  label: "Tables ($12/3h · $14/4h)"
+  note: "8 themed tables seating 6–7 (including an MtG Table); fee is per table, free refund up to 12h ahead."
 community:
   tier: local_favorite
   highlight: "Most-recommended FoCo tabletop & Commander hub (4.8★, 940+ reviews)."

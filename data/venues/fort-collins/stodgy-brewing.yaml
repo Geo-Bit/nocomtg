@@ -24,7 +24,12 @@ mtgProfile:
   drinks: beer_craft
   cost: purchase_expected
   costNote: "Taproom drinks; private rooms also reservable online."
-  commanderNotes: "Cozy northwest Fort Collins taproom with great indoor tables, a huge patio in warm weather, and reservable private spaces. Watch out for recurring 1st/3rd Tuesday fiddle jams, 1st/3rd Wednesday Euchre, and 3rd Thursday Painting with a Twist."
+  commanderNotes: "Cozy northwest Fort Collins taproom with great indoor tables, a huge patio in warm weather, and a free-to-reserve Private Indoor Room via Calendly. Watch out for recurring Mon Bluegrass Jam, 1st/3rd Tue fiddle jams, 1st/3rd Wed Euchre, and 3rd Thu Painting with a Twist."
+reservations:
+  available: true
+  url: "https://calendly.com/stodgybrewingco/stodgy-private-room-reservation"
+  label: "Free private room"
+  note: "Private indoor room is free to reserve online via Calendly; public taproom seating is first-come, first-served."
 community:
   tier: local_favorite
   highlight: "Frequently cited on r/FortCollins for board-game meetups, great patio, and reservable rooms."

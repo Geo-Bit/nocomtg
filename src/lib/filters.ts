@@ -16,6 +16,8 @@ export function venueMatchesTag(venue: Venue, tag: FilterTag): boolean {
       return p.lighting === 'bright' && p.noise !== 'lively';
     case 'free':
       return p.cost === 'free';
+    case 'reservable':
+      return Boolean(venue.reservations?.available);
     case 'local_favorite':
       return venue.community?.tier === 'local_favorite';
   }

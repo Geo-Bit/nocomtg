@@ -30,8 +30,14 @@ const MOCK_DATA: AppData = {
         allAges: true,
         food: 'snacks',
         drinks: 'coffee_tea',
-        cost: 'free',
+        cost: 'table_fee',
         commanderNotes: 'Huge gaming tables.',
+      },
+      reservations: {
+        available: true,
+        url: 'https://www.hauntedgamecafe.com/pages/table-reservations',
+        label: 'Tables ($12/3h · $14/4h)',
+        note: '8 themed tables seating 6–7.',
       },
       eventConfidence: 'live_feed',
       recurringEvents: [],
@@ -102,6 +108,11 @@ describe('App UI', () => {
     expect(screen.getByRole('heading', { name: 'Check Calendar' })).toBeInTheDocument();
     expect(screen.getByText('The Haunted Game Cafe')).toBeInTheDocument();
     expect(screen.getByText('Gilded Goat Brewing — Midtown')).toBeInTheDocument();
+    expect(screen.getByText('Reservable')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Reserve/i })).toHaveAttribute(
+      'href',
+      'https://www.hauntedgamecafe.com/pages/table-reservations'
+    );
   });
 
   it('auto-compacts Conflict or Closed by default and expands on click, filters by category, and expands details', () => {

@@ -25,6 +25,11 @@ mtgProfile:
   cost: free
   costNote: "Free open play; private game room rentable for up to 8 players."
   commanderNotes: "One of the few Fort Collins game stores open until 10 PM every weeknight (Mon–Sat). Hosts daily rotating tabletop/TCG events — check their Google Calendar before heading over, or reserve their private 8-person game room for a guaranteed pod table."
+reservations:
+  available: true
+  url: "https://www.foxfiregamestore.com/contact"
+  label: "Private 8-player room"
+  note: "Private game room rentable for up to 8 players; open play tables are free."
 eventConfidence: live_feed
 recurringEvents:
   - title: "Casual Commander Night"

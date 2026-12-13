@@ -10,6 +10,7 @@ export type FilterTag =
   | 'all_ages'
   | 'quiet_bright'
   | 'free'
+  | 'reservable'
   | 'local_favorite';
 
 export interface AppFilterState {
@@ -35,6 +36,7 @@ const VALID_TAGS = new Set<FilterTag>([
   'all_ages',
   'quiet_bright',
   'free',
+  'reservable',
   'local_favorite',
 ]);
 
