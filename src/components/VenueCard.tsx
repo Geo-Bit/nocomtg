@@ -96,9 +96,19 @@ export function VenueCard({ evaluation, selectedDate, onInspectVenue }: VenueCar
 
   const statusBadge =
     bucket === 'clear' ? (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-        <span className="h-2 w-2 rounded-full bg-emerald-600" />
-        Open till {formatTime12Hour(dayHours!.close)}
+      <span
+        className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+          hoursStatus === 'partial' ? 'text-amber-800' : 'text-emerald-800'
+        }`}
+      >
+        <span
+          className={`h-2 w-2 rounded-full ${
+            hoursStatus === 'partial' ? 'bg-amber-500' : 'bg-emerald-600'
+          }`}
+        />
+        {hoursStatus === 'partial' && earlyCloseMinutes > 0
+          ? `Closes ${formatTime12Hour(dayHours!.close)} (${formatMinutesShort(earlyCloseMinutes)} early)`
+          : `Open till ${formatTime12Hour(dayHours!.close)}`}
       </span>
     ) : bucket === 'check' ? (
       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">

@@ -14,6 +14,7 @@ import {
   parseHtmlFoodTrucks,
   parseIcsEvents,
   parseJsonLdEvents,
+  parseNewBelgiumEvents,
   parseSpotHopperEvents,
   parseSquarespaceJson,
   parseTribeEventsJson,
@@ -121,6 +122,10 @@ async function fetchSingleFeed(
   if (feed.type === 'spothopper') {
     const html = await res.text();
     return parseSpotHopperEvents(html, venue.id, feed.url, windowStartISO, windowEndISO);
+  }
+  if (feed.type === 'new_belgium') {
+    const html = await res.text();
+    return parseNewBelgiumEvents(html, venue.id, feed.url, windowStartISO, windowEndISO);
   }
   if (feed.type === 'html_food_trucks') {
     const html = await res.text();

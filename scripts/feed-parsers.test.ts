@@ -4,6 +4,7 @@ import {
   parseHtmlFoodTrucks,
   parseIcsEvents,
   parseJsonLdEvents,
+  parseNewBelgiumEvents,
   parseSpotHopperEvents,
   parseSquarespaceJson,
   parseTribeEventsJson,
@@ -182,6 +183,58 @@ END:VCALENDAR`;
     expect(events[2]).toMatchObject({
       date: '2026-12-25',
       allDay: true,
+      impact: 'conflict',
+    });
+  });
+
+  it('parses New Belgium carousels (events + food trucks) and Adjusted Hours closures', () => {
+    const html = `
+      <div><h3>ADJUSTED HOURS</h3>
+        <p>December 24 &amp; 25: CLOSED</p>
+        <p>December 31: Open 12-6pm</p>
+      </accessibility-caption></div>
+      <div data-component="EventsCarouselModule">
+        <h2>Upcoming Events in Fort Collins</h2>
+        <ul>
+          <li class="glide__slide">
+            <p class="date t4">Wednesday, December 16, 2026</p>
+            <p class="s header-title">Trivia Hosted by New Belgium</p>
+            <div class="slide__details"><p>Join 6:30-8pm.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div data-component="EventsCarouselModule">
+        <h2>UPCOMING FOOD TRUCKS</h2>
+        <ul>
+          <li class="glide__slide">
+            <p class="date t4">Tuesday, December 15, 2026</p>
+            <p class="s header-title">Scrooge Maki</p>
+            <div class="slide__details"><p>Sushi &amp; Ramen</p></div>
+          </li>
+        </ul>
+      </div>
+    `;
+    const events = parseNewBelgiumEvents(
+      html,
+      'new-belgium-brewing',
+      'https://www.newbelgium.com/visit/fort-collins/',
+      '2026-12-12',
+      '2027-01-15'
+    );
+    expect(events.find((e) => e.title.includes('Trivia'))).toMatchObject({
+      date: '2026-12-16',
+      start: '18:30',
+      end: '20:00',
+      impact: 'conflict',
+    });
+    expect(events.find((e) => e.title === 'Scrooge Maki')).toMatchObject({
+      date: '2026-12-15',
+      impact: 'food_truck',
+    });
+    expect(events.filter((e) => e.allDay && e.impact === 'conflict')).toHaveLength(2);
+    expect(events.find((e) => e.date === '2026-12-31')).toMatchObject({
+      start: '18:00',
+      end: '24:00',
       impact: 'conflict',
     });
   });

@@ -239,6 +239,13 @@ export function evaluateVenueAvailability(
   let bucket: AvailabilityBucket;
   let reason: string;
 
+  const partialHoursPrefix =
+    hoursStatus === 'partial'
+      ? earlyCloseMinutes > 0
+        ? `Closes at ${formatTime12Hour(dayHours!.close)} (${formatMinutesShort(earlyCloseMinutes)} early)`
+        : `Opens at ${formatTime12Hour(dayHours!.open)} (${formatMinutesShort(lateOpenMinutes)} late)`
+      : `Open until ${formatTime12Hour(dayHours?.close ?? '00:00')}`;
+
   if (hoursStatus === 'closed') {
     bucket = 'conflict';
     reason = dayHours
@@ -257,30 +264,23 @@ export function evaluateVenueAvailability(
       conflictEvents.length === 1
         ? `Conflict: ${first.title} (${timeLabel})`
         : `${conflictEvents.length} conflicts starting with ${first.title} (${timeLabel})`;
-  } else if (hoursStatus === 'partial') {
-    bucket = 'check';
-    if (earlyCloseMinutes > 0) {
-      reason = `Closes at ${formatTime12Hour(dayHours!.close)} (${formatMinutesShort(earlyCloseMinutes)} early)`;
-    } else {
-      reason = `Opens at ${formatTime12Hour(dayHours!.open)} (${formatMinutesShort(lateOpenMinutes)} after your start)`;
-    }
   } else if (busyEvents.length > 0) {
     bucket = 'check';
     const first = busyEvents[0];
     reason = `Heads-up: ${first.title} overlaps — tables may be busier`;
   } else if (feedError) {
     bucket = 'check';
-    reason = `Open until ${formatTime12Hour(dayHours!.close)} · Live feed unavailable — check calendar`;
+    reason = `${partialHoursPrefix} · Live feed unavailable — check calendar`;
   } else if (!liveFeedVerified && venue.eventConfidence === 'check_calendar') {
     bucket = 'check';
-    reason = `Open until ${formatTime12Hour(dayHours!.close)} · No live feed — verify calendar`;
+    reason = `${partialHoursPrefix} · No live feed — verify calendar`;
   } else {
     bucket = 'clear';
     const mtgNote = mtgEvents.length > 0 ? ` · ${mtgEvents[0].title}` : '';
     const verifyNote = liveFeedVerified
       ? 'Live calendar clear'
       : 'No recurring conflicts';
-    reason = `Open until ${formatTime12Hour(dayHours!.close)} · ${verifyNote}${mtgNote}`;
+    reason = `${partialHoursPrefix} · ${verifyNote}${mtgNote}`;
   }
 
   // 3. Score for deterministic ranking inside each bucket (higher = better)

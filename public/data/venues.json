@@ -1085,9 +1085,9 @@
       "drinks": "beer_craft",
       "cost": "purchase_expected",
       "costNote": "Daily food trucks on site; outside food also welcome.",
-      "commanderNotes": "Massive Liquid Center taproom and lawn with huge tables that easily seat 5+ Commander players. Closes at 8 PM daily, so it shines for weekend afternoon Commander (1–5 PM) or early weeknight pods rather than late evenings."
+      "commanderNotes": "Massive Liquid Center taproom and lawn with huge tables that easily seat 5+ Commander players. Closes at 8 PM daily, so it shines for weekend afternoon Commander (1–5 PM) or early weeknight pods rather than late evenings. Upcoming events, daily food trucks, and holiday hours sync automatically."
     },
-    "eventConfidence": "check_calendar",
+    "eventConfidence": "live_feed",
     "recurringEvents": [
       {
         "title": "Wednesday Trivia Night",
@@ -1100,12 +1100,25 @@
         "end": "20:00",
         "impact": "conflict",
         "notes": "1st and 3rd Wednesdays starting at 6:30 PM."
+      },
+      {
+        "title": "Wednesday Bingo Night",
+        "day": "wed",
+        "weeksOfMonth": [
+          2,
+          4
+        ],
+        "start": "18:30",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "2nd and 4th Wednesdays alternating with Trivia."
       }
     ],
     "eventFeed": {
-      "type": "none"
+      "type": "new_belgium",
+      "url": "https://www.newbelgium.com/visit/fort-collins/"
     },
-    "lastVerified": "2026-12-12"
+    "lastVerified": "2026-12-13"
   },
   {
     "id": "odell-brewing",

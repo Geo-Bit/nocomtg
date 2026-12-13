@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-13T04:01:40.349Z",
-  "windowStart": "2026-12-11",
-  "windowEnd": "2027-02-10",
+  "syncedAt": "2026-12-13T15:25:58.611Z",
+  "windowStart": "2026-12-12",
+  "windowEnd": "2027-02-11",
   "feeds": {
     "alleycat-coffee-house": {
       "status": "none",
@@ -9,7 +9,7 @@
     },
     "avogadros-number": {
       "status": "ok",
-      "eventCount": 29
+      "eventCount": 28
     },
     "breckenridge-brewery-foco": {
       "status": "none",
@@ -60,8 +60,8 @@
       "eventCount": 0
     },
     "new-belgium-brewing": {
-      "status": "none",
-      "eventCount": 0
+      "status": "ok",
+      "eventCount": 57
     },
     "odell-brewing": {
       "status": "none",
@@ -89,7 +89,7 @@
     },
     "haunted-game-cafe": {
       "status": "ok",
-      "eventCount": 54
+      "eventCount": 55
     },
     "the-lyric": {
       "status": "none",

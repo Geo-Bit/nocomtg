@@ -526,6 +526,164 @@ export function parseSpotHopperEvents(
 }
 
 /**
+ * Parses New Belgium Brewing's Fort Collins page (EventsCarouselModule for Upcoming Events + Food Trucks,
+ * plus the ADJUSTED HOURS holiday closure block).
+ */
+export function parseNewBelgiumEvents(
+  html: string,
+  venueId: string,
+  sourceUrl: string,
+  windowStartISO: string,
+  windowEndISO: string
+): SyncedEvent[] {
+  const results: SyncedEvent[] = [];
+  const startYear = Number(windowStartISO.slice(0, 4));
+  const startMonth = Number(windowStartISO.slice(5, 7));
+
+  const dateLineRe =
+    /(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i;
+
+  // 1. Carousels (Upcoming Events + Upcoming Food Trucks)
+  const carousels = [...html.matchAll(/data-component="EventsCarouselModule"[\s\S]*?<\/ul>/gi)];
+  for (const cm of carousels) {
+    const block = cm[0];
+    const heading = cleanText(block.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1] ?? '');
+    const isFoodTruckCarousel = /food\s*trucks?/i.test(heading);
+
+    const slides = [...block.matchAll(/<li class="glide__slide"[\s\S]*?<\/li>/gi)];
+    for (const sm of slides) {
+      const slide = sm[0];
+      const dateRaw = cleanText(slide.match(/class="date[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? '');
+      const title = cleanText(slide.match(/class="[^"]*header-title[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? '');
+      const details = cleanText(slide.match(/class="slide__details"[^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? '').slice(0, 280);
+
+      const dm = dateRaw.match(dateLineRe);
+      if (!dm || !title) continue;
+
+      const monthNum = MONTH_INDEX[dm[1].toLowerCase()];
+      const dayNum = Number(dm[2]);
+      if (!monthNum || dayNum < 1 || dayNum > 31) continue;
+
+      let year = dm[3] ? Number(dm[3]) : startYear;
+      if (!dm[3] && startMonth >= 11 && monthNum <= 4) {
+        year = startYear + 1;
+      }
+
+      const dateISO = `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+      if (dateISO < windowStartISO || dateISO > windowEndISO) continue;
+
+      if (isFoodTruckCarousel) {
+        results.push({
+          venueId,
+          title,
+          date: dateISO,
+          start: '12:00',
+          end: '19:30',
+          allDay: false,
+          impact: 'food_truck',
+          source: 'feed',
+          url: sourceUrl,
+          ...(details ? { description: details } : {}),
+        });
+        continue;
+      }
+
+      // Parse time range inside details (e.g., "6:30-8pm" or "12pm - 5pm")
+      let start = '17:00';
+      let end = '20:00';
+      const rangeMatch = details.match(
+        /(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[-–]\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i
+      );
+      if (rangeMatch) {
+        const endPeriod = rangeMatch[6].toLowerCase();
+        const startPeriod = (rangeMatch[3] ?? endPeriod).toLowerCase();
+        let sh = Number(rangeMatch[1]) % 12;
+        if (startPeriod === 'pm') sh += 12;
+        let eh = Number(rangeMatch[4]) % 12;
+        if (endPeriod === 'pm') eh += 12;
+        const smStr = rangeMatch[2] ?? '00';
+        const emStr = rangeMatch[5] ?? '00';
+        start = `${String(sh).padStart(2, '0')}:${smStr}`;
+        end = `${String(eh).padStart(2, '0')}:${emStr}`;
+      }
+
+      const impact = classifyEventImpact(title, details, []);
+      results.push({
+        venueId,
+        title,
+        date: dateISO,
+        start,
+        end,
+        allDay: false,
+        impact,
+        source: 'feed',
+        url: sourceUrl,
+        ...(details ? { description: details } : {}),
+      });
+    }
+  }
+
+  // 2. Adjusted Hours block (e.g., "December 24 & 25: CLOSED", "December 31: Open 12-6pm")
+  const adjMatch = html.match(/ADJUSTED HOURS<\/h3>([\s\S]*?)<\/accessibility-caption>/i);
+  if (adjMatch) {
+    const lines = [...adjMatch[1].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((m) => cleanText(m[1]))
+      .filter(Boolean);
+
+    for (const line of lines) {
+      const m = line.match(/^([A-Za-z]+)\s+(\d{1,2})(?:\s*(?:&|and|-)\s*(\d{1,2}))?\s*:\s*(.+)$/i);
+      if (!m) continue;
+      const monthNum = MONTH_INDEX[m[1].toLowerCase()];
+      if (!monthNum) continue;
+      const days = [Number(m[2])];
+      if (m[3]) days.push(Number(m[3]));
+      const statusText = m[4].trim();
+
+      let year = startYear;
+      if (startMonth >= 11 && monthNum <= 4) year = startYear + 1;
+
+      for (const dayNum of days) {
+        const dateISO = `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        if (dateISO < windowStartISO || dateISO > windowEndISO) continue;
+
+        if (/closed/i.test(statusText)) {
+          results.push({
+            venueId,
+            title: 'Closed (Holiday / Adjusted Hours)',
+            date: dateISO,
+            start: '00:00',
+            end: '24:00',
+            allDay: true,
+            impact: 'conflict',
+            source: 'feed',
+            url: sourceUrl,
+          });
+        } else {
+          const earlyMatch = statusText.match(/-\s*(\d{1,2})(?::(\d{2}))?\s*pm/i);
+          if (earlyMatch) {
+            const closeH = (Number(earlyMatch[1]) % 12) + 12;
+            const closeM = earlyMatch[2] ?? '00';
+            results.push({
+              venueId,
+              title: `Early Close (${statusText})`,
+              date: dateISO,
+              start: `${String(closeH).padStart(2, '0')}:${closeM}`,
+              end: '24:00',
+              allDay: false,
+              impact: 'conflict',
+              source: 'feed',
+              url: sourceUrl,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return deduplicateFeedEvents(results);
+}
+
+/**
  * Parses clean HTML food truck schedule pages formatted as "Weekday, Month DD" followed by the truck name
  * (e.g., Zwei Brewing's food-truck.aspx). Handles Dec -> Jan year rollover cleanly.
  */

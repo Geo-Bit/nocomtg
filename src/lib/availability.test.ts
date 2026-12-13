@@ -144,17 +144,18 @@ describe('evaluateVenueAvailability', () => {
     expect(res.playableMinutes).toBe(300);
   });
 
-  it('places venue in check when closing <= 60 min early and conflict when closing > 60 min early', () => {
-    const venue = makeVenue(); // Mon open 12:00–21:00
+  it('keeps live-verified venues in clear (flagged early close) when closing <= 60m early, and conflict when > 60m early', () => {
+    const venue = makeVenue(); // Mon open 12:00–21:00, live feed ok
     const partial = evaluateVenueAvailability(
       venue,
       [],
       { status: 'ok', eventCount: 0 },
       { date: '2026-12-14', start: '18:00', end: '22:00' } // 60m early
     );
-    expect(partial.bucket).toBe('check');
+    expect(partial.bucket).toBe('clear');
     expect(partial.hoursStatus).toBe('partial');
     expect(partial.earlyCloseMinutes).toBe(60);
+    expect(partial.reason).toContain('1h early');
 
     const tooEarly = evaluateVenueAvailability(
       venue,

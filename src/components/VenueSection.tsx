@@ -22,13 +22,13 @@ const SECTION_META: Record<
 > = {
   clear: {
     title: 'Clear to Play',
-    subtitle: 'Open for your full window with no known conflicts.',
+    subtitle: 'No known event conflicts (spots closing slightly early are clearly flagged).',
     dotClass: 'bg-emerald-600',
     countClass: 'bg-emerald-100 text-emerald-900',
   },
   check: {
     title: 'Check Calendar',
-    subtitle: 'Open (or closes slightly early) — quick check recommended.',
+    subtitle: 'No live event feed or a busy event overlaps — quick calendar check recommended.',
     dotClass: 'bg-amber-500',
     countClass: 'bg-amber-100 text-amber-900',
   },

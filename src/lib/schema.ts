@@ -63,6 +63,7 @@ export const EventFeedSchema = z
       'squarespace',
       'json_ld',
       'spothopper',
+      'new_belgium',
       'html_food_trucks',
       'rss',
       'none',
