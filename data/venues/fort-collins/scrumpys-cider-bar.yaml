@@ -1,0 +1,50 @@
+id: scrumpys-cider-bar
+name: Scrumpy's Hard Cider Bar & Pub
+city: Fort Collins
+neighborhood: Old Town
+category: cafe_bar
+address: "215 N College Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Scrumpys+Hard+Cider+Bar+215+N+College+Ave+Fort+Collins+CO"
+website: "https://scrumpys.net/"
+calendarUrl: "https://scrumpys.net/"
+hours:
+  mon: null
+  tue: { open: "15:00", close: "22:00" }
+  wed: { open: "15:00", close: "22:00" }
+  thu: { open: "15:00", close: "24:00" }
+  fri: { open: "11:00", close: "24:00" }
+  sat: { open: "11:00", close: "24:00" }
+  sun: { open: "11:00", close: "21:00" }
+mtgProfile:
+  tableSize: medium
+  lighting: moderate
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "House Summit Hard Ciders, guest craft beers, mead, full bar & gluten-free-friendly kitchen."
+  commanderNotes: "Cozy Old Town cider pub open until midnight Thu–Sat and 10 PM Tue–Wed (closed Mondays). Thursdays and Sundays are usually your cleanest Commander bets — skip Tue Open Mic, Wed Trivia, and Sat Karaoke."
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Open Mic Night"
+    day: tue
+    start: "19:00"
+    end: "21:30"
+    impact: conflict
+    notes: "Weekly open mic night."
+  - title: "Trivia Night"
+    day: wed
+    start: "19:30"
+    end: "21:30"
+    impact: conflict
+    notes: "Weekly Wednesday trivia."
+  - title: "Karaoke Night"
+    day: sat
+    start: "20:00"
+    end: "23:30"
+    impact: conflict
+    notes: "Weekly Saturday karaoke."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

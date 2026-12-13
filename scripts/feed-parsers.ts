@@ -415,6 +415,117 @@ const MONTH_INDEX: Record<string, number> = {
 };
 
 /**
+ * Parses SpotHopper venue event sections (<section><div class="item row">...<h2>Title</h2><h3>Weekday Month DDth</h3>...)
+ * such as Avogadro's Number's live shows schedule.
+ */
+export function parseSpotHopperEvents(
+  html: string,
+  venueId: string,
+  sourceUrl: string,
+  windowStartISO: string,
+  windowEndISO: string
+): SyncedEvent[] {
+  const startYear = Number(windowStartISO.slice(0, 4));
+  const startMonth = Number(windowStartISO.slice(5, 7));
+
+  const sectionRe = /<section[^>]*>\s*<div class="item row">([\s\S]*?)<\/section>/gi;
+  const dateRe =
+    /(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i;
+
+  const results: SyncedEvent[] = [];
+  let match: RegExpExecArray | null;
+
+  while ((match = sectionRe.exec(html)) !== null) {
+    const block = match[1];
+    if (!block.includes('data-event-id')) continue;
+
+    const titleMatch = block.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+    const dateMatch = block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+    if (!titleMatch || !dateMatch) continue;
+
+    const title = cleanText(titleMatch[1]);
+    const dateText = cleanText(dateMatch[1]);
+    const dm = dateText.match(dateRe);
+    if (!title || !dm) continue;
+
+    const monthNum = MONTH_INDEX[dm[1].toLowerCase()];
+    const dayNum = Number(dm[2]);
+    if (!monthNum || dayNum < 1 || dayNum > 31) continue;
+
+    let year = dm[3] ? Number(dm[3]) : startYear;
+    if (!dm[3] && startMonth >= 11 && monthNum <= 4) {
+      year = startYear + 1;
+    }
+
+    const dateISO = `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+    if (dateISO < windowStartISO || dateISO > windowEndISO) continue;
+
+    // Extract paragraph text for closure / time hints
+    const paragraphs = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((p) => cleanText(p[1]))
+      .filter(Boolean);
+    const desc = paragraphs.join(' · ').slice(0, 280);
+
+    const isClosed = /\bclosed\b/i.test(desc) || /\bclosed\b/i.test(title);
+    const earlyCloseMatch = desc.match(/closing\s+early\s+at\s+(\d{1,2})(?::(\d{2}))?\s*pm/i);
+    const rangeMatches = [
+      ...desc.matchAll(/(\d{1,2})(?::(\d{2}))?\s*[-–]\s*(\d{1,2})(?::(\d{2}))?\s*pm/gi),
+    ];
+
+    const timeSlots: Array<{ allDay: boolean; start: string; end: string }> = [];
+
+    if (isClosed) {
+      timeSlots.push({ allDay: true, start: '00:00', end: '24:00' });
+    } else if (earlyCloseMatch) {
+      const closeHour = (Number(earlyCloseMatch[1]) % 12) + 12;
+      const closeMin = earlyCloseMatch[2] ?? '00';
+      timeSlots.push({
+        allDay: false,
+        start: `${String(closeHour).padStart(2, '0')}:${closeMin}`,
+        end: '24:00',
+      });
+    } else if (/third\s+sunday\s+at\s+3/i.test(desc)) {
+      timeSlots.push({ allDay: false, start: '15:00', end: '17:30' });
+    } else if (rangeMatches.length > 0) {
+      for (const rm of rangeMatches) {
+        const sh = (Number(rm[1]) % 12) + 12;
+        const sm = rm[2] ?? '00';
+        const eh = (Number(rm[3]) % 12) + 12;
+        const em = rm[4] ?? '00';
+        timeSlots.push({
+          allDay: false,
+          start: `${String(sh).padStart(2, '0')}:${sm}`,
+          end: `${String(eh).padStart(2, '0')}:${em}`,
+        });
+      }
+    } else {
+      timeSlots.push({ allDay: false, start: '19:00', end: '22:00' });
+    }
+
+    // SpotHopper "Shows" pages list live music, cabaret, open mic, and closures — default to conflict
+    const rawImpact = classifyEventImpact(title, desc, ['Live Music']);
+    const impact = rawImpact === 'food_truck' || rawImpact === 'mtg_event' ? rawImpact : 'conflict';
+
+    for (const slot of timeSlots) {
+      results.push({
+        venueId,
+        title,
+        date: dateISO,
+        start: slot.start,
+        end: slot.end,
+        allDay: slot.allDay,
+        impact,
+        source: 'feed',
+        url: sourceUrl,
+        ...(desc ? { description: desc } : {}),
+      });
+    }
+  }
+
+  return deduplicateFeedEvents(results);
+}
+
+/**
  * Parses clean HTML food truck schedule pages formatted as "Weekday, Month DD" followed by the truck name
  * (e.g., Zwei Brewing's food-truck.aspx). Handles Dec -> Jan year rollover cleanly.
  */

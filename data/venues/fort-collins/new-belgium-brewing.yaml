@@ -26,7 +26,14 @@ mtgProfile:
   costNote: "Daily food trucks on site; outside food also welcome."
   commanderNotes: "Massive Liquid Center taproom and lawn with huge tables that easily seat 5+ Commander players. Closes at 8 PM daily, so it shines for weekend afternoon Commander (1–5 PM) or early weeknight pods rather than late evenings."
 eventConfidence: check_calendar
-recurringEvents: []
+recurringEvents:
+  - title: "Wednesday Trivia Night"
+    day: wed
+    weeksOfMonth: [1, 3]
+    start: "18:30"
+    end: "20:00"
+    impact: conflict
+    notes: "1st and 3rd Wednesdays starting at 6:30 PM."
 eventFeed:
   type: none
 lastVerified: "2026-12-12"

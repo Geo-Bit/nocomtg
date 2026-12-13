@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T21:46:47.981Z",
+  "syncedAt": "2026-12-13T03:56:26.848Z",
   "windowStart": "2026-12-11",
   "windowEnd": "2027-02-10",
   "feeds": {
@@ -7,7 +7,19 @@
       "status": "none",
       "eventCount": 0
     },
+    "avogadros-number": {
+      "status": "ok",
+      "eventCount": 29
+    },
+    "breckenridge-brewery-foco": {
+      "status": "none",
+      "eventCount": 0
+    },
     "coopersmiths-billiards": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "dc-oakes-brewhouse": {
       "status": "none",
       "eventCount": 0
     },
@@ -19,11 +31,23 @@
       "status": "none",
       "eventCount": 0
     },
+    "games-ahoy": {
+      "status": "none",
+      "eventCount": 0
+    },
     "gilded-goat-midtown": {
       "status": "none",
       "eventCount": 0
     },
+    "gnebriated-gnome": {
+      "status": "none",
+      "eventCount": 0
+    },
     "gryphon-games": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "high-point-bar": {
       "status": "none",
       "eventCount": 0
     },
@@ -51,7 +75,15 @@
       "status": "none",
       "eventCount": 0
     },
+    "pour-brothers": {
+      "status": "none",
+      "eventCount": 0
+    },
     "prost-brewing-foco": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "purpose-brewing": {
       "status": "none",
       "eventCount": 0
     },
@@ -60,6 +92,10 @@
       "eventCount": 0
     },
     "salt-road-brewing": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "scrumpys-cider-bar": {
       "status": "none",
       "eventCount": 0
     },
@@ -84,6 +120,14 @@
       "eventCount": 0
     },
     "the-mayor-of-old-town": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "trailhead-tavern": {
+      "status": "none",
+      "eventCount": 0
+    },
+    "verboten-brewing-north": {
       "status": "none",
       "eventCount": 0
     },

@@ -63,6 +63,162 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "avogadros-number",
+    "name": "Avogadro's Number",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town South",
+    "category": "cafe_bar",
+    "address": "605 S Mason St, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Avogadros+Number+605+S+Mason+St+Fort+Collins+CO",
+    "website": "https://avogadros.com/",
+    "calendarUrl": "https://avogadros.com/",
+    "hours": {
+      "mon": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "thu": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "09:00",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "09:00",
+        "close": "21:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "moderate",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "Full bar & famously veggie/vegan-friendly menu + sandwiches; bar often stays open later on show nights.",
+      "commanderNotes": "Sleeper Fort Collins Commander favorite with tons of indoor dining tables plus a huge shaded backyard patio. Because Avo's is also a live music venue, non-show nights (especially non-2nd Mondays, open Thursdays, or early evenings) are gold — and live shows & holiday closures sync automatically from their SpotHopper calendar."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "\"Everyone sleeps on Avogadro's Number, so many tables in that place. It's literally the best place for Magic!\"",
+      "source": "r/FortCollins"
+    },
+    "eventConfidence": "live_feed",
+    "recurringEvents": [
+      {
+        "title": "Odell Presents: Blues Monday",
+        "day": "mon",
+        "weeksOfMonth": [
+          2
+        ],
+        "start": "19:00",
+        "end": "21:30",
+        "impact": "conflict",
+        "notes": "Monthly on 2nd Mondays."
+      },
+      {
+        "title": "Open Mic Night",
+        "day": "tue",
+        "start": "19:00",
+        "end": "22:00",
+        "impact": "conflict",
+        "notes": "Weekly Tuesday open mic in the music room."
+      },
+      {
+        "title": "Open Bluegrass Jam",
+        "day": "wed",
+        "start": "19:00",
+        "end": "21:30",
+        "impact": "conflict",
+        "notes": "Weekly Wednesday open bluegrass jam."
+      }
+    ],
+    "eventFeed": {
+      "type": "spothopper",
+      "url": "https://avogadros.com/"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "breckenridge-brewery-foco",
+    "name": "Breckenridge Brewery — Fort Collins",
+    "city": "Fort Collins",
+    "neighborhood": "North FoCo",
+    "category": "brewery",
+    "address": "1020 E Lincoln Ave, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Breckenridge+Brewery+1020+E+Lincoln+Ave+Fort+Collins+CO",
+    "website": "https://www.breckbrew.com/visit/fort-collins-co/",
+    "calendarUrl": "https://www.breckbrew.com/visit/fort-collins-co/",
+    "hours": {
+      "mon": null,
+      "tue": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "thu": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "11:00",
+        "close": "20:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "Full brewpub kitchen + Colorado craft beers; closed Mondays.",
+      "commanderNotes": "Roomy Brewers Row brewpub right near Odell with big tables, full kitchen, and 10 PM Fri/Sat hours (closed Mondays). Avoid Tuesday evenings (Trivia Tuesdays 6–8 PM)."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [
+      {
+        "title": "Trivia Tuesdays",
+        "day": "tue",
+        "start": "18:00",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "Free weekly general trivia (themed trivia 1st Tuesday)."
+      }
+    ],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
     "id": "coopersmiths-billiards",
     "name": "CooperSmith's Pub & Billiards",
     "city": "Fort Collins",
@@ -71,7 +227,7 @@
     "address": "5 Old Town Square, Fort Collins, CO 80524",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=CooperSmiths+Pub+and+Brewing+5+Old+Town+Square+Fort+Collins+CO",
     "website": "https://coopersmithspub.com/",
-    "calendarUrl": "https://coopersmithspub.com/",
+    "calendarUrl": "https://coopersmithspub.com/spring-into-fun-with-coopersmiths-new-weekly-specials-events/",
     "hours": {
       "mon": {
         "open": "11:00",
@@ -111,14 +267,102 @@
       "drinks": "full_bar",
       "cost": "purchase_expected",
       "costNote": "House-brewed beer, pizzas, and full dinner menu (Poolside/Billiards side stays open latest).",
-      "commanderNotes": "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat."
+      "commanderNotes": "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat. Note: Pubside hosts Tuesday Trivia (6:30–8 PM) and Wednesday Acoustic Live Music (7–9 PM)."
     },
     "community": {
       "tier": "local_favorite",
       "highlight": "Old Town institution since 1989; Poolside side welcomes board & card games late on weekends.",
       "source": "r/FortCollins"
     },
-    "eventConfidence": "low_event_venue",
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [
+      {
+        "title": "Monday Madness (2-for-$25 Meals)",
+        "day": "mon",
+        "start": "11:00",
+        "end": "21:00",
+        "impact": "info",
+        "notes": "2-for-$25 burgers/entrees all day in the Brewpub."
+      },
+      {
+        "title": "Tuesday Trivia (Not Rocket Science)",
+        "day": "tue",
+        "start": "18:30",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "Weekly trivia in the Pubside Bar starting at 6:30 PM."
+      },
+      {
+        "title": "Wednesday Acoustic Live Music",
+        "day": "wed",
+        "start": "19:00",
+        "end": "21:00",
+        "impact": "conflict",
+        "notes": "Free solo acoustic live music in the Pubside bar area (Poolside across the alley stays quieter)."
+      }
+    ],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "dc-oakes-brewhouse",
+    "name": "DC Oakes Brewhouse & Eatery",
+    "city": "Fort Collins",
+    "neighborhood": "South FoCo",
+    "category": "brewery",
+    "address": "3581 E Harmony Rd, Fort Collins, CO 80528",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=DC+Oakes+Brewhouse+3581+E+Harmony+Rd+Fort+Collins+CO",
+    "website": "https://www.dcoakesbrewhouse.com/",
+    "calendarUrl": "https://www.dcoakesbrewhouse.com/",
+    "hours": {
+      "mon": {
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "tue": {
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "wed": {
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "thu": {
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "24:00"
+      },
+      "sat": {
+        "open": "09:00",
+        "close": "24:00"
+      },
+      "sun": {
+        "open": "09:00",
+        "close": "22:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "House-brewed beer, full kitchen & bar; spacious Harmony corridor dining room.",
+      "commanderNotes": "One of the latest-open brewpubs in South Fort Collins — open until 11 PM Mon–Thu, midnight Fri–Sat, and 10 PM Sunday with full dinner service and big tables. Easy parking off Harmony Rd; check ahead for occasional private events."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Rare South FoCo brewpub open till 11 PM weeknights and midnight Fri/Sat with full kitchen.",
+      "source": "Local pick"
+    },
+    "eventConfidence": "check_calendar",
     "recurringEvents": [],
     "eventFeed": {
       "type": "none"
@@ -288,6 +532,64 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "games-ahoy",
+    "name": "Games Ahoy",
+    "city": "Fort Collins",
+    "neighborhood": "Midtown",
+    "category": "lgs",
+    "address": "2721 S College Ave, Fort Collins, CO 80525",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Games+Ahoy+2721+S+College+Ave+Fort+Collins+CO",
+    "website": "https://www.facebook.com/gamesahoy/",
+    "calendarUrl": "https://www.facebook.com/gamesahoy/",
+    "hours": {
+      "mon": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "thu": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "19:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "snacks",
+      "drinks": "non_alcoholic_only",
+      "cost": "free",
+      "costNote": "Local video & tabletop game store open till 9 PM Mon–Sat.",
+      "commanderNotes": "Midtown Fort Collins game shop mentioned on r/FortCollins alongside Haunted Game Cafe and Gryphon Games. Open until 9 PM Mon–Sat (7 PM Sun); check their Facebook page for weekly TCG/Magic event nights."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
     "id": "gilded-goat-midtown",
     "name": "Gilded Goat Brewing — Midtown",
     "city": "Fort Collins",
@@ -371,6 +673,63 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "gnebriated-gnome",
+    "name": "Gnebriated Gnome Distillery",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town East",
+    "category": "cafe_bar",
+    "address": "1708 E Lincoln Ave, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gnebriated+Gnome+Distillery+1708+E+Lincoln+Ave+Fort+Collins+CO",
+    "website": "https://gnebriatedgnome.com/",
+    "calendarUrl": "https://gnebriatedgnome.com/",
+    "hours": {
+      "mon": null,
+      "tue": null,
+      "wed": {
+        "open": "16:00",
+        "close": "20:00"
+      },
+      "thu": {
+        "open": "16:00",
+        "close": "20:00"
+      },
+      "fri": {
+        "open": "16:00",
+        "close": "21:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "20:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "bright",
+      "noise": "quiet",
+      "allAges": true,
+      "food": "byo_food",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "Craft rum cocktails & tasting flights; family & dog friendly, outside food welcome.",
+      "commanderNotes": "Small craft rum distillery on E Lincoln Ave explicitly recommended on r/FortCollins for hosting board-game groups (they even keep a shelf of games). Closes at 8 PM Wed/Thu/Sun and 9 PM Fri/Sat, so best for early evenings or weekend afternoon pods."
+    },
+    "community": {
+      "tier": "hidden_gem",
+      "highlight": "Recommended on r/FortCollins for welcoming board-game groups with a shelf of games.",
+      "source": "r/FortCollins"
+    },
+    "eventConfidence": "low_event_venue",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
     "id": "gryphon-games",
     "name": "Gryphon Games & Comics",
     "city": "Fort Collins",
@@ -422,6 +781,69 @@
       "commanderNotes": "Long-running Fort Collins local game & comic shop with the Purple Cup Cafe inside. Closes early (6 PM Mon–Sat, 4 PM Sun), making it ideal for weekend afternoon Commander pods rather than late-night sessions."
     },
     "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "high-point-bar",
+    "name": "High Point Bar",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "cafe_bar",
+    "address": "146 N College Ave, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=High+Point+Bar+146+N+College+Ave+Fort+Collins+CO",
+    "website": "https://www.highpointbar.com/",
+    "calendarUrl": "https://www.highpointbar.com/",
+    "hours": {
+      "mon": {
+        "open": "14:00",
+        "close": "02:00"
+      },
+      "tue": {
+        "open": "14:00",
+        "close": "02:00"
+      },
+      "wed": {
+        "open": "14:00",
+        "close": "02:00"
+      },
+      "thu": {
+        "open": "14:00",
+        "close": "02:00"
+      },
+      "fri": {
+        "open": "14:00",
+        "close": "02:00"
+      },
+      "sat": {
+        "open": "14:00",
+        "close": "02:00"
+      },
+      "sun": {
+        "open": "14:00",
+        "close": "02:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "dim",
+      "noise": "lively",
+      "allAges": false,
+      "food": "byo_food",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "Local craft pints ($3.50 Thursdays!) & full bar; 21+.",
+      "commanderNotes": "Old Town neighborhood bar with a huge sunny back garden patio that hosts Fort Collins Board Games & Brews in warmer months. Open until 2:00 AM daily — best for Commander on weeknights or patio evenings."
+    },
+    "community": {
+      "tier": "hidden_gem",
+      "highlight": "Summer patio host for Fort Collins Board Games & Brews; open until 2 AM daily.",
+      "source": "r/FortCollins"
+    },
+    "eventConfidence": "low_event_venue",
     "recurringEvents": [],
     "eventFeed": {
       "type": "none"
@@ -662,15 +1084,40 @@
       "drinks": "beer_craft",
       "cost": "purchase_expected",
       "costNote": "Outside food welcome; occasional rotating food trucks.",
-      "commanderNotes": "Friendly west-side neighborhood brewery with great lighting and a relaxed pace — easy to hear table talk across a 4–5 player Commander pod. Open until 10 PM Fri/Sat and 9 PM Mon–Thu."
+      "commanderNotes": "Friendly west-side neighborhood brewery with great lighting and a relaxed pace — easy to hear table talk across a 4–5 player Commander pod. Open until 10 PM Fri/Sat and 9 PM Mon–Thu. Watch out for Mon Trivia, Tue Open Mic Comedy, and Wed Bingo — Thu–Sun are the cleanest Commander nights."
     },
     "community": {
       "tier": "hidden_gem",
-      "highlight": "Chill west-side taproom that rarely feels overcrowded for a casual card night.",
+      "highlight": "Chill west-side taproom that rarely feels overcrowded Thu–Sun for a casual card night.",
       "source": "Local pick"
     },
     "eventConfidence": "check_calendar",
-    "recurringEvents": [],
+    "recurringEvents": [
+      {
+        "title": "Monday Trivia Night",
+        "day": "mon",
+        "start": "18:00",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "Weekly general knowledge trivia at 6 PM."
+      },
+      {
+        "title": "Open Mic Comedy Night",
+        "day": "tue",
+        "start": "19:30",
+        "end": "21:00",
+        "impact": "conflict",
+        "notes": "Weekly Tuesday open mic comedy (sign-ups at 7:30 PM)."
+      },
+      {
+        "title": "Wednesday Bingo Night",
+        "day": "wed",
+        "start": "18:00",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "Weekly themed bingo starting at 6 PM."
+      }
+    ],
     "eventFeed": {
       "type": "none"
     },
@@ -728,7 +1175,20 @@
       "commanderNotes": "Massive Liquid Center taproom and lawn with huge tables that easily seat 5+ Commander players. Closes at 8 PM daily, so it shines for weekend afternoon Commander (1–5 PM) or early weeknight pods rather than late evenings."
     },
     "eventConfidence": "check_calendar",
-    "recurringEvents": [],
+    "recurringEvents": [
+      {
+        "title": "Wednesday Trivia Night",
+        "day": "wed",
+        "weeksOfMonth": [
+          1,
+          3
+        ],
+        "start": "18:30",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "1st and 3rd Wednesdays starting at 6:30 PM."
+      }
+    ],
     "eventFeed": {
       "type": "none"
     },
@@ -788,6 +1248,14 @@
     "eventConfidence": "check_calendar",
     "recurringEvents": [
       {
+        "title": "Monday Trivia Night",
+        "day": "mon",
+        "start": "18:00",
+        "end": "20:00",
+        "impact": "conflict",
+        "notes": "Weekly Monday trivia starting at 6 PM."
+      },
+      {
         "title": "Brewery Tours",
         "day": "fri",
         "start": "13:00",
@@ -810,6 +1278,73 @@
         "end": "16:00",
         "impact": "info",
         "notes": "Tours at 1 PM and 3 PM."
+      }
+    ],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "pour-brothers",
+    "name": "Pour Brothers Community Tavern",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "cafe_bar",
+    "address": "220 Linden St, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Pour+Brothers+Community+Tavern+220+Linden+St+Fort+Collins+CO",
+    "website": "https://pourbrothers.com/",
+    "calendarUrl": "https://pourbrothers.com/",
+    "hours": {
+      "mon": {
+        "open": "11:30",
+        "close": "22:00"
+      },
+      "tue": {
+        "open": "11:30",
+        "close": "22:00"
+      },
+      "wed": {
+        "open": "11:30",
+        "close": "22:00"
+      },
+      "thu": {
+        "open": "11:30",
+        "close": "22:00"
+      },
+      "fri": {
+        "open": "11:30",
+        "close": "24:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "24:00"
+      },
+      "sun": {
+        "open": "11:00",
+        "close": "22:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "moderate",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "20 rotating craft taps, cocktails, pizzas, and wings.",
+      "commanderNotes": "Friendly Linden St tavern open until 10 PM Sun–Thu and midnight Fri–Sat with pizzas, wings, and craft beer. Avoid Tuesday nights (Pour Decisions Trivia 7–9 PM)."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [
+      {
+        "title": "Pour Decisions Trivia Night",
+        "day": "tue",
+        "start": "19:00",
+        "end": "21:00",
+        "impact": "conflict",
+        "notes": "Weekly Tuesday trivia fills main tavern tables."
       }
     ],
     "eventFeed": {
@@ -869,6 +1404,60 @@
       "commanderNotes": "Long German bierhall communal tables are practically built for 4–5 Commander playmats side by side. Open until 10 PM Fri/Sat and 9 PM Mon–Thu."
     },
     "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "purpose-brewing",
+    "name": "Purpose Brewing & Cellars",
+    "city": "Fort Collins",
+    "neighborhood": "South FoCo",
+    "category": "brewery",
+    "address": "4025 S Mason St Unit C, Fort Collins, CO 80525",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Purpose+Brewing+and+Cellars+4025+S+Mason+St+Fort+Collins+CO",
+    "website": "https://www.purposebrewing.com/",
+    "calendarUrl": "https://www.purposebrewing.com/",
+    "hours": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": {
+        "open": "14:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "sat": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "sun": {
+        "open": "12:00",
+        "close": "19:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "moderate",
+      "noise": "quiet",
+      "allAges": true,
+      "food": "byo_food",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Small-batch barrel-aged & experimental beers (4–5 new pours every weekend); BYO food.",
+      "commanderNotes": "Intimate, quiet beer-nerd taproom on S Mason St (open Thu–Sun only). Super calm conversation level with no TVs or trivia — best for a 4-player pod on Thu–Sat 5–9 PM or Sunday afternoon."
+    },
+    "community": {
+      "tier": "hidden_gem",
+      "highlight": "Quiet, TV-free South FoCo craft taproom with zero trivia or loud music.",
+      "source": "Local pick"
+    },
+    "eventConfidence": "low_event_venue",
     "recurringEvents": [],
     "eventFeed": {
       "type": "none"
@@ -995,6 +1584,86 @@
     },
     "eventConfidence": "check_calendar",
     "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "scrumpys-cider-bar",
+    "name": "Scrumpy's Hard Cider Bar & Pub",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "cafe_bar",
+    "address": "215 N College Ave, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Scrumpys+Hard+Cider+Bar+215+N+College+Ave+Fort+Collins+CO",
+    "website": "https://scrumpys.net/",
+    "calendarUrl": "https://scrumpys.net/",
+    "hours": {
+      "mon": null,
+      "tue": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "wed": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "thu": {
+        "open": "15:00",
+        "close": "24:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "24:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "24:00"
+      },
+      "sun": {
+        "open": "11:00",
+        "close": "21:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "moderate",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "House Summit Hard Ciders, guest craft beers, mead, full bar & gluten-free-friendly kitchen.",
+      "commanderNotes": "Cozy Old Town cider pub open until midnight Thu–Sat and 10 PM Tue–Wed (closed Mondays). Thursdays and Sundays are usually your cleanest Commander bets — skip Tue Open Mic, Wed Trivia, and Sat Karaoke."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [
+      {
+        "title": "Open Mic Night",
+        "day": "tue",
+        "start": "19:00",
+        "end": "21:30",
+        "impact": "conflict",
+        "notes": "Weekly open mic night."
+      },
+      {
+        "title": "Trivia Night",
+        "day": "wed",
+        "start": "19:30",
+        "end": "21:30",
+        "impact": "conflict",
+        "notes": "Weekly Wednesday trivia."
+      },
+      {
+        "title": "Karaoke Night",
+        "day": "sat",
+        "start": "20:00",
+        "end": "23:30",
+        "impact": "conflict",
+        "notes": "Weekly Saturday karaoke."
+      }
+    ],
     "eventFeed": {
       "type": "none"
     },
@@ -1385,7 +2054,16 @@
       "commanderNotes": "Open until 11 PM every night with huge quirky tables in the lobby and outdoor patio. Because The Lyric frequently hosts concerts, open mics, trivia, and community events on their stages, ALWAYS click 'Check Calendar' before picking it for a pod."
     },
     "eventConfidence": "check_calendar",
-    "recurringEvents": [],
+    "recurringEvents": [
+      {
+        "title": "Monday Open Mic Night",
+        "day": "mon",
+        "start": "18:00",
+        "end": "21:00",
+        "impact": "conflict",
+        "notes": "Weekly community open mic in the lobby (sign-ups at 5:30 PM)."
+      }
+    ],
     "eventFeed": {
       "type": "none"
     },
@@ -1448,6 +2126,136 @@
       "source": "Local consensus"
     },
     "eventConfidence": "low_event_venue",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "trailhead-tavern",
+    "name": "Trailhead Tavern",
+    "city": "Fort Collins",
+    "neighborhood": "Old Town",
+    "category": "cafe_bar",
+    "address": "148 W Mountain Ave, Fort Collins, CO 80524",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Trailhead+Tavern+148+W+Mountain+Ave+Fort+Collins+CO",
+    "website": "https://www.trailheadtavern.com/",
+    "calendarUrl": "https://www.trailheadtavern.com/",
+    "hours": {
+      "mon": {
+        "open": "12:00",
+        "close": "02:00"
+      },
+      "tue": {
+        "open": "12:00",
+        "close": "02:00"
+      },
+      "wed": {
+        "open": "12:00",
+        "close": "02:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "02:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "sun": {
+        "open": "11:00",
+        "close": "02:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "medium",
+      "lighting": "dim",
+      "noise": "lively",
+      "allAges": false,
+      "food": "snacks",
+      "drinks": "full_bar",
+      "cost": "purchase_expected",
+      "costNote": "Cheap Old Town drinks & daily happy hour noon–7 PM; 21+.",
+      "commanderNotes": "Classic Old Town tavern open until 2:00 AM every night — and the regular winter home of Fort Collins Board Games & Brews on Wednesday evenings! Much easier for grabbing a big table Sun–Thu than late Fri/Sat bar crowds."
+    },
+    "community": {
+      "tier": "local_favorite",
+      "highlight": "Regular r/FortCollins host for Fort Collins Board Games & Brews; open until 2 AM daily.",
+      "source": "r/FortCollins"
+    },
+    "eventConfidence": "low_event_venue",
+    "recurringEvents": [
+      {
+        "title": "Fort Collins Board Games & Brews Meetup",
+        "day": "wed",
+        "start": "19:00",
+        "end": "22:00",
+        "impact": "busy",
+        "notes": "Friendly local board game meetup (winter host) — great vibe, though larger tables fill up."
+      }
+    ],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "id": "verboten-brewing-north",
+    "name": "Verboten Brewing North",
+    "city": "Fort Collins",
+    "neighborhood": "Midtown",
+    "category": "brewery",
+    "address": "1611 S College Ave Unit 1609, Fort Collins, CO 80525",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Verboten+Brewing+North+1611+S+College+Ave+Fort+Collins+CO",
+    "website": "https://verbotenbrewing.com/fort-collins-location/",
+    "calendarUrl": "https://verbotenbrewing.com/events/",
+    "hours": {
+      "mon": {
+        "open": "15:00",
+        "close": "21:00"
+      },
+      "tue": {
+        "open": "15:00",
+        "close": "21:00"
+      },
+      "wed": {
+        "open": "15:00",
+        "close": "22:00"
+      },
+      "thu": {
+        "open": "12:00",
+        "close": "21:00"
+      },
+      "fri": {
+        "open": "12:00",
+        "close": "22:00"
+      },
+      "sat": {
+        "open": "11:30",
+        "close": "22:00"
+      },
+      "sun": {
+        "open": "11:30",
+        "close": "20:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "bright",
+      "noise": "moderate",
+      "allAges": true,
+      "food": "full_kitchen",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "costNote": "Award-winning Verboten beers + in-house kitchen (kitchen closes 8 PM Sun–Thu, 9 PM Fri–Sat).",
+      "commanderNotes": "Midtown taproom of Loveland's acclaimed Verboten Brewing — bright, clean space with an in-house kitchen and later 10 PM closing on Wednesdays, Fridays, and Saturdays."
+    },
+    "eventConfidence": "check_calendar",
     "recurringEvents": [],
     "eventFeed": {
       "type": "none"

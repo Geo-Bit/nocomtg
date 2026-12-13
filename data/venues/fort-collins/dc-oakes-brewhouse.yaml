@@ -1,0 +1,36 @@
+id: dc-oakes-brewhouse
+name: DC Oakes Brewhouse & Eatery
+city: Fort Collins
+neighborhood: South FoCo
+category: brewery
+address: "3581 E Harmony Rd, Fort Collins, CO 80528"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=DC+Oakes+Brewhouse+3581+E+Harmony+Rd+Fort+Collins+CO"
+website: "https://www.dcoakesbrewhouse.com/"
+calendarUrl: "https://www.dcoakesbrewhouse.com/"
+hours:
+  mon: { open: "11:00", close: "23:00" }
+  tue: { open: "11:00", close: "23:00" }
+  wed: { open: "11:00", close: "23:00" }
+  thu: { open: "11:00", close: "23:00" }
+  fri: { open: "11:00", close: "24:00" }
+  sat: { open: "09:00", close: "24:00" }
+  sun: { open: "09:00", close: "22:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "House-brewed beer, full kitchen & bar; spacious Harmony corridor dining room."
+  commanderNotes: "One of the latest-open brewpubs in South Fort Collins — open until 11 PM Mon–Thu, midnight Fri–Sat, and 10 PM Sunday with full dinner service and big tables. Easy parking off Harmony Rd; check ahead for occasional private events."
+community:
+  tier: local_favorite
+  highlight: "Rare South FoCo brewpub open till 11 PM weeknights and midnight Fri/Sat with full kitchen."
+  source: "Local pick"
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

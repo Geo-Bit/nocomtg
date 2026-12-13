@@ -27,6 +27,12 @@ mtgProfile:
   commanderNotes: "Iconic FoCo taproom with huge indoor & patio tables and daily food trucks. Weeknights (Mon–Thu) are much easier for grabbing a big 5-person table than packed Fri/Sat afternoons. Closes at 9 PM."
 eventConfidence: check_calendar
 recurringEvents:
+  - title: "Monday Trivia Night"
+    day: mon
+    start: "18:00"
+    end: "20:00"
+    impact: conflict
+    notes: "Weekly Monday trivia starting at 6 PM."
   - title: "Brewery Tours"
     day: fri
     start: "13:00"

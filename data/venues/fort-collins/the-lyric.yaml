@@ -26,7 +26,13 @@ mtgProfile:
   costNote: "Full bar, kitchen, coffee, and snacks — no movie ticket needed to hang out in the lobby/patio."
   commanderNotes: "Open until 11 PM every night with huge quirky tables in the lobby and outdoor patio. Because The Lyric frequently hosts concerts, open mics, trivia, and community events on their stages, ALWAYS click 'Check Calendar' before picking it for a pod."
 eventConfidence: check_calendar
-recurringEvents: []
+recurringEvents:
+  - title: "Monday Open Mic Night"
+    day: mon
+    start: "18:00"
+    end: "21:00"
+    impact: conflict
+    notes: "Weekly community open mic in the lobby (sign-ups at 5:30 PM)."
 eventFeed:
   type: none
 lastVerified: "2026-12-12"

@@ -1,0 +1,36 @@
+id: high-point-bar
+name: High Point Bar
+city: Fort Collins
+neighborhood: Old Town
+category: cafe_bar
+address: "146 N College Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=High+Point+Bar+146+N+College+Ave+Fort+Collins+CO"
+website: "https://www.highpointbar.com/"
+calendarUrl: "https://www.highpointbar.com/"
+hours:
+  mon: { open: "14:00", close: "02:00" }
+  tue: { open: "14:00", close: "02:00" }
+  wed: { open: "14:00", close: "02:00" }
+  thu: { open: "14:00", close: "02:00" }
+  fri: { open: "14:00", close: "02:00" }
+  sat: { open: "14:00", close: "02:00" }
+  sun: { open: "14:00", close: "02:00" }
+mtgProfile:
+  tableSize: medium
+  lighting: dim
+  noise: lively
+  allAges: false
+  food: byo_food
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "Local craft pints ($3.50 Thursdays!) & full bar; 21+."
+  commanderNotes: "Old Town neighborhood bar with a huge sunny back garden patio that hosts Fort Collins Board Games & Brews in warmer months. Open until 2:00 AM daily — best for Commander on weeknights or patio evenings."
+community:
+  tier: hidden_gem
+  highlight: "Summer patio host for Fort Collins Board Games & Brews; open until 2 AM daily."
+  source: "r/FortCollins"
+eventConfidence: low_event_venue
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

@@ -1,0 +1,56 @@
+id: avogadros-number
+name: Avogadro's Number
+city: Fort Collins
+neighborhood: Old Town South
+category: cafe_bar
+address: "605 S Mason St, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Avogadros+Number+605+S+Mason+St+Fort+Collins+CO"
+website: "https://avogadros.com/"
+calendarUrl: "https://avogadros.com/"
+hours:
+  mon: { open: "11:00", close: "21:00" }
+  tue: { open: "11:00", close: "21:00" }
+  wed: { open: "11:00", close: "21:00" }
+  thu: { open: "11:00", close: "21:00" }
+  fri: { open: "11:00", close: "22:00" }
+  sat: { open: "09:00", close: "22:00" }
+  sun: { open: "09:00", close: "21:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: moderate
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "Full bar & famously veggie/vegan-friendly menu + sandwiches; bar often stays open later on show nights."
+  commanderNotes: "Sleeper Fort Collins Commander favorite with tons of indoor dining tables plus a huge shaded backyard patio. Because Avo's is also a live music venue, non-show nights (especially non-2nd Mondays, open Thursdays, or early evenings) are gold — and live shows & holiday closures sync automatically from their SpotHopper calendar."
+community:
+  tier: local_favorite
+  highlight: "\"Everyone sleeps on Avogadro's Number, so many tables in that place. It's literally the best place for Magic!\""
+  source: "r/FortCollins"
+eventConfidence: live_feed
+recurringEvents:
+  - title: "Odell Presents: Blues Monday"
+    day: mon
+    weeksOfMonth: [2]
+    start: "19:00"
+    end: "21:30"
+    impact: conflict
+    notes: "Monthly on 2nd Mondays."
+  - title: "Open Mic Night"
+    day: tue
+    start: "19:00"
+    end: "22:00"
+    impact: conflict
+    notes: "Weekly Tuesday open mic in the music room."
+  - title: "Open Bluegrass Jam"
+    day: wed
+    start: "19:00"
+    end: "21:30"
+    impact: conflict
+    notes: "Weekly Wednesday open bluegrass jam."
+eventFeed:
+  type: spothopper
+  url: "https://avogadros.com/"
+lastVerified: "2026-12-12"

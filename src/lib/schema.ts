@@ -62,6 +62,7 @@ export const EventFeedSchema = z
       'tribe_events',
       'squarespace',
       'json_ld',
+      'spothopper',
       'html_food_trucks',
       'rss',
       'none',

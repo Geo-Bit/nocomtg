@@ -24,13 +24,31 @@ mtgProfile:
   drinks: beer_craft
   cost: purchase_expected
   costNote: "Outside food welcome; occasional rotating food trucks."
-  commanderNotes: "Friendly west-side neighborhood brewery with great lighting and a relaxed pace — easy to hear table talk across a 4–5 player Commander pod. Open until 10 PM Fri/Sat and 9 PM Mon–Thu."
+  commanderNotes: "Friendly west-side neighborhood brewery with great lighting and a relaxed pace — easy to hear table talk across a 4–5 player Commander pod. Open until 10 PM Fri/Sat and 9 PM Mon–Thu. Watch out for Mon Trivia, Tue Open Mic Comedy, and Wed Bingo — Thu–Sun are the cleanest Commander nights."
 community:
   tier: hidden_gem
-  highlight: "Chill west-side taproom that rarely feels overcrowded for a casual card night."
+  highlight: "Chill west-side taproom that rarely feels overcrowded Thu–Sun for a casual card night."
   source: "Local pick"
 eventConfidence: check_calendar
-recurringEvents: []
+recurringEvents:
+  - title: "Monday Trivia Night"
+    day: mon
+    start: "18:00"
+    end: "20:00"
+    impact: conflict
+    notes: "Weekly general knowledge trivia at 6 PM."
+  - title: "Open Mic Comedy Night"
+    day: tue
+    start: "19:30"
+    end: "21:00"
+    impact: conflict
+    notes: "Weekly Tuesday open mic comedy (sign-ups at 7:30 PM)."
+  - title: "Wednesday Bingo Night"
+    day: wed
+    start: "18:00"
+    end: "20:00"
+    impact: conflict
+    notes: "Weekly themed bingo starting at 6 PM."
 eventFeed:
   type: none
 lastVerified: "2026-12-12"

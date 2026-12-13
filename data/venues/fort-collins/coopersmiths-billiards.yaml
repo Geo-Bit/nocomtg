@@ -6,7 +6,7 @@ category: cafe_bar
 address: "5 Old Town Square, Fort Collins, CO 80524"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=CooperSmiths+Pub+and+Brewing+5+Old+Town+Square+Fort+Collins+CO"
 website: "https://coopersmithspub.com/"
-calendarUrl: "https://coopersmithspub.com/"
+calendarUrl: "https://coopersmithspub.com/spring-into-fun-with-coopersmiths-new-weekly-specials-events/"
 hours:
   mon: { open: "11:00", close: "21:00" }
   tue: { open: "11:00", close: "21:00" }
@@ -24,13 +24,31 @@ mtgProfile:
   drinks: full_bar
   cost: purchase_expected
   costNote: "House-brewed beer, pizzas, and full dinner menu (Poolside/Billiards side stays open latest)."
-  commanderNotes: "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat."
+  commanderNotes: "Head to the Poolside / Billiards side across the alley from the main Brewpub — it explicitly stocks board games, has spacious tables for 4–5 Commander playmats, serves pizza and house beers, and stays open until 10 PM Wed–Thu and midnight Fri–Sat. Note: Pubside hosts Tuesday Trivia (6:30–8 PM) and Wednesday Acoustic Live Music (7–9 PM)."
 community:
   tier: local_favorite
   highlight: "Old Town institution since 1989; Poolside side welcomes board & card games late on weekends."
   source: "r/FortCollins"
-eventConfidence: low_event_venue
-recurringEvents: []
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Monday Madness (2-for-$25 Meals)"
+    day: mon
+    start: "11:00"
+    end: "21:00"
+    impact: info
+    notes: "2-for-$25 burgers/entrees all day in the Brewpub."
+  - title: "Tuesday Trivia (Not Rocket Science)"
+    day: tue
+    start: "18:30"
+    end: "20:00"
+    impact: conflict
+    notes: "Weekly trivia in the Pubside Bar starting at 6:30 PM."
+  - title: "Wednesday Acoustic Live Music"
+    day: wed
+    start: "19:00"
+    end: "21:00"
+    impact: conflict
+    notes: "Free solo acoustic live music in the Pubside bar area (Poolside across the alley stays quieter)."
 eventFeed:
   type: none
 lastVerified: "2026-12-12"

@@ -1,0 +1,32 @@
+id: verboten-brewing-north
+name: Verboten Brewing North
+city: Fort Collins
+neighborhood: Midtown
+category: brewery
+address: "1611 S College Ave Unit 1609, Fort Collins, CO 80525"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Verboten+Brewing+North+1611+S+College+Ave+Fort+Collins+CO"
+website: "https://verbotenbrewing.com/fort-collins-location/"
+calendarUrl: "https://verbotenbrewing.com/events/"
+hours:
+  mon: { open: "15:00", close: "21:00" }
+  tue: { open: "15:00", close: "21:00" }
+  wed: { open: "15:00", close: "22:00" }
+  thu: { open: "12:00", close: "21:00" }
+  fri: { open: "12:00", close: "22:00" }
+  sat: { open: "11:30", close: "22:00" }
+  sun: { open: "11:30", close: "20:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: beer_craft
+  cost: purchase_expected
+  costNote: "Award-winning Verboten beers + in-house kitchen (kitchen closes 8 PM Sun–Thu, 9 PM Fri–Sat)."
+  commanderNotes: "Midtown taproom of Loveland's acclaimed Verboten Brewing — bright, clean space with an in-house kitchen and later 10 PM closing on Wednesdays, Fridays, and Saturdays."
+eventConfidence: check_calendar
+recurringEvents: []
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

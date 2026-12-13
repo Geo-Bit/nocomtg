@@ -1,0 +1,38 @@
+id: breckenridge-brewery-foco
+name: Breckenridge Brewery — Fort Collins
+city: Fort Collins
+neighborhood: North FoCo
+category: brewery
+address: "1020 E Lincoln Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Breckenridge+Brewery+1020+E+Lincoln+Ave+Fort+Collins+CO"
+website: "https://www.breckbrew.com/visit/fort-collins-co/"
+calendarUrl: "https://www.breckbrew.com/visit/fort-collins-co/"
+hours:
+  mon: null
+  tue: { open: "11:00", close: "21:00" }
+  wed: { open: "11:00", close: "21:00" }
+  thu: { open: "11:00", close: "21:00" }
+  fri: { open: "11:00", close: "22:00" }
+  sat: { open: "11:00", close: "22:00" }
+  sun: { open: "11:00", close: "20:00" }
+mtgProfile:
+  tableSize: spacious
+  lighting: bright
+  noise: moderate
+  allAges: true
+  food: full_kitchen
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "Full brewpub kitchen + Colorado craft beers; closed Mondays."
+  commanderNotes: "Roomy Brewers Row brewpub right near Odell with big tables, full kitchen, and 10 PM Fri/Sat hours (closed Mondays). Avoid Tuesday evenings (Trivia Tuesdays 6–8 PM)."
+eventConfidence: check_calendar
+recurringEvents:
+  - title: "Trivia Tuesdays"
+    day: tue
+    start: "18:00"
+    end: "20:00"
+    impact: conflict
+    notes: "Free weekly general trivia (themed trivia 1st Tuesday)."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

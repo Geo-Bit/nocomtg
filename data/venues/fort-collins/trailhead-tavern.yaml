@@ -1,0 +1,42 @@
+id: trailhead-tavern
+name: Trailhead Tavern
+city: Fort Collins
+neighborhood: Old Town
+category: cafe_bar
+address: "148 W Mountain Ave, Fort Collins, CO 80524"
+mapsUrl: "https://www.google.com/maps/search/?api=1&query=Trailhead+Tavern+148+W+Mountain+Ave+Fort+Collins+CO"
+website: "https://www.trailheadtavern.com/"
+calendarUrl: "https://www.trailheadtavern.com/"
+hours:
+  mon: { open: "12:00", close: "02:00" }
+  tue: { open: "12:00", close: "02:00" }
+  wed: { open: "12:00", close: "02:00" }
+  thu: { open: "12:00", close: "02:00" }
+  fri: { open: "11:00", close: "02:00" }
+  sat: { open: "11:00", close: "02:00" }
+  sun: { open: "11:00", close: "02:00" }
+mtgProfile:
+  tableSize: medium
+  lighting: dim
+  noise: lively
+  allAges: false
+  food: snacks
+  drinks: full_bar
+  cost: purchase_expected
+  costNote: "Cheap Old Town drinks & daily happy hour noon–7 PM; 21+."
+  commanderNotes: "Classic Old Town tavern open until 2:00 AM every night — and the regular winter home of Fort Collins Board Games & Brews on Wednesday evenings! Much easier for grabbing a big table Sun–Thu than late Fri/Sat bar crowds."
+community:
+  tier: local_favorite
+  highlight: "Regular r/FortCollins host for Fort Collins Board Games & Brews; open until 2 AM daily."
+  source: "r/FortCollins"
+eventConfidence: low_event_venue
+recurringEvents:
+  - title: "Fort Collins Board Games & Brews Meetup"
+    day: wed
+    start: "19:00"
+    end: "22:00"
+    impact: busy
+    notes: "Friendly local board game meetup (winter host) — great vibe, though larger tables fill up."
+eventFeed:
+  type: none
+lastVerified: "2026-12-12"

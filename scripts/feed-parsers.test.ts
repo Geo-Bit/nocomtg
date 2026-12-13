@@ -4,6 +4,7 @@ import {
   parseHtmlFoodTrucks,
   parseIcsEvents,
   parseJsonLdEvents,
+  parseSpotHopperEvents,
   parseSquarespaceJson,
   parseTribeEventsJson,
 } from './feed-parsers';
@@ -137,6 +138,52 @@ END:VCALENDAR`;
     expect(events[0].start).toBe('19:00');
     expect(events[0].end).toBe('21:00');
     expect(events[0].impact).toBe('conflict');
+  });
+
+  it('parses SpotHopper show blocks including closures and early closes', () => {
+    const html = `
+      <section><div class="item row"><div class="item-text">
+        <h2>Open Mic</h2><h3>Tuesday December 15th</h3>
+        <div data-event-id="123"></div>
+        <p>Every Tuesday</p>
+      </div></div></section>
+      <section><div class="item row"><div class="item-text">
+        <h2>Christmas Eve</h2><h3>Thursday December 24th</h3>
+        <div data-event-id="124"></div>
+        <p>Closing Early at 4pm</p>
+      </div></div></section>
+      <section><div class="item row"><div class="item-text">
+        <h2>Christmas Day</h2><h3>Friday December 25th</h3>
+        <div data-event-id="125"></div>
+        <p>CLOSED</p>
+      </div></div></section>
+    `;
+    const events = parseSpotHopperEvents(
+      html,
+      'avogadros-number',
+      'https://avogadros.com/',
+      '2026-12-12',
+      '2027-01-15'
+    );
+    expect(events).toHaveLength(3);
+    expect(events[0]).toMatchObject({
+      date: '2026-12-15',
+      title: 'Open Mic',
+      start: '19:00',
+      end: '22:00',
+      impact: 'conflict',
+    });
+    expect(events[1]).toMatchObject({
+      date: '2026-12-24',
+      start: '16:00',
+      end: '24:00',
+      impact: 'conflict',
+    });
+    expect(events[2]).toMatchObject({
+      date: '2026-12-25',
+      allDay: true,
+      impact: 'conflict',
+    });
   });
 
   it('parses HTML food truck schedule pages including Dec->Jan rollover', () => {
