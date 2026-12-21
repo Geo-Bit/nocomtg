@@ -1320,6 +1320,63 @@
     "lastVerified": "2026-12-12"
   },
   {
+    "id": "road34",
+    "name": "Road34",
+    "city": "Fort Collins",
+    "neighborhood": "Campus West",
+    "category": "brewery",
+    "address": "1213 W Elizabeth St, Fort Collins, CO 80521",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Road+34+1213+W+Elizabeth+St+Fort+Collins+CO",
+    "website": "https://www.road34.com/",
+    "menuUrl": "https://www.road34.com/what-to-eat-and-drink.html",
+    "hours": {
+      "mon": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "tue": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "wed": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "thu": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "fri": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "sat": {
+        "open": "11:00",
+        "close": "02:00"
+      },
+      "sun": {
+        "open": "11:00",
+        "close": "02:00"
+      }
+    },
+    "mtgProfile": {
+      "tableSize": "spacious",
+      "lighting": "moderate",
+      "noise": "lively",
+      "allAges": false,
+      "food": "full_kitchen",
+      "drinks": "beer_craft",
+      "cost": "purchase_expected",
+      "commanderNotes": "Casual dive-bar vibe with large tables for playmats, craft beer on tap, sandwiches from the deli, and an attached bike shop. Try an off-peak visit and call ahead about live music and age restrictions."
+    },
+    "eventConfidence": "check_calendar",
+    "recurringEvents": [],
+    "eventFeed": {
+      "type": "none"
+    },
+    "lastVerified": "2026-12-21"
+  },
+  {
     "id": "salt-road-brewing",
     "name": "Salt Road Brewing",
     "city": "Fort Collins",

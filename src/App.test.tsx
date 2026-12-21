@@ -1,6 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App, type AppData } from './App';
+import { VenueSchema } from './lib/schema';
 
 const MOCK_DATA: AppData = {
   venues: [
@@ -112,6 +115,35 @@ const MOCK_DATA: AppData = {
 };
 
 describe('App UI', () => {
+  it('lists Road34 under Check Calendar with its late hours and Commander details', () => {
+    const snapshot: AppData['venues'] = JSON.parse(
+      readFileSync(resolve('public/data/venues.json'), 'utf8')
+    );
+    const venue = VenueSchema.parse(snapshot.find(({ id }) => id === 'road34'));
+    render(
+      <App
+        initialData={{ venues: [venue], events: [], meta: null }}
+        initialSearch="?date=2026-12-17&start=21:00&end=01:00"
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Breweries' }));
+    const section = within(screen.getByRole('region', { name: 'Check Calendar' }));
+    expect(section.getByRole('heading', { name: 'Road34' })).toBeInTheDocument();
+    expect(section.getByText('Open till 2:00 AM')).toBeInTheDocument();
+    expect(section.getByRole('link', { name: 'Menu' })).toHaveAttribute(
+      'href',
+      'https://www.road34.com/what-to-eat-and-drink.html'
+    );
+
+    fireEvent.click(section.getByRole('button', { name: 'Details' }));
+    expect(section.getByText(/large tables.*attached bike shop/i)).toBeInTheDocument();
+    expect(section.getByRole('link', { name: /Website/ })).toHaveAttribute(
+      'href',
+      'https://www.road34.com/'
+    );
+  });
+
   it('groups venues into Clear and Check Calendar / Conflict for a selected night', () => {
     // 2026-12-17 is Thursday: HGC open till 22:00 (live ok -> Clear), Gilded Goat closes at 21:00 (1h early -> Check)
     render(<App initialData={MOCK_DATA} initialSearch="?date=2026-12-17&start=18:00&end=22:00" />);
