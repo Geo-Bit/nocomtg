@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-13T16:30:19.154Z",
-  "windowStart": "2026-12-12",
-  "windowEnd": "2027-02-11",
+  "syncedAt": "2026-12-23T01:33:29.348Z",
+  "windowStart": "2026-12-21",
+  "windowEnd": "2027-02-20",
   "feeds": {
     "alleycat-coffee-house": {
       "status": "none",
@@ -9,7 +9,7 @@
     },
     "avogadros-number": {
       "status": "ok",
-      "eventCount": 28
+      "eventCount": 27
     },
     "breckenridge-brewery-foco": {
       "status": "none",
@@ -29,15 +29,15 @@
     },
     "foxfire-games": {
       "status": "ok",
-      "eventCount": 130
+      "eventCount": 150
     },
     "games-ahoy": {
       "status": "ok",
-      "eventCount": 109
+      "eventCount": 108
     },
     "gilded-goat-midtown": {
       "status": "ok",
-      "eventCount": 15
+      "eventCount": 9
     },
     "gnebriated-gnome": {
       "status": "none",
@@ -49,7 +49,7 @@
     },
     "intersect-brewing": {
       "status": "ok",
-      "eventCount": 3
+      "eventCount": 1
     },
     "maxline-brewing": {
       "status": "ok",
@@ -57,21 +57,21 @@
     },
     "mythmaker-brewing": {
       "status": "ok",
-      "eventCount": 81
+      "eventCount": 87
     },
     "new-belgium-brewing": {
       "status": "ok",
-      "eventCount": 57
+      "eventCount": 49
     },
     "odell-brewing": {
       "status": "ok",
-      "eventCount": 10
+      "eventCount": 9
     },
     "prost-brewing-foco": {
       "status": "none",
       "eventCount": 0
     },
-    "road34": {
+    "road-34": {
       "status": "none",
       "eventCount": 0
     },
@@ -81,7 +81,7 @@
     },
     "stodgy-brewing": {
       "status": "ok",
-      "eventCount": 2
+      "eventCount": 1
     },
     "tap-and-handle": {
       "status": "none",
@@ -89,11 +89,11 @@
     },
     "tectonic-brewing": {
       "status": "ok",
-      "eventCount": 18
+      "eventCount": 19
     },
     "haunted-game-cafe": {
       "status": "ok",
-      "eventCount": 55
+      "eventCount": 58
     },
     "the-lyric": {
       "status": "none",
@@ -105,7 +105,7 @@
     },
     "verboten-brewing-north": {
       "status": "ok",
-      "eventCount": 4
+      "eventCount": 5
     },
     "wolverine-farm": {
       "status": "ok",
@@ -113,7 +113,7 @@
     },
     "zwei-brewing": {
       "status": "none",
-      "eventCount": 27
+      "eventCount": 18
     }
   }
 }

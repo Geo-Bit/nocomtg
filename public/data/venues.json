@@ -1320,14 +1320,15 @@
     "lastVerified": "2026-12-12"
   },
   {
-    "id": "road34",
-    "name": "Road34",
+    "id": "road-34",
+    "name": "Road 34",
     "city": "Fort Collins",
     "neighborhood": "Campus West",
-    "category": "brewery",
+    "category": "cafe_bar",
     "address": "1213 W Elizabeth St, Fort Collins, CO 80521",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Road+34+1213+W+Elizabeth+St+Fort+Collins+CO",
     "website": "https://www.road34.com/",
+    "calendarUrl": "https://www.road34.com/",
     "menuUrl": "https://www.road34.com/what-to-eat-and-drink.html",
     "hours": {
       "mon": {
@@ -1365,16 +1366,26 @@
       "noise": "lively",
       "allAges": false,
       "food": "full_kitchen",
-      "drinks": "beer_craft",
+      "drinks": "full_bar",
       "cost": "purchase_expected",
-      "commanderNotes": "Casual dive-bar vibe with large tables for playmats, craft beer on tap, sandwiches from the deli, and an attached bike shop. Try an off-peak visit and call ahead about live music and age restrictions."
+      "costNote": "Deli sandwiches, craft beer tap list & full bar; daily happy hour 4–7 PM and all day Sunday. 21+ evenings.",
+      "commanderNotes": "Casual dive-bar vibe with large tables for playmats, craft beer tap list, deli sandwiches, and an attached bike shop (bike shop closes earlier; bar/deli stays open until 2 AM daily). Best on calmer Sun–Wed nights; check ahead about live music or weekend crowds."
     },
     "eventConfidence": "check_calendar",
-    "recurringEvents": [],
+    "recurringEvents": [
+      {
+        "title": "Wednesday Bike Shop Group Ride",
+        "day": "wed",
+        "start": "18:15",
+        "end": "20:00",
+        "impact": "busy",
+        "notes": "Weekly shop ride starts at 6:15 PM; riders often gather back at the bar afterward."
+      }
+    ],
     "eventFeed": {
       "type": "none"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-22"
   },
   {
     "id": "salt-road-brewing",
